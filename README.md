@@ -1,4 +1,4 @@
-# Legion Pulse v7.00 — Universal PC, Laptop & Mac Diagnostic Suite
+# Legion Pulse v7.01 — Universal PC, Laptop & Mac Diagnostic Suite
 
 **Designed by Silent Hunter • Powered by Google Antigravity**
 
@@ -6,17 +6,17 @@
 
 ---
 
-## Direct 1-Click Downloads (Latest Release: `v7.00`)
+## Direct 1-Click Downloads (Latest Release: `v7.01`)
 
 | Platform | Download Link | Notes |
 | :--- | :--- | :--- |
-| **Windows 10 / 11 (`.zip` — Recommended)** | [**Download Legion-Pulse-v7.00-Read-Only-Windows.zip**](https://github.com/SilentHunter629/Legion-Pulse/releases/download/v7.00/Legion-Pulse-v7.00-Read-Only-Windows.zip) | Avoids browser raw-EXE warnings. Extract & double-click! |
-| **Windows 10 / 11 (Direct `.exe`)** | [**Download LegionPulse-Latest.exe**](https://github.com/SilentHunter629/Legion-Pulse/releases/download/v7.00/LegionPulse-Latest.exe) | Used automatically by in-app **1-Click Check & Auto-Update** |
-| **macOS (Apple Silicon M1–M4)** | [**Download Legion-Pulse-v7.00-macOS-AppleSilicon.zip**](https://github.com/SilentHunter629/Legion-Pulse/releases/download/v7.00/Legion-Pulse-v7.00-macOS-AppleSilicon.zip) | Extract & open `Legion Pulse.app` |
-| **macOS (Intel x64)** | [**Download Legion-Pulse-v7.00-macOS-Intel.zip**](https://github.com/SilentHunter629/Legion-Pulse/releases/download/v7.00/Legion-Pulse-v7.00-macOS-Intel.zip) | Extract & open `Legion Pulse.app` |
+| **Windows 10 / 11 (`.zip` — Recommended)** | [**Download Legion-Pulse-v7.01-Read-Only-Windows.zip**](https://github.com/SilentHunter629/Legion-Pulse/releases/download/v7.01/Legion-Pulse-v7.01-Read-Only-Windows.zip) | Avoids browser raw-EXE warnings. Extract & double-click! |
+| **Windows 10 / 11 (Direct `.exe`)** | [**Download LegionPulse-Latest.exe**](https://github.com/SilentHunter629/Legion-Pulse/releases/download/v7.01/LegionPulse-Latest.exe) | Used automatically by in-app **1-Click Check & Auto-Update** |
+| **macOS (Apple Silicon M1–M4)** | [**Download Legion-Pulse-v7.01-macOS-AppleSilicon.zip**](https://github.com/SilentHunter629/Legion-Pulse/releases/download/v7.01/Legion-Pulse-v7.01-macOS-AppleSilicon.zip) | Extract & open `Legion Pulse.app` |
+| **macOS (Intel x64)** | [**Download Legion-Pulse-v7.01-macOS-Intel.zip**](https://github.com/SilentHunter629/Legion-Pulse/releases/download/v7.01/Legion-Pulse-v7.01-macOS-Intel.zip) | Extract & open `Legion Pulse.app` |
 
 - **Official Releases Page:** [https://github.com/SilentHunter629/Legion-Pulse/releases/latest](https://github.com/SilentHunter629/Legion-Pulse/releases/latest)
-- **Windows Executable SHA-256:** `B9FF55B216C2835161A900E1D8A3D67DDABC7494BA139389FA000501A4FD02B2`
+- **Windows Executable SHA-256:** `0A7F667CEC4C957645B7EFFC481E835F4534E30D0911CB105682E5EA72B4DF6E`
 
 ---
 
