@@ -1,6 +1,6 @@
 # Legion Pulse — Official Version & Improvement Repository
 
-**Current Version:** `v9.00` (2026-11-30)  
+**Current Version:** `v10.00` (2026-11-30)  
 **Versioning Policy:** Major architectural/feature milestones increment X.00; Minor enhancements and fixes increment .XX and roll up under their parent Major Release.  
 **License:** Free-to-Use Product (**Not Open-Source** • All Rights Reserved by **Silent Hunter**)  
 **Credits:** Designed by **Silent Hunter** • Powered by **Google Antigravity**
@@ -8,6 +8,9 @@
 ---
 
 ## Release & Improvement History
+
+### v10.00 — *Major Release* (2026-11-30)
+- **v10.00 (Adaptive Gamers Hub, Hz/FPS Booster & Platform Compatibility Engine):** Added dedicated Tab 7 Gamers Hub tailored dynamically to the detected computer: interactive 60Hz -> 120Hz -> 240Hz display frame-latency explainer & 1-click refresh-rate booster, 6 live unit-specific hardware/OS game boosters (AC GPU wattage, Dual-Channel RAM & auto-start launcher diet, Game Mode/HAGS + DLSS/FSR/XeSS/MetalFX, NVMe DirectStorage shader headroom, and 5GHz/6GHz network jitter), filterable 9-platform Recommended Specs vs. Your Computer capability matrix (Steam, Xbox App / PC Game Pass, EA App & Epic Games, Battle.net/Riot/Ubisoft, Cloud Gaming, PSP PPSSPP & Handhelds, Classic Retro ROMs & PS1, PS2 PCSX2 & Dolphin, and PS3 RPCS3 & PCVR), genre graphics presets, Silent Hunter gaming chat support, and filterable Section 7 in the Unified Full-Health Report.
 
 ### v9.00 — *Major Release* (2026-11-30)
 - **v9.00 (Unified Filterable Full-Health Report & Multi-Language Engine):** Replaced multiple cluttered report exports with one Unified, Section-Filterable Full-Health Report covering all 6 tabs (Subsystem Health, OS/Drivers/BIOS & System Dates 1-2-3, Wi-Fi/Startup/RAM/Standby, Tab 6 CPU/WebGL 3D/Thermal Stress Tests & Keyboard/Mouse Hz/Controller Drift Input Lab, Scan Delta & Improvements History, and DIY Parts & Tools, with interactive screen/PDF section toggles); and added automatic single-active-language detection (using ONLY the user's current active display language and ignoring secondary saved languages) plus a manual 32+ language selector with RTL support.
