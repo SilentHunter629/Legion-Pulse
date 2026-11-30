@@ -1,4 +1,4 @@
-# Legion Pulse v8.02 — Universal PC, Laptop & Mac Diagnostic Suite
+# Legion Pulse v9.00 — Universal PC, Laptop & Mac Diagnostic Suite
 
 **Designed by Silent Hunter • Powered by Google Antigravity**
 
@@ -9,24 +9,24 @@
 ## Instant Launch for Mac & Any Device (Zero Tools • Zero Apple Developer Popup!)
 
 - **1-Click Open in Safari / Chrome (No Download Required):** [**https://silenthunter629.github.io/Legion-Pulse/**](https://silenthunter629.github.io/Legion-Pulse/)
-- **Offline Single-File Mac & PC Download (Just Double-Click — Zero Gatekeeper Block):** [**Download Legion-Pulse-v8.02-Instant-Open-Mac-and-PC.html**](https://github.com/SilentHunter629/Legion-Pulse/releases/download/v8.02/Legion-Pulse-v8.02-Instant-Open-Mac-and-PC.html)
+- **Offline Single-File Mac & PC Download (Just Double-Click — Zero Gatekeeper Block):** [**Download Legion-Pulse-v9.00-Instant-Open-Mac-and-PC.html**](https://github.com/SilentHunter629/Legion-Pulse/releases/download/v9.00/Legion-Pulse-v9.00-Instant-Open-Mac-and-PC.html)
 
 ---
 
-## All Official Downloads (Latest Release: `v8.02`)
+## All Official Downloads (Latest Release: `v9.00`)
 
 | Platform | Download Link | Notes |
 | :--- | :--- | :--- |
-| **Mac & Universal (Zero-Popup Offline `.html`)** | [**Download Legion-Pulse-v8.02-Instant-Open-Mac-and-PC.html**](https://github.com/SilentHunter629/Legion-Pulse/releases/download/v8.02/Legion-Pulse-v8.02-Instant-Open-Mac-and-PC.html) | **Easiest on macOS!** Double-click in Finder — includes **Silent Hunter** chat assistant (Offline + Online options). |
-| **Simple Offline Edition (Zero-AI `.html`)** | [**Download Legion-Pulse-v8.02-Simple-Offline-No-AI.html**](https://github.com/SilentHunter629/Legion-Pulse/releases/download/v8.02/Legion-Pulse-v8.02-Simple-Offline-No-AI.html) | Pure 100% offline diagnostics with AI Advisor disabled by default. |
+| **Mac & Universal (Zero-Popup Offline `.html`)** | [**Download Legion-Pulse-v9.00-Instant-Open-Mac-and-PC.html**](https://github.com/SilentHunter629/Legion-Pulse/releases/download/v9.00/Legion-Pulse-v9.00-Instant-Open-Mac-and-PC.html) | **Easiest on macOS!** Double-click in Finder — includes **Silent Hunter** chat assistant (Offline + Online options). |
+| **Simple Offline Edition (Zero-AI `.html`)** | [**Download Legion-Pulse-v9.00-Simple-Offline-No-AI.html**](https://github.com/SilentHunter629/Legion-Pulse/releases/download/v9.00/Legion-Pulse-v9.00-Simple-Offline-No-AI.html) | Pure 100% offline diagnostics with AI Advisor disabled by default. |
 | **Mac & Any Browser (Live Web App)** | [**Open https://silenthunter629.github.io/Legion-Pulse/**](https://silenthunter629.github.io/Legion-Pulse/) | Runs immediately from the link with zero downloads or tools! |
-| **Windows 10 / 11 (`.zip` — Recommended on PC)** | [**Download Legion-Pulse-v8.02-Read-Only-Windows.zip**](https://github.com/SilentHunter629/Legion-Pulse/releases/download/v8.02/Legion-Pulse-v8.02-Read-Only-Windows.zip) | Full native WMI / SMART / WebView2 standalone desktop suite. |
-| **Windows 10 / 11 (Direct `.exe`)** | [**Download LegionPulse-Latest.exe**](https://github.com/SilentHunter629/Legion-Pulse/releases/download/v8.02/LegionPulse-Latest.exe) | Used automatically by in-app **1-Click Check & Auto-Update**. |
-| **macOS Bundle (Apple Silicon M1–M4)** | [**Download Legion-Pulse-v8.02-macOS-AppleSilicon.zip**](https://github.com/SilentHunter629/Legion-Pulse/releases/download/v8.02/Legion-Pulse-v8.02-macOS-AppleSilicon.zip) | Includes both Instant-Open `.html` (zero popup) + `Legion Pulse.app`. |
-| **macOS Bundle (Intel x64)** | [**Download Legion-Pulse-v8.02-macOS-Intel.zip**](https://github.com/SilentHunter629/Legion-Pulse/releases/download/v8.02/Legion-Pulse-v8.02-macOS-Intel.zip) | Includes both Instant-Open `.html` (zero popup) + `Legion Pulse.app`. |
+| **Windows 10 / 11 (`.zip` — Recommended on PC)** | [**Download Legion-Pulse-v9.00-Read-Only-Windows.zip**](https://github.com/SilentHunter629/Legion-Pulse/releases/download/v9.00/Legion-Pulse-v9.00-Read-Only-Windows.zip) | Full native WMI / SMART / WebView2 standalone desktop suite. |
+| **Windows 10 / 11 (Direct `.exe`)** | [**Download LegionPulse-Latest.exe**](https://github.com/SilentHunter629/Legion-Pulse/releases/download/v9.00/LegionPulse-Latest.exe) | Used automatically by in-app **1-Click Check & Auto-Update**. |
+| **macOS Bundle (Apple Silicon M1–M4)** | [**Download Legion-Pulse-v9.00-macOS-AppleSilicon.zip**](https://github.com/SilentHunter629/Legion-Pulse/releases/download/v9.00/Legion-Pulse-v9.00-macOS-AppleSilicon.zip) | Includes both Instant-Open `.html` (zero popup) + `Legion Pulse.app`. |
+| **macOS Bundle (Intel x64)** | [**Download Legion-Pulse-v9.00-macOS-Intel.zip**](https://github.com/SilentHunter629/Legion-Pulse/releases/download/v9.00/Legion-Pulse-v9.00-macOS-Intel.zip) | Includes both Instant-Open `.html` (zero popup) + `Legion Pulse.app`. |
 
 - **Official Releases Page:** [https://github.com/SilentHunter629/Legion-Pulse/releases/latest](https://github.com/SilentHunter629/Legion-Pulse/releases/latest)
-- **Windows Executable SHA-256:** `E4FF62BD729FF453886ED86157C48E080A35FE5D9599DD533DDE35F7D3F3525C`
+- **Windows Executable SHA-256:** `16C5CF629D72E6C1FC330C2338FE860C6BB5F19DB9EA58D550475836AE5FF1D0`
 
 ---
 
