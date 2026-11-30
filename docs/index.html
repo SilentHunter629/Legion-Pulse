@@ -2244,9 +2244,17 @@
   <!-- ===================================================================== -->
   <script data-inlined="version-history.js">
 // Auto-generated from version.json
-window.LEGION_APP_VERSION = "8.01";
+window.LEGION_APP_VERSION = "8.02";
+window.LEGION_APP_UPDATED_AT = "2026-11-30";
 window.LEGION_DEFAULT_GITHUB_URL = "https://github.com/SilentHunter629/Legion-Pulse";
 window.LEGION_VERSION_CHANGELOG = [
+  {
+    "version": "8.02",
+    "type": "Minor",
+    "date": "2026-11-30",
+    "title": "Tab 2 Hardware, Peripheral & Software Date Accuracy Overhaul",
+    "summary": "Fixed Windows WMI/PnP UTC-to-local timezone shifts that pushed BIOS and GPU/peripheral INF driver dates back by 1 day, switched to exact DST-safe calendar-day age math, added non-admin battery XML capacity/part-ID lookup, excluded built-in IR/virtual cameras from Column 2 while separating live-connected vs. paired-offline Bluetooth devices with last-connected dates, and clarified OS build upgrades vs. initial PC setup dates across Columns 1–3."
+  },
   {
     "version": "8.01",
     "type": "Minor",
@@ -2436,9 +2444,16 @@ window.LEGION_VERSION_GROUPS = [
         "date": "2026-11-30",
         "title": "Silent Hunter Phone-Bubble Chat Assistant",
         "summary": "Upgraded the Unit Advisor into 'Silent Hunter' — a viewport-following bottom-right phone-bubble chat assistant with a warm welcome greeting, minimizable & revisitable conversation history, formatted multi-line text composer, typo-tolerant plain-English & multi-turn follow-up understanding, and streamlined app-specific scope messaging."
+      },
+      {
+        "version": "8.02",
+        "type": "Minor",
+        "date": "2026-11-30",
+        "title": "Tab 2 Hardware, Peripheral & Software Date Accuracy Overhaul",
+        "summary": "Fixed Windows WMI/PnP UTC-to-local timezone shifts that pushed BIOS and GPU/peripheral INF driver dates back by 1 day, switched to exact DST-safe calendar-day age math, added non-admin battery XML capacity/part-ID lookup, excluded built-in IR/virtual cameras from Column 2 while separating live-connected vs. paired-offline Bluetooth devices with last-connected dates, and clarified OS build upgrades vs. initial PC setup dates across Columns 1–3."
       }
     ],
-    "minorRangeLabel": "v8.01"
+    "minorRangeLabel": "v8.01–v8.02"
   },
   {
     "majorNum": 7,
@@ -4202,11 +4217,31 @@ window.LEGION_LOGO_DATA_URI = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAA
     return parts;
   }
 
+  // Exact DST-safe calendar day difference (YYYY-MM-DD -> integer days ago from local today)
+  function computeCalendarAgeDays(isoDateStr, fallbackAge, isStaticPreview) {
+    if (isStaticPreview && fallbackAge !== null && fallbackAge !== undefined && fallbackAge !== '') {
+      return Number(fallbackAge);
+    }
+    const m = String(isoDateStr || '').trim().match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    if (m) {
+      const now = new Date();
+      const todayUtc = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+      const targetUtc = Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+      return Math.max(0, Math.round((todayUtc - targetUtc) / 86400000));
+    }
+    if (fallbackAge !== null && fallbackAge !== undefined && fallbackAge !== '') {
+      return Number(fallbackAge);
+    }
+    return null;
+  }
+
   // Evaluates OS Updates, Primary GPU Driver, Hybrid iGPU Driver, BIOS Firmware & Power Plan!
   function evaluateSoftwareAndUpdates(rawData, profile, remoteCfg) {
     const d = rawData || {};
     const rc = remoteCfg || {};
     const osPlat = d.osPlatform || 'Windows';
+    const isPartialWeb = window.isPartialBrowserScan ? window.isPartialBrowserScan(d) : false;
+    const isPreview = d.sourceType === 'Multi-Brand Preview' || d.timestamp === 'Preview Profile';
     const items = [];
 
     // 1. Operating System & Pending Updates
@@ -4214,17 +4249,17 @@ window.LEGION_LOGO_DATA_URI = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAA
       const osTitle = d.osName
         ? `${d.osName}${d.osDisplayVersion ? ' (' + d.osDisplayVersion + ')' : ''}`
         : osPlat;
-      const buildStr = d.osBuild ? `Build ${d.osBuild}` : 'Verified';
+      const buildStr = isPartialWeb ? 'Browser Session' : (d.osBuild ? `Build ${d.osBuild}` : 'Verified');
       const pendingCnt = Number(d.pendingUpdateCount) || 0;
       const pendingList = Array.isArray(d.pendingUpdates) ? d.pendingUpdates : [];
       const rebootReq = Boolean(d.pendingReboot);
-      const kbAge = (d.lastUpdateAgeDays !== null && d.lastUpdateAgeDays !== undefined && d.lastUpdateAgeDays !== '')
-        ? Number(d.lastUpdateAgeDays)
-        : null;
+      const kbAge = computeCalendarAgeDays(d.lastUpdateDate, d.lastUpdateAgeDays, isPreview);
 
       let status = 'healthy';
-      let headline = 'OS & System Drivers Up to Date';
-      let impact = 'Latest OS scheduler, security, and kernel optimizations are active.';
+      let headline = isPartialWeb ? 'OS Patch Dates Require Standalone App' : 'OS & System Drivers Up to Date';
+      let impact = isPartialWeb
+        ? 'Web browsers hide exact OS build numbers, install dates, and KB patch history. Run the Standalone App or Tab 3 scan for exact dates.'
+        : 'Latest OS scheduler, security, and kernel optimizations are active.';
 
       if (rebootReq) {
         status = 'fail';
@@ -4240,14 +4275,22 @@ window.LEGION_LOGO_DATA_URI = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAA
         impact = `Last cumulative patch (${d.lastUpdateId || 'OS Patch'}) is ${kbAge} days old. Check ${osPlat} Update for newer CPU scheduler & security fixes.`;
       }
 
+      const osSetupPart = (d.systemProvisionedDate && d.osInstallDate && d.systemProvisionedDate < d.osInstallDate)
+        ? `Build Upgraded: ${d.osInstallDate} (PC First Boot: ${d.systemProvisionedDate})`
+        : (d.osInstallDate ? `OS Installed: ${d.osInstallDate}` : '');
+      const patchPart = d.lastUpdateId
+        ? `Last Patch: ${d.lastUpdateId}${d.lastUpdateDate ? ' (' + d.lastUpdateDate + (kbAge !== null ? ', ' + kbAge + 'd ago' : '') + ')' : ''}`
+        : '';
+      const osDateInfo = isPartialWeb
+        ? 'OS-Sandboxed in Browser'
+        : ([osSetupPart, patchPart].filter(Boolean).join(' • ') || `${osPlat} Release Verified`);
+
       items.push({
         key: 'os_updates',
         category: 'OPERATING SYSTEM & UPDATES',
         title: osTitle,
         versionBadge: buildStr,
-        dateInfo: d.lastUpdateId
-          ? `${d.osInstallDate ? 'OS Installed: ' + d.osInstallDate + ' • ' : ''}Last Patch: ${d.lastUpdateId}${d.lastUpdateDate ? ' (' + d.lastUpdateDate + ')' : ''}`
-          : `${d.osInstallDate ? 'OS Installed: ' + d.osInstallDate : osPlat + ' Release Verified'}`,
+        dateInfo: osDateInfo,
         status,
         headline,
         impact,
@@ -4264,15 +4307,15 @@ window.LEGION_LOGO_DATA_URI = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAA
     {
       const gpuName = d.gpuName || 'Graphics Adapter';
       const vendor = d.gpuVendor || (gpuName.includes('NVIDIA') ? 'NVIDIA' : gpuName.includes('AMD') ? 'AMD' : gpuName.includes('Intel') ? 'Intel' : 'GPU');
-      const drvVer = d.gpuDriverVersion || 'Installed';
+      const drvVer = d.gpuDriverVersion || (isPartialWeb ? 'WebGL' : 'Installed');
       const drvDate = d.gpuDriverDate || '';
-      const drvAge = (d.gpuDriverAgeDays !== null && d.gpuDriverAgeDays !== undefined && d.gpuDriverAgeDays !== '')
-        ? Number(d.gpuDriverAgeDays)
-        : null;
+      const drvAge = computeCalendarAgeDays(drvDate, d.gpuDriverAgeDays, isPreview);
 
       let status = 'healthy';
-      let headline = `${vendor} Graphics Driver Current`;
-      let impact = `Driver ${drvVer}${drvDate ? ' (' + drvDate + ')' : ''} is recent and ready for full 3D shader & frame-pacing performance.`;
+      let headline = isPartialWeb ? `${vendor} WebGL Renderer Active (Driver Date Sandboxed)` : `${vendor} Graphics Driver Current`;
+      let impact = isPartialWeb
+        ? 'Browsers report GPU model via WebGL but hide INF driver version & release date. Run the Standalone App or Tab 3 scan to verify driver age.'
+        : `Driver ${drvVer}${drvDate ? ' (Released ' + drvDate + ')' : ''} is recent and ready for full 3D shader & frame-pacing performance.`;
 
       if (vendor === 'Microsoft Basic' || gpuName.toLowerCase().includes('basic display')) {
         status = 'fail';
@@ -4292,8 +4335,8 @@ window.LEGION_LOGO_DATA_URI = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAA
         key: 'gpu_driver',
         category: `${vendor.toUpperCase()} GRAPHICS DRIVER`,
         title: gpuName,
-        versionBadge: drvVer ? `v${drvVer.replace(/^v/i, '')}` : 'Verified',
-        dateInfo: drvDate ? `Released: ${drvDate} (${drvAge ?? 0}d ago)` : `${vendor} Hardware Accelerated`,
+        versionBadge: isPartialWeb ? 'WebGL Active' : (drvVer ? `v${drvVer.replace(/^v/i, '')}` : 'Verified'),
+        dateInfo: drvDate ? `INF Released: ${drvDate} (${drvAge ?? 0}d ago)` : (isPartialWeb ? 'Requires Standalone App for Driver Date' : `${vendor} Hardware Accelerated`),
         status,
         headline,
         impact,
@@ -4309,9 +4352,7 @@ window.LEGION_LOGO_DATA_URI = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAA
       const igpuName = String(d.igpuName).trim();
       const igpuVer = d.igpuDriverVersion || 'Installed';
       const igpuDate = d.igpuDriverDate || '';
-      const igpuAge = (d.igpuDriverAgeDays !== null && d.igpuDriverAgeDays !== undefined && d.igpuDriverAgeDays !== '')
-        ? Number(d.igpuDriverAgeDays)
-        : null;
+      const igpuAge = computeCalendarAgeDays(igpuDate, d.igpuDriverAgeDays, isPreview);
       const igpuVendor = igpuName.toUpperCase().includes('AMD') ? 'AMD' : 'Intel';
 
       let status = 'healthy';
@@ -4329,7 +4370,7 @@ window.LEGION_LOGO_DATA_URI = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAA
         category: 'HYBRID / INTEGRATED DISPLAY DRIVER',
         title: igpuName,
         versionBadge: igpuVer,
-        dateInfo: igpuDate ? `Released: ${igpuDate} (${igpuAge ?? 0}d ago)` : 'Hybrid Mode Ready',
+        dateInfo: igpuDate ? `INF Released: ${igpuDate} (${igpuAge ?? 0}d ago)` : 'Hybrid Mode Ready',
         status,
         headline,
         impact,
@@ -4342,15 +4383,15 @@ window.LEGION_LOGO_DATA_URI = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAA
 
     // 4. BIOS / UEFI / System Firmware
     {
-      const biosVer = d.bios || 'Verified';
+      const biosVer = isPartialWeb ? 'Requires App' : (d.bios || 'Verified');
       const biosDate = d.biosDate || '';
-      const biosAge = (d.biosAgeDays !== null && d.biosAgeDays !== undefined && d.biosAgeDays !== '')
-        ? Number(d.biosAgeDays)
-        : null;
+      const biosAge = computeCalendarAgeDays(biosDate, d.biosAgeDays, isPreview);
 
       let status = 'healthy';
-      let headline = 'System BIOS / UEFI Firmware Verified';
-      let impact = `Current firmware (${biosVer}) manages fan curves, CPU voltage/microcode, RAM training, and USB-C power delivery.`;
+      let headline = isPartialWeb ? 'BIOS / UEFI Date Sandboxed in Browser' : 'System BIOS / UEFI Firmware Verified';
+      let impact = isPartialWeb
+        ? 'Web browsers cannot read motherboard SMBIOS version or release date. Run the Standalone App or Tab 3 scan to inspect firmware.'
+        : `Current firmware (${biosVer}${biosDate ? ', released ' + biosDate : ''}) manages fan curves, CPU voltage/microcode, RAM training, and USB-C power delivery.`;
 
       const remoteHasNewerBios = profile.isLegion && rc.latestBiosVersion &&
         String(rc.latestBiosVersion).trim() &&
@@ -4372,7 +4413,7 @@ window.LEGION_LOGO_DATA_URI = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAA
         category: 'BIOS / UEFI SYSTEM FIRMWARE',
         title: `${profile.displayName} Firmware`,
         versionBadge: biosVer,
-        dateInfo: biosDate ? `BIOS Date: ${biosDate} (${biosAge ?? 0}d ago)` : `${profile.shortVendor} Firmware`,
+        dateInfo: biosDate ? `SMBIOS Released: ${biosDate} (${biosAge ?? 0}d ago)` : (isPartialWeb ? 'OS-Sandboxed in Browser' : `${profile.shortVendor} Firmware`),
         status,
         headline,
         impact,
@@ -4423,54 +4464,56 @@ window.LEGION_LOGO_DATA_URI = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAA
 
   function inferCpuEra(cpuName) {
     const s = String(cpuName || '');
-    if (/Ultra\s+[579]\s+2\d{2}/i.test(s)) return '2025 Release (Intel Arrow Lake / Lunar Lake)';
-    if (/Ultra\s+[579]\s+1\d{2}/i.test(s)) return '2024 Release (Intel Meteor Lake)';
-    if (/i[3579]-14\d{2,3}/i.test(s)) return '2024 Release (Intel 14th Gen)';
-    if (/i[3579]-13\d{2,3}/i.test(s)) return '2023 Release (Intel 13th Gen)';
-    if (/i[3579]-12\d{2,3}/i.test(s)) return '2022 Release (Intel 12th Gen)';
-    if (/i[3579]-11\d{2,3}/i.test(s)) return '2021 Release (Intel 11th Gen)';
-    if (/Ryzen\s+AI\s+3\d{2}/i.test(s)) return '2024–2025 Release (AMD Zen 5)';
-    if (/Ryzen\s+[3579]\s+8\d{3}/i.test(s)) return '2024 Release (AMD Hawk Point)';
-    if (/Ryzen\s+[3579]\s+7\d{3}/i.test(s)) return '2023 Release (AMD Ryzen 7000)';
-    if (/Ryzen\s+[3579]\s+6\d{3}/i.test(s)) return '2022 Release (AMD Ryzen 6000)';
-    if (/Snapdragon\s*\(?R?\)?\s*X/i.test(s) || /Oryon/i.test(s)) return '2024–2025 Release (Qualcomm Snapdragon X Oryon)';
-    if (/Apple\s+M4/i.test(s)) return '2024–2025 Release (Apple M4 Silicon)';
-    if (/Apple\s+M3/i.test(s)) return '2023–2024 Release (Apple M3 Silicon)';
-    if (/Apple\s+M2/i.test(s)) return '2022–2023 Release (Apple M2 Silicon)';
-    if (/Apple\s+M1/i.test(s)) return '2020–2021 Release (Apple M1 Silicon)';
-    return 'Modern Multi-Core Architecture';
+    if (/Ultra\s+[579]\s+2\d{2}/i.test(s)) return '2025 Architecture (Intel Arrow Lake / Lunar Lake)';
+    if (/Ultra\s+[579]\s+1\d{2}/i.test(s)) return '2024 Architecture (Intel Meteor Lake)';
+    if (/i[3579]-14\d{2,3}/i.test(s)) return '2024 Architecture (Intel 14th Gen)';
+    if (/i[3579]-13\d{2,3}/i.test(s)) return '2023 Architecture (Intel 13th Gen)';
+    if (/i[3579]-12\d{2,3}/i.test(s)) return '2022 Architecture (Intel 12th Gen)';
+    if (/i[3579]-11\d{2,3}/i.test(s)) return '2021 Architecture (Intel 11th Gen)';
+    if (/Ryzen\s+AI\s+3\d{2}/i.test(s) || /Ryzen\s+[3579]\s+9\d{3}/i.test(s)) return '2024–2025 Architecture (AMD Zen 5)';
+    if (/Ryzen\s+[3579]\s+8\d{3}/i.test(s)) return '2024 Architecture (AMD Hawk Point)';
+    if (/Ryzen\s+[3579]\s+7\d{3}/i.test(s)) return '2023 Architecture (AMD Ryzen 7000)';
+    if (/Ryzen\s+[3579]\s+6\d{3}/i.test(s)) return '2022 Architecture (AMD Ryzen 6000)';
+    if (/Snapdragon\s*\(?R?\)?\s*X/i.test(s) || /Oryon/i.test(s)) return '2024–2025 Architecture (Snapdragon X Oryon)';
+    if (/Apple\s+M5/i.test(s)) return '2025–2026 Architecture (Apple M5 Silicon)';
+    if (/Apple\s+M4/i.test(s)) return '2024–2025 Architecture (Apple M4 Silicon)';
+    if (/Apple\s+M3/i.test(s)) return '2023–2024 Architecture (Apple M3 Silicon)';
+    if (/Apple\s+M2/i.test(s)) return '2022–2023 Architecture (Apple M2 Silicon)';
+    if (/Apple\s+M1/i.test(s)) return '2020–2021 Architecture (Apple M1 Silicon)';
+    return 'Multi-Core Processor';
   }
 
   function inferGpuEra(gpuName) {
     const s = String(gpuName || '');
-    if (/RTX\s*50\d{2}/i.test(s)) return '2025 Release (NVIDIA Blackwell)';
-    if (/RTX\s*40\d{2}/i.test(s)) return '2023 Release (NVIDIA Ada Lovelace)';
-    if (/RTX\s*30\d{2}/i.test(s)) return '2021 Release (NVIDIA Ampere)';
-    if (/RTX\s*20\d{2}/i.test(s)) return '2019 Release (NVIDIA Turing)';
-    if (/RX\s*9\d{3}/i.test(s)) return '2025 Release (AMD RDNA 4)';
-    if (/RX\s*7\d{3}/i.test(s)) return '2023 Release (AMD RDNA 3)';
-    if (/RX\s*6\d{3}/i.test(s)) return '2021 Release (AMD RDNA 2)';
-    if (/Arc\s+B/i.test(s)) return '2025 Release (Intel Battlemage)';
-    if (/Arc/i.test(s)) return '2023–2024 Release (Intel Arc Xe)';
-    if (/Adreno\s*\(?TM?\)?\s*X1/i.test(s) || /Qualcomm.*Adreno/i.test(s)) return '2024–2025 Release (Qualcomm Adreno DirectX 12)';
+    if (/RTX\s*50\d{2}/i.test(s)) return '2025 Architecture (NVIDIA Blackwell)';
+    if (/RTX\s*40\d{2}/i.test(s)) return '2023–2024 Architecture (NVIDIA Ada Lovelace)';
+    if (/RTX\s*30\d{2}/i.test(s)) return '2021 Architecture (NVIDIA Ampere)';
+    if (/RTX\s*20\d{2}/i.test(s)) return '2019 Architecture (NVIDIA Turing)';
+    if (/RX\s*9\d{3}/i.test(s)) return '2025 Architecture (AMD RDNA 4)';
+    if (/RX\s*7\d{3}/i.test(s)) return '2023 Architecture (AMD RDNA 3)';
+    if (/RX\s*6\d{3}/i.test(s)) return '2021 Architecture (AMD RDNA 2)';
+    if (/Arc\s+B/i.test(s)) return '2025 Architecture (Intel Battlemage)';
+    if (/Arc/i.test(s)) return '2023–2024 Architecture (Intel Arc Xe)';
+    if (/Adreno\s*\(?TM?\)?\s*X1/i.test(s) || /Qualcomm.*Adreno/i.test(s)) return '2024–2025 Architecture (Qualcomm Adreno)';
     if (/Iris\s*\(?R?\)?\s*Xe/i.test(s)) return 'Intel Iris Xe Architecture';
-    if (/Apple\s+M4/i.test(s)) return '2024–2025 Release (Apple Metal 3)';
-    if (/Apple\s+M3/i.test(s)) return '2023–2024 Release (Apple Metal 3)';
+    if (/Apple\s+M5/i.test(s)) return '2025–2026 Architecture (Apple Metal)';
+    if (/Apple\s+M4/i.test(s)) return '2024–2025 Architecture (Apple Metal 3)';
+    if (/Apple\s+M3/i.test(s)) return '2023–2024 Architecture (Apple Metal 3)';
     return 'Hardware Accelerated Graphics';
   }
 
   function inferSystemModelYear(d, cpuEra, gpuEra) {
     if (d.systemProvisionedDate && /^\d{4}/.test(d.systemProvisionedDate)) {
-      return `${d.systemProvisionedDate.slice(0, 4)} Production`;
+      return `${d.systemProvisionedDate.slice(0, 4)} System Setup`;
     }
     const ymCpu = cpuEra.match(/^(\d{4})/);
     const ymGpu = gpuEra.match(/^(\d{4})/);
     if (ymCpu && ymGpu) {
-      return `${Math.max(Number(ymCpu[1]), Number(ymGpu[1]))} Model Era`;
+      return `${Math.max(Number(ymCpu[1]), Number(ymGpu[1]))} Hardware Generation`;
     }
-    if (ymCpu) return `${ymCpu[1]} Model Era`;
+    if (ymCpu) return `${ymCpu[1]} Hardware Generation`;
     if (d.internalDisplayYear && Number(d.internalDisplayYear) >= 2015) {
-      return `${d.internalDisplayYear} Hardware`;
+      return `${d.internalDisplayYear} Display Spec`;
     }
     if (d.biosDate && /^\d{4}/.test(d.biosDate)) {
       return `${d.biosDate.slice(0, 4)} Firmware Era`;
@@ -4480,95 +4523,171 @@ window.LEGION_LOGO_DATA_URI = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAA
 
   function resolveHardwareTimeline(rawData, profile, appVer) {
     const d = rawData || {};
+    const isPartialWeb = window.isPartialBrowserScan ? window.isPartialBrowserScan(d) : false;
+    const isPreview = d.sourceType === 'Multi-Brand Preview' || d.timestamp === 'Preview Profile';
     const cpuEra = inferCpuEra(d.cpuName);
     const gpuEra = inferGpuEra(d.gpuName);
-    const modelYearLabel = inferSystemModelYear(d, cpuEra, gpuEra);
+    const modelYearLabel = isPartialWeb ? 'Browser Scan — Partial' : inferSystemModelYear(d, cpuEra, gpuEra);
 
-    const dispYearStr = d.internalDisplayYear
-      ? `Panel Made ${d.internalDisplayYear}${d.internalDisplayWeek ? ' (Wk ' + d.internalDisplayWeek + ')' : ''}`
-      : modelYearLabel;
+    let dispYearStr = modelYearLabel;
+    if (d.internalDisplayYear && d.internalDisplayWeek) {
+      dispYearStr = `Manufactured ${d.internalDisplayYear} (Wk ${d.internalDisplayWeek})`;
+    } else if (d.internalDisplayYear && d.internalDisplayIsModelYear) {
+      dispYearStr = `EDID Model Year: ${d.internalDisplayYear}`;
+    } else if (d.internalDisplayYear) {
+      dispYearStr = `EDID Panel Spec: ${d.internalDisplayYear}`;
+    } else if (isPartialWeb) {
+      dispYearStr = `Live ${d.displayHz || 60}Hz Refresh`;
+    }
+
+    const cleanChassisName = typeof window.formatCleanDeviceHeader === 'function'
+      ? window.formatCleanDeviceHeader(profile.displayName, d.model)
+      : (profile.displayName || d.model || 'System');
+
+    const kbAge = computeCalendarAgeDays(d.lastUpdateDate, d.lastUpdateAgeDays, isPreview);
+    const biosAge = computeCalendarAgeDays(d.biosDate, d.biosAgeDays, isPreview);
+    const gpuAge = computeCalendarAgeDays(d.gpuDriverDate, d.gpuDriverAgeDays, isPreview);
+    const igpuAge = computeCalendarAgeDays(d.igpuDriverDate, d.igpuDriverAgeDays, isPreview);
+
+    const ramTypeClean = d.ramType || 'DDR5';
+    const ramBadge = isPartialWeb
+      ? 'Requires Standalone App'
+      : (d.ramPartNumber
+          ? `Module: ${d.ramPartNumber}`
+          : `${ramTypeClean}${d.ramSpeedMHz ? '-' + d.ramSpeedMHz : ''} Standard`);
 
     const internalItems = [
       {
         label: 'System Chassis & Board',
-        name: `${profile.displayName} (${d.model || 'System'})`,
-        dateBadge: d.systemProvisionedDate ? `Factory Setup: ${d.systemProvisionedDate}` : modelYearLabel,
-        subNote: `${modelYearLabel} • Manufacturer: ${d.manufacturer || profile.shortVendor}`
+        name: cleanChassisName,
+        dateBadge: isPartialWeb
+          ? 'Browser Session'
+          : (d.systemProvisionedDate ? `First Boot: ${d.systemProvisionedDate}` : modelYearLabel),
+        subNote: `${d.boardModel ? 'Board ' + d.boardModel + ' • ' : ''}Vendor: ${d.manufacturer || profile.shortVendor}`
       },
       {
         label: 'Processor (CPU)',
         name: d.cpuName || 'Processor',
         dateBadge: cpuEra,
-        subNote: d.systemProvisionedDate ? `Provisioned ${d.systemProvisionedDate}` : 'Primary Compute Silicon'
+        subNote: `${d.cpuCores ? d.cpuCores + ' Cores / ' : ''}${d.cpuThreads ? d.cpuThreads + ' Logical Threads' : 'Primary Compute Silicon'}`
       },
       {
         label: 'Graphics (GPU)',
         name: d.gpuName || 'Graphics',
         dateBadge: gpuEra,
-        subNote: d.gpuDriverDate ? `Active Driver Built ${d.gpuDriverDate}` : '3D Graphics Silicon'
+        subNote: d.gpuDriverDate
+          ? `Active Driver Released: ${d.gpuDriverDate}${gpuAge !== null ? ' (' + gpuAge + 'd ago)' : ''}`
+          : (isPartialWeb ? 'WebGL Renderer • Driver Date Sandboxed' : '3D Graphics Silicon')
       },
       {
         label: profile.isDesktop ? 'Primary Display Output' : 'Internal Display Panel',
-        name: `${d.internalDisplayMfg || (profile.isLegion ? 'Samsung PureSight OLED' : (profile.isDesktop ? 'Connected Display Monitor' : 'Built-In Display'))} (${d.maxDisplayHz || d.displayHz || 60}Hz)`,
+        name: `${d.internalDisplayMfg || (profile.isLegion ? 'Samsung PureSight OLED' : (profile.isDesktop ? 'Connected Display Monitor' : 'Built-In Display'))}${d.internalDisplayModel ? ' [' + d.internalDisplayModel + ']' : ''} (${d.maxDisplayHz || d.displayHz || 60}Hz)`,
         dateBadge: dispYearStr,
-        subNote: profile.isDesktop ? 'Connected Display EDID Stamp' : 'EDID Hardware Manufacture Stamp'
+        subNote: d.internalDisplayDrvDate
+          ? `Monitor Profile Date: ${d.internalDisplayDrvDate} • VESA EDID Readout`
+          : (isPartialWeb ? 'Browser Refresh Rate Probe' : 'VESA EDID Hardware Readout')
       },
       {
         label: 'System Memory (RAM)',
-        name: `${d.ramTotalGB || 16}GB ${d.ramType || 'DDR5'} @ ${d.ramSpeedMHz || 5600} MT/s`,
-        dateBadge: (d.ramType || 'DDR5').includes('5') ? 'DDR5 Generation (2022+)' : 'DDR4 Generation',
-        subNote: d.ramSoldered
-          ? 'Factory-Soldered / Unified Onboard Package'
-          : (profile.isDesktop && profile.formFactor === 'Desktop PC'
-              ? `${d.ramSticks || 2}x 288-Pin Desktop DIMM Modules`
-              : `${d.ramSticks || 2}x Removable SO-DIMM Modules`)
+        name: isPartialWeb
+          ? `~${d.ramTotalGB || 16}GB System Memory (Browser Estimate)`
+          : `${d.ramTotalGB || 16}GB ${ramTypeClean}${d.ramSpeedMHz ? ' @ ' + d.ramSpeedMHz + ' MT/s' : ''}`,
+        dateBadge: ramBadge,
+        subNote: isPartialWeb
+          ? 'Run Standalone App / Tab 3 for exact DIMM clock, vendor & slot count'
+          : (d.ramSoldered
+              ? 'Factory-Soldered / Unified Onboard Package'
+              : `${d.ramManufacturer ? d.ramManufacturer + ' • ' : ''}${profile.isDesktop && profile.formFactor === 'Desktop PC' ? (d.ramSticks || 2) + 'x 288-Pin Desktop DIMMs' : (d.ramSticks || 2) + 'x Removable SO-DIMM Modules'}`)
       },
       {
         label: 'Primary NVMe Storage',
-        name: d.ssdModel || 'NVMe SSD',
-        dateBadge: d.ssdInstallDate ? `Configured: ${d.ssdInstallDate}` : modelYearLabel,
-        subNote: `${d.ssdHealthPct ?? 99}% Lifespan Remaining`
+        name: isPartialWeb ? 'OS-Sandboxed System Drive' : (d.ssdModel || 'NVMe SSD'),
+        dateBadge: isPartialWeb
+          ? 'Requires Standalone App'
+          : (d.ssdInstallDate ? `First Detected: ${d.ssdInstallDate}` : modelYearLabel),
+        subNote: isPartialWeb
+          ? 'Run Standalone App / Tab 3 for NVMe model, SMART & first-boot date'
+          : `${d.ssdHealthPct ?? 99}% SMART Lifespan Remaining`
       },
       (profile.isDesktop || d.hasBattery === false) ? {
         label: 'System Power Supply (AC Mains)',
         name: `${profile.formFactor || 'Desktop'} Direct AC Mains Power Supply`,
-        dateBadge: d.systemProvisionedDate ? `Provisioned: ${d.systemProvisionedDate}` : modelYearLabel,
+        dateBadge: isPartialWeb ? 'AC Mains' : (d.systemProvisionedDate ? `First Boot: ${d.systemProvisionedDate}` : modelYearLabel),
         subNote: `Direct AC Power • ${d.powerPlan || 'Balanced'} Boost Profile`
       } : {
         label: 'Internal Battery Pack',
-        name: `${Number(d.batteryDesignWh || 72).toFixed(1)}Wh Li-Ion Power Pack`,
-        dateBadge: d.systemProvisionedDate ? `Provisioned: ${d.systemProvisionedDate}` : modelYearLabel,
-        subNote: `${d.batteryHealthPct ?? 100}% Health • ${d.batteryCycles ?? 0} Cycles`
+        name: isPartialWeb
+          ? 'OS-Sandboxed Laptop Battery'
+          : `${Number(d.batteryDesignWh || 72).toFixed(1)}Wh Li-Ion Pack${d.batteryPartId ? ' (' + d.batteryPartId + ')' : ''}`,
+        dateBadge: isPartialWeb
+          ? 'Requires Standalone App'
+          : (d.systemProvisionedDate ? `First Boot: ${d.systemProvisionedDate}` : modelYearLabel),
+        subNote: isPartialWeb
+          ? 'Run Standalone App / Tab 3 for exact Wh design/full capacity & cycles'
+          : `${d.batteryFullWh ? Number(d.batteryFullWh).toFixed(1) + 'Wh Full • ' : ''}${d.batteryHealthPct ?? 100}% Health • ${d.batteryCycles ?? 0} Cycles`
       }
     ];
 
-    const externalItems = Array.isArray(d.externalDevices) && d.externalDevices.length > 0
-      ? d.externalDevices.map(ext => ({
-          label: ext.category || 'External Device',
-          name: ext.name || 'Connected Device',
-          dateBadge: ext.productDate || 'Connected',
-          subNote: ext.driverDate || 'Active Peripheral'
-        }))
-      : [];
+    const rawExts = Array.isArray(d.externalDevices) ? d.externalDevices : [];
+    const externalItems = rawExts.map(ext => {
+      const isConn = ext.isConnected !== undefined ? Boolean(ext.isConnected) : !/\(Offline\)/i.test(String(ext.productDate || ''));
+      return {
+        label: ext.category || 'External Device',
+        name: ext.name || 'Connected Device',
+        isConnected: isConn,
+        dateBadge: ext.productDate || (isConn ? 'Connected Now' : 'Paired (Offline)'),
+        subNote: ext.driverDate || 'Peripheral'
+      };
+    });
+
+    const connectedExternalCount = externalItems.filter(e => e.isConnected).length;
+    const pairedOfflineCount = externalItems.length - connectedExternalCount;
+    const externalSummaryBadge = externalItems.length === 0
+      ? '0 Active'
+      : (pairedOfflineCount > 0
+          ? `${connectedExternalCount} Active • ${pairedOfflineCount} Paired`
+          : `${connectedExternalCount} Connected`);
+
+    const osUpgradeVsSetup = Boolean(d.systemProvisionedDate && d.osInstallDate && d.systemProvisionedDate < d.osInstallDate);
+    const osBadgeStr = isPartialWeb
+      ? 'Browser Session'
+      : (osUpgradeVsSetup
+          ? `Build Upgraded: ${d.osInstallDate}`
+          : (d.osInstallDate ? `OS Installed: ${d.osInstallDate}` : (d.osBuild ? `Build ${d.osBuild}` : 'Active OS')));
+    const osSubParts = [];
+    if (isPartialWeb) {
+      osSubParts.push('Run Standalone App / Tab 3 for OS install & KB patch dates');
+    } else {
+      if (osUpgradeVsSetup) osSubParts.push(`Initial PC Setup: ${d.systemProvisionedDate}`);
+      if (d.lastUpdateDate) {
+        osSubParts.push(`Last Patch (${d.lastUpdateId || 'Update'}): ${d.lastUpdateDate}${kbAge !== null ? ' (' + kbAge + 'd ago)' : ''}`);
+      } else if (d.osBuild) {
+        osSubParts.push(`Build ${d.osBuild}`);
+      }
+    }
 
     const softwareItems = [
       {
         label: 'Operating System',
         name: `${d.osName || d.osPlatform || 'OS'}${d.osDisplayVersion ? ' (' + d.osDisplayVersion + ')' : ''}`,
-        dateBadge: d.osInstallDate ? `Installed: ${d.osInstallDate}` : (d.osBuild ? `Build ${d.osBuild}` : 'Active OS'),
-        subNote: d.lastUpdateDate ? `Last Patch (${d.lastUpdateId || 'Update'}): ${d.lastUpdateDate}` : `Build ${d.osBuild || 'Verified'}`
+        dateBadge: osBadgeStr,
+        subNote: osSubParts.join(' • ') || 'Verified'
       },
       {
         label: 'BIOS / UEFI Firmware',
-        name: `BIOS ${d.bios || 'Verified'}`,
-        dateBadge: d.biosDate ? `Released: ${d.biosDate}` : 'OEM Verified',
-        subNote: d.biosAgeDays !== null && d.biosAgeDays !== undefined ? `${d.biosAgeDays} days old` : `${profile.shortVendor} System Firmware`
+        name: isPartialWeb ? 'Motherboard UEFI Firmware' : `BIOS ${d.bios || 'Verified'}`,
+        dateBadge: isPartialWeb ? 'Requires Standalone App' : (d.biosDate ? `Released: ${d.biosDate}` : 'SMBIOS Verified'),
+        subNote: isPartialWeb
+          ? 'Browsers cannot read SMBIOS release dates'
+          : (biosAge !== null ? `${biosAge} days old • ${profile.shortVendor} Firmware` : `${profile.shortVendor} System Firmware`)
       },
       {
         label: 'Primary Graphics Driver',
-        name: `${d.gpuVendor || 'GPU'} Driver ${d.gpuDriverVersion || 'Installed'}`,
-        dateBadge: d.gpuDriverDate ? `Released: ${d.gpuDriverDate}` : 'Hardware Verified',
-        subNote: d.gpuDriverAgeDays !== null && d.gpuDriverAgeDays !== undefined ? `${d.gpuDriverAgeDays} days old` : d.gpuName
+        name: isPartialWeb ? `${d.gpuName || 'WebGL Renderer'}` : `${d.gpuVendor || 'GPU'} Driver ${d.gpuDriverVersion || 'Installed'}`,
+        dateBadge: isPartialWeb ? 'Requires Standalone App' : (d.gpuDriverDate ? `Released: ${d.gpuDriverDate}` : 'Driver Active'),
+        subNote: isPartialWeb
+          ? 'Browsers cannot read INF driver version or release date'
+          : (gpuAge !== null ? `${gpuAge} days old • ${d.gpuName || ''}` : (d.gpuName || 'Hardware Accelerated'))
       }
     ];
 
@@ -4577,15 +4696,19 @@ window.LEGION_LOGO_DATA_URI = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAA
         label: 'Hybrid / Integrated GPU Driver',
         name: `${d.igpuName} (${d.igpuDriverVersion || 'Active'})`,
         dateBadge: d.igpuDriverDate ? `Released: ${d.igpuDriverDate}` : 'Hybrid Active',
-        subNote: d.igpuDriverAgeDays !== null && d.igpuDriverAgeDays !== undefined ? `${d.igpuDriverAgeDays} days old` : 'Display Handoff Driver'
+        subNote: igpuAge !== null ? `${igpuAge} days old • Display Handoff Driver` : 'Display Handoff Driver'
       });
     }
 
+    const releaseBuildDate = window.LEGION_APP_UPDATED_AT
+      || (Array.isArray(window.LEGION_VERSION_CHANGELOG) && window.LEGION_VERSION_CHANGELOG[0] && window.LEGION_VERSION_CHANGELOG[0].date)
+      || '2026-11-30';
+
     softwareItems.push({
       label: 'Diagnostic Application',
-      name: `Legion Pulse v${appVer || '4.03'}`,
-      dateBadge: 'Built: 2026-11-29',
-      subNote: 'Standalone Offline-First Suite'
+      name: `Legion Pulse v${appVer || window.LEGION_APP_VERSION || '8.02'}`,
+      dateBadge: `Release Date: ${releaseBuildDate}`,
+      subNote: 'Standalone Offline-First Diagnostic Suite'
     });
 
     return {
@@ -4593,6 +4716,9 @@ window.LEGION_LOGO_DATA_URI = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAA
       cpuEra,
       gpuEra,
       dispYearStr,
+      connectedExternalCount,
+      pairedOfflineCount,
+      externalSummaryBadge,
       internalItems,
       externalItems,
       softwareItems
@@ -4732,10 +4858,24 @@ window.LEGION_LOGO_DATA_URI = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAA
       "$batFull = Get-CimInstance -Namespace root\\WMI -ClassName BatteryFullChargedCapacity | Select-Object -First 1",
       "$batCycle = Get-CimInstance -Namespace root\\WMI -ClassName BatteryCycleCount | Select-Object -First 1",
       "$fallbackWh = if ([string]$cs.Manufacturer -match 'Microsoft' -or [string]$cs.Model -match 'Surface') { 50.0 } else { 70.0 }",
-      "$designWh = if ($batStatic -and $batStatic.DesignedCapacity) { [math]::Round($batStatic.DesignedCapacity / 1000, 1) } else { $fallbackWh }",
-      "$fullWh = if ($batFull -and $batFull.FullChargedCapacity) { [math]::Round($batFull.FullChargedCapacity / 1000, 1) } else { $designWh }",
-      "$wearPct = if ($designWh -gt 0) { [math]::Max(0, [math]::Round((1 - ($fullWh / $designWh)) * 100, 1)) } else { 0 }",
+      "$designWh = if ($batStatic -and $batStatic.DesignedCapacity) { [math]::Round($batStatic.DesignedCapacity / 1000, 1) } else { 0.0 }",
+      "$fullWh = if ($batFull -and $batFull.FullChargedCapacity) { [math]::Round($batFull.FullChargedCapacity / 1000, 1) } else { 0.0 }",
       "$cycles = if ($batCycle -and $null -ne $batCycle.CycleCount) { [int]$batCycle.CycleCount } else { 0 }",
+      "if ($designWh -le 0 -or $fullWh -le 0) {",
+      "    $tmpBx = Join-Path $env:TEMP 'lp-manual-bat.xml'",
+      "    powercfg /batteryreport /xml /output $tmpBx 2>$null | Out-Null",
+      "    if (Test-Path $tmpBx) {",
+      "        [xml]$bx = Get-Content $tmpBx -Raw",
+      "        $bn = $bx.BatteryReport.Batteries.Battery | Select-Object -First 1",
+      "        if ($bn -and [double]$bn.DesignCapacity -gt 1000) { $designWh = [math]::Round([double]$bn.DesignCapacity / 1000, 1) }",
+      "        if ($bn -and [double]$bn.FullChargeCapacity -gt 1000) { $fullWh = [math]::Round([double]$bn.FullChargeCapacity / 1000, 1) }",
+      "        if ($cycles -le 0 -and $bn -and [int]$bn.CycleCount -gt 0) { $cycles = [int]$bn.CycleCount }",
+      "        Remove-Item $tmpBx -Force -ErrorAction SilentlyContinue",
+      "    }",
+      "}",
+      "if ($designWh -le 0) { $designWh = if ($fullWh -gt 0) { $fullWh } else { $fallbackWh } }",
+      "if ($fullWh -le 0) { $fullWh = $designWh }",
+      "$wearPct = if ($designWh -gt 0) { [math]::Max(0, [math]::Round((1 - ($fullWh / $designWh)) * 100, 1)) } else { 0 }",
       "",
       "$tz = Get-CimInstance -Namespace root\\WMI -ClassName MSAcpi_ThermalZoneTemperature | Select-Object -First 1",
       "$cpuTemp = if ($tz -and $tz.CurrentTemperature) { [math]::Round(($tz.CurrentTemperature / 10) - 273.15, 0) } else { $null }",
@@ -4744,6 +4884,9 @@ window.LEGION_LOGO_DATA_URI = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAA
       "$whea = @(Get-WinEvent -FilterHashtable @{LogName='System'; ProviderName='Microsoft-Windows-WHEA-Logger'; StartTime=$since} -ErrorAction SilentlyContinue).Count",
       "",
       "$os = Get-CimInstance Win32_OperatingSystem",
+      "$hf = Get-HotFix | Where-Object { $_.InstalledOn } | Sort-Object InstalledOn -Descending | Select-Object -First 1",
+      "$biosDtUtc = if ($bios -and $bios.ReleaseDate) { $bios.ReleaseDate.ToUniversalTime().ToString('yyyy-MM-dd') } else { '' }",
+      "$gpuDrvUtc = if ($gpuCtrl -and $gpuCtrl.DriverDate) { $gpuCtrl.DriverDate.ToUniversalTime().ToString('yyyy-MM-dd') } else { '' }",
       "$sysVol = Get-Volume -DriveLetter C -ErrorAction SilentlyContinue",
       "$ssdTotGB = if ($sysVol -and $sysVol.Size -gt 0) { [math]::Round($sysVol.Size / 1GB, 1) } elseif ($disk -and $disk.Size -gt 0) { [math]::Round($disk.Size / 1GB, 1) } else { 512 }",
       "$ssdFreeGB = if ($sysVol -and $sysVol.SizeRemaining -gt 0) { [math]::Round($sysVol.SizeRemaining / 1GB, 1) } else { 120 }",
@@ -4758,12 +4901,18 @@ window.LEGION_LOGO_DATA_URI = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAA
       "    hasBattery       = $hasBat",
       "    osName           = if ($os -and $os.Caption) { [string]$os.Caption } else { 'Microsoft Windows' }",
       "    osBuild          = if ($os -and $os.BuildNumber) { [string]$os.BuildNumber } else { '' }",
+      "    osInstallDate    = if ($os -and $os.InstallDate) { $os.InstallDate.ToLocalTime().ToString('yyyy-MM-dd') } else { '' }",
+      "    lastUpdateId     = if ($hf -and $hf.HotFixID) { [string]$hf.HotFixID } else { '' }",
+      "    lastUpdateDate   = if ($hf -and $hf.InstalledOn) { $hf.InstalledOn.ToString('yyyy-MM-dd') } else { '' }",
       "    bios             = [string]$bios.SMBIOSBIOSVersion",
+      "    biosDate         = $biosDtUtc",
       "    cpuName          = [string]$cpu.Name",
       "    cpuThreads       = if ($cpu.NumberOfLogicalProcessors) { [int]$cpu.NumberOfLogicalProcessors } else { 8 }",
       "    cpuTempC         = $cpuTemp",
       "    cpuLoadPct       = $cpu.LoadPercentage",
       "    gpuName          = [string]$gpuName",
+      "    gpuDriverVersion = if ($gpuCtrl -and $gpuCtrl.DriverVersion) { [string]$gpuCtrl.DriverVersion } else { '' }",
+      "    gpuDriverDate    = $gpuDrvUtc",
       "    gpuTempC         = $gpuTemp",
       "    pcieGen          = [string]$pcieGen",
       "    pcieWidth        = [string]$pcieWidth",
@@ -5339,6 +5488,7 @@ window.LEGION_LOGO_DATA_URI = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAA
         manufacturer: String(rawInput.manufacturer || 'System Vendor'),
         model: String(rawInput.model || 'Windows PC'),
         friendlyModel: String(rawInput.friendlyModel || rawInput.model || 'Windows PC'),
+        boardModel: String(rawInput.boardModel || ''),
         bios: String(rawInput.bios || 'UEFI'),
         biosDate: String(rawInput.biosDate || ''),
         biosAgeDays: safeNumOrNull(rawInput.biosAgeDays),
@@ -5346,8 +5496,11 @@ window.LEGION_LOGO_DATA_URI = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAA
         osInstallDate: String(rawInput.osInstallDate || ''),
         ssdInstallDate: String(rawInput.ssdInstallDate || ''),
         internalDisplayMfg: String(rawInput.internalDisplayMfg || ''),
+        internalDisplayModel: String(rawInput.internalDisplayModel || ''),
         internalDisplayYear: safeNumOrNull(rawInput.internalDisplayYear),
         internalDisplayWeek: safeNumOrNull(rawInput.internalDisplayWeek),
+        internalDisplayIsModelYear: Boolean(rawInput.internalDisplayIsModelYear),
+        internalDisplayDrvDate: String(rawInput.internalDisplayDrvDate || ''),
         externalDevices: Array.isArray(rawInput.externalDevices) ? rawInput.externalDevices : [],
         osName: String(rawInput.osName || 'Microsoft Windows 11'),
         osDisplayVersion: String(rawInput.osDisplayVersion || ''),
@@ -5360,6 +5513,7 @@ window.LEGION_LOGO_DATA_URI = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAA
         pendingUpdates: Array.isArray(rawInput.pendingUpdates) ? rawInput.pendingUpdates.map(String) : [],
         powerPlan: String(rawInput.powerPlan || 'Balanced'),
         cpuName: String(rawInput.cpuName || 'Processor'),
+        cpuCores: safeNum(rawInput.cpuCores, 0),
         cpuThreads: safeNum(rawInput.cpuThreads, 0) || state.browser.threads || 8,
         cpuTempC,
         cpuLoadPct,
@@ -5384,6 +5538,8 @@ window.LEGION_LOGO_DATA_URI = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAA
         ramSticks,
         ramSpeedMHz,
         ramType,
+        ramPartNumber: String(rawInput.ramPartNumber || ''),
+        ramManufacturer: String(rawInput.ramManufacturer || ''),
         ramSoldered,
         dualChannel: ramSoldered ? true : dualChannel,
         ssdModel,
@@ -5395,6 +5551,8 @@ window.LEGION_LOGO_DATA_URI = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAA
         ssdTotalGB: safeNum(rawInput.ssdTotalGB, 0),
         ssdFreeGB: safeNum(rawInput.ssdFreeGB, 0),
         ssdFreePct: safeNum(rawInput.ssdFreePct, 50),
+        batteryPartId: String(rawInput.batteryPartId || ''),
+        batteryManufacturer: String(rawInput.batteryManufacturer || ''),
         batteryDesignWh,
         batteryFullWh,
         batteryWearPct,
@@ -6936,17 +7094,16 @@ window.LEGION_LOGO_DATA_URI = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAA
       if (!cur || !cur.data) return;
       const d = cur.data;
       const profile = getActiveBrandProfile();
-      const sw = (cur.softwareReport && Array.isArray(cur.softwareReport.items))
-        ? cur.softwareReport
-        : (window.LegionSystemProfiles
-            ? window.LegionSystemProfiles.evaluateSoftwareAndUpdates(d, profile, window.LEGION_REMOTE_CONFIG || {})
-            : { items: [], flaggedCount: 0, criticalCount: 0 });
+      // Always recompute live software ages & product timeline dynamically from raw scan data (never stale!)
+      const sw = window.LegionSystemProfiles
+        ? window.LegionSystemProfiles.evaluateSoftwareAndUpdates(d, profile, window.LEGION_REMOTE_CONFIG || {})
+        : (cur.softwareReport || { items: [], flaggedCount: 0, criticalCount: 0 });
+      cur.softwareReport = sw;
 
-      const tl = (cur.hardwareTimeline && Array.isArray(cur.hardwareTimeline.internalItems) && cur.hardwareTimeline.internalItems.length > 0)
-        ? cur.hardwareTimeline
-        : (window.LegionSystemProfiles && typeof window.LegionSystemProfiles.resolveHardwareTimeline === 'function'
-            ? window.LegionSystemProfiles.resolveHardwareTimeline(d, profile, window.LEGION_APP_VERSION || '4.03')
-            : { modelYearLabel: 'Current Generation', cpuEra: '', gpuEra: '', dispYearStr: 'Verified Panel', internalItems: [], externalItems: [], softwareItems: [] });
+      const tl = (window.LegionSystemProfiles && typeof window.LegionSystemProfiles.resolveHardwareTimeline === 'function')
+        ? window.LegionSystemProfiles.resolveHardwareTimeline(d, profile, window.LEGION_APP_VERSION || '8.02')
+        : (cur.hardwareTimeline || { modelYearLabel: 'Current Generation', cpuEra: '', gpuEra: '', dispYearStr: 'Verified Panel', externalSummaryBadge: '0 Active', internalItems: [], externalItems: [], softwareItems: [] });
+      cur.hardwareTimeline = tl;
 
       // Update Header Brand & Boot Spec Cards dynamically for ANY PC, Laptop, or Apple Mac!
       const isDesk = Boolean(profile.isDesktop || d.hasBattery === false);
@@ -7133,10 +7290,10 @@ window.LEGION_LOGO_DATA_URI = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAA
                 PRODUCT &amp; SYSTEM DATES
               </span>
               <span class="px-2.5 py-1 rounded-lg bg-[#090c12] border border-slate-800 font-mono text-[11px] text-slate-200">
-                Internal: <strong class="text-white">${escapeHtml(d.systemProvisionedDate ? 'Setup ' + d.systemProvisionedDate : tl.modelYearLabel)}</strong> &bull; ${escapeHtml(tl.dispYearStr)}
+                Internal: <strong class="text-white">${escapeHtml(d.systemProvisionedDate ? 'First Boot ' + d.systemProvisionedDate : tl.modelYearLabel)}</strong> &bull; ${escapeHtml(tl.dispYearStr)}
               </span>
               <span class="px-2.5 py-1 rounded-lg bg-[#090c12] border border-slate-800 font-mono text-[11px] text-slate-200">
-                External: <strong class="text-[#10b981]">${tl.externalItems.length} Connected</strong>${tl.externalItems.length > 0 ? ' (' + escapeHtml(tl.externalItems[0].name) + (tl.externalItems.length > 1 ? ' +' + (tl.externalItems.length - 1) : '') + ')' : ''}
+                External: <strong class="text-[#10b981]">${escapeHtml(tl.externalSummaryBadge || (tl.externalItems.length + ' Active'))}</strong>${tl.externalItems.length > 0 ? ' (' + escapeHtml(tl.externalItems[0].name) + (tl.externalItems.length > 1 ? ' +' + (tl.externalItems.length - 1) : '') + ')' : ''}
               </span>
               <span class="px-2.5 py-1 rounded-lg bg-[#090c12] border border-slate-800 font-mono text-[11px] text-slate-200">
                 OS / BIOS: <strong class="text-white">${escapeHtml(d.osInstallDate || 'Verified')}</strong>${d.biosDate ? ' &bull; BIOS ' + escapeHtml(d.biosDate) : ''}
@@ -7230,10 +7387,15 @@ window.LEGION_LOGO_DATA_URI = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAA
         `;
 
         const extHtml = tl.externalItems.length > 0
-          ? tl.externalItems.map(r => renderDateRow(r, 'bg-[#10b981]/15 text-[#10b981] border-[#10b981]/35')).join('')
+          ? tl.externalItems.map(r => renderDateRow(
+              r,
+              r.isConnected !== false
+                ? 'bg-[#10b981]/15 text-[#10b981] border-[#10b981]/35'
+                : 'bg-slate-800 text-slate-300 border-slate-700'
+            )).join('')
           : `
             <div class="rounded-xl bg-[#111622] border border-slate-800/90 p-4 text-xs text-slate-400 leading-relaxed">
-              No external monitors, Bluetooth devices, or external USB storage peripherals are currently reported active. Plug in or pair an external device and click <strong class="text-white">Re-Scan System &amp; Drivers</strong> to inspect its manufacture / connection &amp; driver dates.
+              No external monitors, paired Bluetooth peripherals, or external USB storage/audio devices are currently listed. Plug in or pair an external device and click <strong class="text-white">Re-Scan System &amp; Drivers</strong> to inspect its connection, pairing &amp; driver dates.
             </div>
           `;
 
@@ -7247,10 +7409,10 @@ window.LEGION_LOGO_DATA_URI = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAA
                 <span class="text-xs font-mono text-[#00d2ff]">${escapeHtml(tl.modelYearLabel)}</span>
               </div>
               <h3 class="text-xl sm:text-2xl font-black text-white mt-1">
-                When Your Hardware, Peripherals &amp; System Software Were Made / Installed
+                Hardware, Peripheral &amp; System Software Dates
               </h3>
               <p class="text-xs sm:text-sm text-slate-400 mt-0.5">
-                Combines EDID display manufacture stamps, silicon release eras, factory storage/chassis provisioning dates, connected external peripherals, and OS / BIOS / GPU driver release dates.
+                Verified from raw SMBIOS release strings, UTC INF driver timestamps, VESA E-EDID display descriptors, live vs. paired Bluetooth PnP telemetry, and OS patch records.
               </p>
             </div>
           </div>
@@ -7271,7 +7433,7 @@ window.LEGION_LOGO_DATA_URI = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAA
             <div class="rounded-2xl bg-[#090c12] border border-[#10b981]/30 p-4 space-y-3">
               <div class="flex items-center justify-between border-b border-slate-800 pb-2.5">
                 <h4 class="text-sm font-black text-white">2. External Displays &amp; Devices</h4>
-                <span class="text-[10px] font-mono font-bold uppercase text-[#10b981]">${tl.externalItems.length} Connected</span>
+                <span class="text-[10px] font-mono font-bold uppercase text-[#10b981]">${escapeHtml(tl.externalSummaryBadge || (tl.externalItems.length + ' Active'))}</span>
               </div>
               <div class="space-y-2.5 max-h-[520px] overflow-y-auto pr-1">
                 ${extHtml}
@@ -11833,6 +11995,29 @@ window.LEGION_LOGO_DATA_URI = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAA
       );
     }
 
+    const liveScan0 = (typeof state !== 'undefined' && state.history && state.history[0]) ? state.history[0] : null;
+    const liveTl = liveScan0 && liveScan0.hardwareTimeline ? liveScan0.hardwareTimeline : null;
+    const liveData = liveScan0 && liveScan0.data ? liveScan0.data : {};
+    const tab2TimelineCheck = liveTl ? {
+      biosDate: liveData.biosDate || '',
+      biosAgeDays: liveData.biosAgeDays,
+      gpuDriverDate: liveData.gpuDriverDate || '',
+      gpuDriverAgeDays: liveData.gpuDriverAgeDays,
+      igpuDriverDate: liveData.igpuDriverDate || '',
+      igpuDriverAgeDays: liveData.igpuDriverAgeDays,
+      lastUpdateDate: liveData.lastUpdateDate || '',
+      lastUpdateAgeDays: liveData.lastUpdateAgeDays,
+      batteryDesignWh: liveData.batteryDesignWh,
+      batteryFullWh: liveData.batteryFullWh,
+      externalSummaryBadge: liveTl.externalSummaryBadge || '',
+      col1Chassis: liveTl.internalItems[0] || null,
+      col1Display: liveTl.internalItems[3] || null,
+      col1Ram: liveTl.internalItems[4] || null,
+      col1Battery: liveTl.internalItems[6] || null,
+      col2Sample: (liveTl.externalItems || []).slice(0, 4),
+      col3Items: liveTl.softwareItems || []
+    } : null;
+
     return {
       checkedElements: checkedCount,
       lowContrastCount: lowContrast.length,
@@ -11842,6 +12027,7 @@ window.LEGION_LOGO_DATA_URI = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAA
       dedupedBrowserWinHeader,
       partialScanSandboxHonest,
       v8AdvisorGuardrailsVerified,
+      tab2TimelineCheck,
       greenOnWhiteContrast: themeSemanticChecks.clean_daylight.green,
       yellowOnWhiteContrast: themeSemanticChecks.clean_daylight.yellow,
       redOnWhiteContrast: themeSemanticChecks.clean_daylight.red,
