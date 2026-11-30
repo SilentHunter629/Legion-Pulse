@@ -1,12 +1,15 @@
 # Legion Pulse — Official Version & Improvement Repository
 
-**Current Version:** `v7.04` (2026-11-30)  
+**Current Version:** `v7.05` (2026-11-30)  
 **Versioning Policy:** Major architectural/feature milestones increment X.00; Minor enhancements and fixes increment .XX  
 **Credits:** Designed by **Silent Hunter** • Powered by **Google Antigravity**
 
 ---
 
 ## Release & Improvement History
+
+### v7.05 — *Minor Release* (2026-11-30)
+- Report & Certificate Integrity Upgrade: labeled OS-sandboxed web reports 'Browser Scan — Partial' with 'Requires Standalone App' badges instead of placeholder Verified Healthy metrics, eliminated duplicate/nested model strings in headers, and trimmed Improvements Report PDF printouts by making the app changelog collapsible & hidden in print by default.
 
 ### v7.04 — *Minor Release* (2026-11-30)
 - Added automatic Windows vs. Apple Mac OS detection & switcher on Tab 3 (with built-in read-only macOS system_profiler/sysctl/ioreg -> pbcopy full hardware scan command requiring zero developer tools or Gatekeeper approval) plus 1-click jump from the Browser Limitations modal.
