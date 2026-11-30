@@ -2148,9 +2148,15 @@
   <!-- ===================================================================== -->
   <script data-inlined="version-history.js">
 // Auto-generated from version.json
-window.LEGION_APP_VERSION = "7.04";
+window.LEGION_APP_VERSION = "7.05";
 window.LEGION_DEFAULT_GITHUB_URL = "https://github.com/SilentHunter629/Legion-Pulse";
 window.LEGION_VERSION_CHANGELOG = [
+  {
+    "version": "7.05",
+    "type": "Minor",
+    "date": "2026-11-30",
+    "summary": "Report & Certificate Integrity Upgrade: labeled OS-sandboxed web reports 'Browser Scan — Partial' with 'Requires Standalone App' badges instead of placeholder Verified Healthy metrics, eliminated duplicate/nested model strings in headers, and trimmed Improvements Report PDF printouts by making the app changelog collapsible & hidden in print by default."
+  },
   {
     "version": "7.04",
     "type": "Minor",
@@ -2965,11 +2971,14 @@ window.LEGION_LOGO_DATA_URI = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAA
     }
 
     if (isLegionLaptop) {
+      const legTitle = friendly.toLowerCase().startsWith('lenovo')
+        ? friendly
+        : (friendly.toLowerCase().includes('legion') ? `Lenovo ${friendly}` : 'Lenovo Legion 7i Gen 10');
       return attachType({
         key: 'lenovo_legion',
         isLegion: true,
         shortVendor: 'Lenovo Legion',
-        displayName: friendly.toLowerCase().includes('legion') ? `Lenovo ${friendly}` : 'Lenovo Legion 7i Gen 10',
+        displayName: legTitle,
         badgeCode: model || 'Legion',
         osPlatform: osPlat,
         oemUtility: 'Legion Space & Lenovo Vantage',
@@ -3243,23 +3252,30 @@ window.LEGION_LOGO_DATA_URI = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAA
       });
     }
 
+    const genericVendorNoise = /^(pc|system|unknown|windows system|computer|detecting)$/i.test(mfg);
+    const friendlyStartsWithVendor = mfg && friendly.toLowerCase().startsWith(mfg.toLowerCase());
+    const friendlyStartsWithOs = /^(windows|linux|apple|mac)/i.test(friendly);
+    const cleanGenericDisplay = (genericVendorNoise || friendlyStartsWithVendor || friendlyStartsWithOs)
+      ? (friendly || mfg || 'Detected Computer')
+      : `${mfg} ${friendly}`.trim();
+
     return attachType({
       key: isDesktop ? 'generic_desktop' : 'generic_laptop',
       isLegion: false,
-      shortVendor: mfg || 'System',
-      displayName: `${mfg} ${friendly}`.trim(),
+      shortVendor: genericVendorNoise ? (osPlat === 'Linux' ? 'Linux PC' : 'Windows PC') : (mfg || 'System'),
+      displayName: cleanGenericDisplay,
       badgeCode: `${model} • ${formFactor}`,
       osPlatform: osPlat,
-      oemUtility: osPlat === 'Linux' ? 'fwupdmgr (LVFS) & Package Manager' : `${mfg} Support Utility & Windows Update`,
+      oemUtility: osPlat === 'Linux' ? 'fwupdmgr (LVFS) & Package Manager' : 'System Support Utility & Windows Update',
       biosKey: 'F2 / Del / Esc',
       biosBatteryStep: 'Shut down completely, unplug AC power, and discharge residual power before service',
       refreshShortcutHint: 'Use the 1-click Hz switcher above or OS Display Settings',
-      coolingBrand: isDesktop ? `${mfg} Chassis & CPU Cooler` : `${mfg} Dual-Heatpipe / Fan Cooling`,
+      coolingBrand: isDesktop ? 'Chassis & CPU Cooler' : 'Dual-Heatpipe / Fan Cooling',
       screwType: 'Phillips PH0 + Torx T5 Precision Kit + Nylon Pry Pick',
       partsLookupTitle: 'System Model Lookup IDs',
       partsLookupHint: 'Use your detected Manufacturer & Model ID when searching replacement parts:',
       lookupCodeA: model,
-      lookupCodeB: `${mfg} ${friendly}`.trim(),
+      lookupCodeB: cleanGenericDisplay,
       liquidMetalCaution: false
     });
   }
@@ -4205,12 +4221,55 @@ window.LEGION_LOGO_DATA_URI = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAA
     };
   }
 
+  window.isPartialBrowserScan = function (scanOrData) {
+    if (!scanOrData || typeof scanOrData !== 'object') return false;
+    const src = String(scanOrData.sourceType || '');
+    const d = scanOrData.data && typeof scanOrData.data === 'object' ? scanOrData.data : scanOrData;
+    const mod = String(d.model || '');
+    const osBld = String(d.osBuild || '');
+    if (src === 'Instant Browser Scan') return true;
+    if (/-InstantWeb$/i.test(mod)) return true;
+    if (osBld === 'Instant Web Session' || osBld === 'Verified Browser Session') return true;
+    return false;
+  };
+
+  window.formatCleanDeviceHeader = function (displayNameRaw, modelRaw) {
+    let title = String(displayNameRaw || '').trim();
+    const model = String(modelRaw || '').trim();
+
+    // Remove accidental leading "PC " before OS/Brand names & collapse duplicate adjacent (CODE) (CODE)
+    title = title.replace(/^PC\s+(?=(Windows|Linux|Apple|Mac|Lenovo|Dell|HP|ASUS|MSI|Acer|Razer|Microsoft)\b)/i, '');
+    title = title.replace(/^Lenovo\s+Lenovo\s+/i, 'Lenovo ');
+    title = title.replace(/\(([^()]+)\)\s*\(\1\)/gi, '($1)').trim();
+
+    if (!title) title = model || 'Detected System';
+    if (!model) return title;
+
+    // Omit synthetic/placeholder model IDs
+    const syntheticModel = /-InstantWeb$|^(MacBook(AppleSilicon|Intel|Pro14|Pro16|Air)|iMac24|MacDesktop|System|PC|Computer|Unknown|Default string|System Product Name|To Be Filled By O\.E\.M\.)$/i.test(model);
+    if (syntheticModel) return title;
+
+    const lowerTitle = title.toLowerCase();
+    const lowerModel = model.toLowerCase();
+    // Omit if full model or its 4-char MTM prefix (e.g. 83KY from 83KY0003US) is already inside title
+    if (lowerTitle.includes(lowerModel)) return title;
+    if (lowerModel.length >= 4 && lowerTitle.includes(`(${lowerModel.slice(0, 4)})`)) return title;
+
+    // Avoid nested/stacked parentheses like "Windows System (RTX 5070) (SKU)"
+    if (title.endsWith(')')) {
+      return `${title} — ${model}`;
+    }
+    return `${title} (${model})`;
+  };
+
   window.LegionSystemProfiles = {
     PRESETS: SYSTEM_PREVIEW_PRESETS,
     resolveBrandProfile,
     buildDynamicDiyCatalog,
     evaluateSoftwareAndUpdates,
-    resolveHardwareTimeline
+    resolveHardwareTimeline,
+    isPartialBrowserScan: window.isPartialBrowserScan,
+    formatCleanDeviceHeader: window.formatCleanDeviceHeader
   };
 })();
 
@@ -5394,6 +5453,57 @@ window.LEGION_LOGO_DATA_URI = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAA
         });
       }
 
+      const isPartialBrowserScan = Boolean(
+        typeof window.isPartialBrowserScan === 'function' &&
+        window.isPartialBrowserScan({ sourceType: meta.sourceType, data: normalized })
+      );
+
+      if (isPartialBrowserScan) {
+        cards.forEach(c => {
+          if (c.key === 'ram' || c.key === 'ssd' || c.key === 'battery' || c.key === 'stability' || c.key === 'sanity') {
+            c.sandboxedInBrowser = true;
+            c.status = 'healthy';
+            c.whatsWrong = '';
+            c.howToFix = '';
+            c.statusPillText = 'Requires Standalone App (or Tab 3 Full Scan)';
+            if (c.key === 'ram') {
+              c.subtitle = 'Browser Privacy Sandbox (RAM Speed & Slots Restricted)';
+              c.metrics = [
+                { label: 'Capacity', value: 'Sandboxed' },
+                { label: 'Channel', value: 'Requires App' },
+                { label: 'Speed', value: 'Requires App' }
+              ];
+            } else if (c.key === 'ssd') {
+              c.subtitle = 'OS Storage Sandbox (NVMe SMART Restricted)';
+              c.metrics = [
+                { label: 'SMART Health', value: 'Requires App' },
+                { label: 'Media Errors', value: 'Sandboxed' },
+                { label: 'Free Space', value: 'Requires App' }
+              ];
+            } else if (c.key === 'battery') {
+              c.subtitle = 'OS Power Sandbox (Wh & Cycles Restricted)';
+              c.metrics = [
+                { label: 'Capacity Wh', value: 'Requires App' },
+                { label: 'Wear %', value: 'Sandboxed' },
+                { label: 'Cycles', value: 'Requires App' }
+              ];
+            } else if (c.key === 'stability') {
+              c.subtitle = 'OS Kernel & SMBIOS Sandbox';
+              c.metrics = [
+                { label: 'Bus Errors', value: 'Requires App' },
+                { label: 'BIOS Ver', value: 'Sandboxed' }
+              ];
+            } else if (c.key === 'sanity') {
+              c.metrics = [
+                { label: 'Connection', value: 'Browser Mode' },
+                { label: 'OS / Drivers', value: 'Requires App' },
+                { label: '3D WebGL', value: 'Accelerated ✓' }
+              ];
+            }
+          }
+        });
+      }
+
       // Compute Overall Health Score (0 - 100)
       let score = 100;
       let failCount = 0;
@@ -5404,7 +5514,9 @@ window.LEGION_LOGO_DATA_URI = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAA
       });
       score = Math.max(15, Math.min(100, score));
 
-      let summaryText = `All internal sensors, drivers, and OS checks look healthy for ${brandProfile.displayName}.`;
+      let summaryText = isPartialBrowserScan
+        ? `Browser Scan — Partial for ${brandProfile.displayName}: Live Display Hz, WebGL GPU & CPU threads active. Use Standalone App or Tab 3 for RAM, SSD SMART, Battery Wh & BIOS.`
+        : `All internal sensors, drivers, and OS checks look healthy for ${brandProfile.displayName}.`;
       if (failCount > 0 || warnCount > 0) {
         const flaggedNames = cards.filter(c => c.status !== 'healthy').map(c => c.title.replace(/^\d+\.\s*/, ''));
         summaryText = `Attention needed on: ${flaggedNames.join(' • ')}`;
@@ -5415,6 +5527,7 @@ window.LEGION_LOGO_DATA_URI = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAA
         label: meta.label || `Hardware & Driver Scan (${brandProfile.displayName})`,
         sourceType: meta.sourceType || 'System Sensor Scan',
         createdAt: meta.createdAt || normalized.timestamp,
+        isPartialBrowserScan,
         score,
         failCount,
         warnCount,
@@ -6815,21 +6928,26 @@ window.LEGION_LOGO_DATA_URI = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAA
       const last = state.history[1] || state.history[0];
 
       // Header Score Ring
+      const isPartialWeb = Boolean(current.isPartialBrowserScan);
       const circ = 144.51;
-      const offset = circ - (current.score / 100) * circ;
+      const offset = isPartialWeb ? (circ * 0.35) : (circ - (current.score / 100) * circ);
       const arc = document.getElementById('headerScoreArc');
       arc.style.strokeDashoffset = offset.toFixed(2);
-      arc.setAttribute('stroke', current.failCount > 0 ? '#ff3b5c' : (current.warnCount > 0 ? '#f59e0b' : '#10b981'));
+      arc.setAttribute('stroke', isPartialWeb ? '#00d2ff' : (current.failCount > 0 ? '#ff3b5c' : (current.warnCount > 0 ? '#f59e0b' : '#10b981')));
 
-      document.getElementById('headerScoreNum').textContent = String(current.score);
-      document.getElementById('headerSourcePill').textContent = current.sourceType;
+      document.getElementById('headerScoreNum').textContent = isPartialWeb ? 'WEB' : String(current.score);
+      document.getElementById('headerSourcePill').textContent = isPartialWeb ? 'Browser Scan — Partial' : current.sourceType;
       const curEra = current.hardwareTimeline ? current.hardwareTimeline.modelYearLabel : (current.data.systemProvisionedDate ? current.data.systemProvisionedDate.slice(0, 4) + ' Production' : '');
-      document.getElementById('activeModelMetaLabel').textContent =
-        `Model: ${current.data.model}${curEra ? ' • ' + curEra : ''} • BIOS: ${current.data.bios}${current.data.biosDate ? ' (' + current.data.biosDate + ')' : ''}`;
+      document.getElementById('activeModelMetaLabel').textContent = isPartialWeb
+        ? `Session: OS-Sandboxed Browser Check • BIOS & Deep Sensors: Require Standalone App / Tab 3`
+        : `Model: ${current.data.model}${curEra ? ' • ' + curEra : ''} • BIOS: ${current.data.bios}${current.data.biosDate ? ' (' + current.data.biosDate + ')' : ''}`;
 
       const hTitle = document.getElementById('headerHeadline');
       const hSub = document.getElementById('headerSubtext');
-      if (current.failCount > 0) {
+      if (isPartialWeb) {
+        hTitle.textContent = 'Browser Scan — Partial (Live Display, GPU & CPU Active)';
+        hTitle.className = 'text-sm sm:text-base font-black text-[#00d2ff] truncate';
+      } else if (current.failCount > 0) {
         hTitle.textContent = `${current.failCount} Hardware ${current.failCount === 1 ? 'Problem Highlighted' : 'Problems Highlighted'}`;
         hTitle.className = 'text-sm sm:text-base font-black text-[#ff3b5c] truncate';
       } else if (current.warnCount > 0) {
@@ -6937,11 +7055,13 @@ window.LEGION_LOGO_DATA_URI = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAA
       const maxSupportedHz = switchOpts.length > 0 ? Math.max(...switchOpts) : (current.data.maxDisplayHz || current.data.displayHz || 60);
 
       document.getElementById('subsystemCardsGrid').innerHTML = current.cards.map(card => {
-        const badgeHtml = card.status === 'fail'
-          ? `<span class="px-2.5 py-1 rounded-full text-[11px] font-extrabold uppercase bg-[#ff3b5c]/20 text-[#ff3b5c] border border-[#ff3b5c]/45">Problem</span>`
-          : card.status === 'warn'
-            ? `<span class="px-2.5 py-1 rounded-full text-[11px] font-extrabold uppercase bg-[#f59e0b]/20 text-[#f59e0b] border border-[#f59e0b]/45">Check Tip</span>`
-            : `<span class="px-2.5 py-1 rounded-full text-[11px] font-extrabold uppercase bg-[#10b981]/15 text-[#10b981] border border-[#10b981]/35">Healthy</span>`;
+        const badgeHtml = card.sandboxedInBrowser
+          ? `<span class="px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase bg-slate-800 text-slate-200 border border-slate-600">Requires Standalone App</span>`
+          : (card.status === 'fail'
+              ? `<span class="px-2.5 py-1 rounded-full text-[11px] font-extrabold uppercase bg-[#ff3b5c]/20 text-[#ff3b5c] border border-[#ff3b5c]/45">Problem</span>`
+              : card.status === 'warn'
+                ? `<span class="px-2.5 py-1 rounded-full text-[11px] font-extrabold uppercase bg-[#f59e0b]/20 text-[#f59e0b] border border-[#f59e0b]/45">Check Tip</span>`
+                : `<span class="px-2.5 py-1 rounded-full text-[11px] font-extrabold uppercase bg-[#10b981]/15 text-[#10b981] border border-[#10b981]/35">Healthy</span>`);
 
         const displaySwitchHtml = (card.key === 'display' && switchOpts.length > 0) ? `
           <div class="rounded-xl bg-[#090c12] border border-[#00d2ff]/30 p-3 flex flex-wrap items-center justify-between gap-2">
@@ -9127,7 +9247,7 @@ window.LEGION_LOGO_DATA_URI = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAA
           </button>
         </div>
         <div class="text-[11px] font-mono text-slate-400">
-          Device: <strong class="text-slate-200">${esc(repo.deviceFriendlyName || cur.friendlyModel || 'Detected PC')}</strong>
+          Device: <strong class="text-slate-200">${esc(typeof window.formatCleanDeviceHeader === 'function' ? window.formatCleanDeviceHeader(repo.deviceFriendlyName || cur.friendlyModel || 'Detected PC', repo.deviceModel) : (repo.deviceFriendlyName || cur.friendlyModel || 'Detected PC'))}</strong>
         </div>
       </div>
     `;
@@ -9312,7 +9432,11 @@ window.LEGION_LOGO_DATA_URI = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAA
     const appVer = window.LEGION_APP_VERSION || '5.02';
     const entries = Array.isArray(repo.entries) ? repo.entries : [];
     const changelog = Array.isArray(window.LEGION_VERSION_CHANGELOG) ? window.LEGION_VERSION_CHANGELOG : [];
-    const devName = repo.deviceFriendlyName || cur.friendlyModel || 'Computer';
+    const rawDevName = repo.deviceFriendlyName || cur.friendlyModel || 'Computer';
+    const cleanDevHeader = (typeof window.formatCleanDeviceHeader === 'function')
+      ? window.formatCleanDeviceHeader(rawDevName, repo.deviceModel)
+      : rawDevName;
+    const isPartialWeb = typeof window.isPartialBrowserScan === 'function' && window.isPartialBrowserScan(cur);
 
     const rowsHtml = entries.map(e => `
       <tr>
@@ -9329,7 +9453,7 @@ window.LEGION_LOGO_DATA_URI = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAA
     `).join('');
 
     const relHtml = changelog.map(r => `
-      <li style="margin-bottom:6px;font-size:12px;color:#334155;">
+      <li style="margin-bottom:5px;font-size:11px;color:#334155;">
         <strong>v${esc(r.version)} (${esc(r.type)} &bull; ${esc(r.date)}):</strong> ${esc(r.summary)}
       </li>
     `).join('');
@@ -9338,12 +9462,18 @@ window.LEGION_LOGO_DATA_URI = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAA
     const ghUrl = (typeof window.getEffectiveGithubUrl === 'function')
       ? window.getEffectiveGithubUrl()
       : (window.LEGION_DEFAULT_GITHUB_URL || 'https://github.com/SilentHunter629/Legion-Pulse');
+    const scoreBadgeHtml = isPartialWeb
+      ? `<div style="background:#0369a1;color:#fff;font-weight:900;font-size:16px;padding:7px 14px;border-radius:12px;">Browser Scan &mdash; Partial</div>`
+      : `<div style="background:#10b981;color:#fff;font-weight:900;font-size:22px;padding:6px 16px;border-radius:12px;">${cur.score ?? 100} / 100</div>`;
+    const scoreSubHtml = isPartialWeb
+      ? `<div style="font-size:11px;color:#0369a1;font-weight:700;margin-top:4px;">OS-Sandboxed Web Session</div>`
+      : `<div style="font-size:11px;color:#047857;font-weight:700;margin-top:4px;">Day-1 Baseline: ${base.score ?? 100}/100</div>`;
 
     const htmlDoc = `<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <title>Legion Pulse v${esc(appVer)} — Downloaded &amp; Improved Repository (${esc(devName)})</title>
+  <title>Legion Pulse v${esc(appVer)} — Downloaded &amp; Improved Report (${esc(cleanDevHeader)})</title>
   <style>
     body { font-family: 'Segoe UI', Inter, system-ui, sans-serif; background: #f1f5f9; color: #0f172a; margin: 0; padding: 28px; }
     .sheet { max-width: 900px; margin: 0 auto; background: #fff; border: 1px solid #cbd5e1; border-radius: 18px; padding: 32px 36px; box-shadow: 0 12px 32px rgba(15,23,42,0.08); }
@@ -9357,13 +9487,20 @@ window.LEGION_LOGO_DATA_URI = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAA
     .val { font-size: 14px; font-weight: 800; color: #0f172a; margin-top: 4px; }
     table { width: 100%; border-collapse: collapse; margin-top: 10px; }
     th { text-align: left; font-size: 11px; text-transform: uppercase; color: #475569; background: #f8fafc; padding: 9px 12px; border-bottom: 2px solid #cbd5e1; }
-    .credits-card { margin-top: 24px; padding: 14px 16px; border-radius: 14px; background: #f8fafc; border: 1px solid #cbd5e1; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+    details.optional-changelog { margin-top: 18px; border: 1px dashed #cbd5e1; border-radius: 12px; padding: 10px 14px; background: #f8fafc; }
+    details.optional-changelog summary { cursor: pointer; font-size: 12px; font-weight: 800; color: #475569; user-select: none; }
+    .credits-card { margin-top: 20px; padding: 14px 16px; border-radius: 14px; background: #f8fafc; border: 1px solid #cbd5e1; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
     .credits-left { display: flex; align-items: center; gap: 12px; }
     .credits-mini-logo { width: 44px; height: 44px; border-radius: 10px; object-fit: cover; border: 1.5px solid #0284c7; background: #090c12; flex-shrink: 0; }
     .no-print { max-width: 900px; margin: 0 auto 14px auto; display: flex; justify-content: flex-end; gap: 10px; flex-wrap: wrap; }
     .btn { background: #0284c7; color: #fff; border: none; border-radius: 10px; padding: 10px 18px; font-weight: 700; font-size: 13px; cursor: pointer; }
     .btn-gh { background: #0f172a; color: #fff; border: 1px solid #334155; border-radius: 10px; padding: 10px 16px; font-weight: 700; font-size: 13px; text-decoration: none; display: inline-block; }
-    @media print { body { background: #fff; padding: 0; } .sheet { box-shadow: none; border: none; } .no-print { display: none; } }
+    @media print {
+      body { background: #fff; padding: 0; }
+      .sheet { box-shadow: none; border: none; padding: 12px; }
+      .no-print { display: none; }
+      details.optional-changelog:not([open]) { display: none !important; }
+    }
   </style>
 </head>
 <body>
@@ -9378,37 +9515,39 @@ window.LEGION_LOGO_DATA_URI = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAA
         <div>
           <div style="font-size:22px;font-weight:900;">LEGION <span style="color:#0284c7;">PULSE</span> v${esc(appVer)} &mdash; Improvements &amp; Downloads Report</div>
           <div class="credit-sub">Designed by Silent Hunter &bull; Powered by Google Antigravity</div>
-          <div style="font-size:15px;font-weight:800;margin-top:4px;">${esc(devName)} (${esc(repo.deviceModel || 'System')})</div>
+          <div style="font-size:15px;font-weight:800;margin-top:4px;">${esc(cleanDevHeader)}</div>
           <div style="font-size:12px;color:#64748b;margin-top:2px;">Tracking Since: ${esc(repo.firstTrackedAt || nowStamp())} &bull; Exported: ${esc(nowStamp())}</div>
         </div>
       </div>
       <div style="text-align:right;flex-shrink:0;">
-        <div style="background:#10b981;color:#fff;font-weight:900;font-size:22px;padding:6px 16px;border-radius:12px;">${cur.score ?? 100} / 100</div>
-        <div style="font-size:11px;color:#047857;font-weight:700;margin-top:4px;">Day-1 Baseline: ${base.score ?? 100}/100</div>
+        ${scoreBadgeHtml}
+        ${scoreSubHtml}
       </div>
     </div>
 
     <div class="grid">
       <div class="card"><div class="lbl">OS Build Progress</div><div class="val">${esc(base.osBuild || 'Base')} &rarr; ${esc(cur.osBuild || 'Current')}</div></div>
-      <div class="card"><div class="lbl">GPU Driver &amp; BIOS</div><div class="val">v${esc(cur.gpuDriverVersion || '--')} &bull; ${esc(cur.bios || 'UEFI')}</div></div>
+      <div class="card"><div class="lbl">GPU Driver &amp; BIOS</div><div class="val">${isPartialWeb ? 'Requires Standalone App' : `v${esc(cur.gpuDriverVersion || '--')} &bull; ${esc(cur.bios || 'UEFI')}`}</div></div>
       <div class="card"><div class="lbl">Display &amp; Power</div><div class="val">${esc(base.displayHz || cur.displayHz || 60)}Hz &rarr; ${esc(cur.displayHz || 60)}Hz (${esc(cur.powerPlan || 'Balanced')})</div></div>
     </div>
 
-    <h3 style="font-size:14px;margin:18px 0 6px 0;">1. System Updates, Downloads &amp; Improvements Logged on This PC (${entries.length})</h3>
+    <h3 style="font-size:14px;margin:18px 0 6px 0;">System Updates, Downloads &amp; Improvements Logged on This PC (${entries.length})</h3>
     <table>
       <thead><tr><th>Date / Time</th><th>Downloaded / Improved Item</th><th style="text-align:right;">Before &rarr; After</th></tr></thead>
       <tbody>${rowsHtml}</tbody>
     </table>
 
-    <h3 style="font-size:14px;margin:24px 0 8px 0;">2. Legion Pulse Application Release Repository (v2.10 &rarr; v${esc(appVer)})</h3>
-    <ul style="padding-left:18px;margin:0;">${relHtml}</ul>
+    <details class="optional-changelog">
+      <summary>Optional: View Legion Pulse App Release History (v2.10 &rarr; v${esc(appVer)}) &mdash; Hidden on PDF Printouts Unless Expanded</summary>
+      <ul style="padding-left:18px;margin:10px 0 2px 0;">${relHtml}</ul>
+    </details>
 
     <div class="credits-card">
       <div class="credits-left">
         ${logoUri ? `<img class="credits-mini-logo" src="${logoUri}" alt="Legion Pulse Crest" />` : ''}
         <div>
           <div style="font-size:12px;font-weight:900;color:#0f172a;">Legion Pulse v${esc(appVer)} &mdash; All-In-One Hardware Health, Driver, OS &amp; DIY Diagnostic Suite</div>
-          <div style="font-size:11px;font-weight:700;color:#0369a1;margin-top:2px;">Official Credits: Designed by Silent Hunter &bull; Powered by Google Antigravity</div>
+          <div style="font-size:11px;color:#0369a1;font-weight:700;margin-top:2px;">Official Credits: Designed by Silent Hunter &bull; Powered by Google Antigravity</div>
         </div>
       </div>
       <div style="text-align:right;font-size:11px;">
@@ -9631,30 +9770,97 @@ window.LEGION_LOGO_DATA_URI = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAA
     const appVer = window.LEGION_APP_VERSION || '5.00';
     const sha = (window.LegionDesktop && window.LegionDesktop.getCachedSha256 && window.LegionDesktop.getCachedSha256()) || '';
 
-    const scoreColor = scan.failCount > 0 ? '#ef4444' : (scan.warnCount > 0 ? '#f59e0b' : '#10b981');
-    const verdictLabel = scan.failCount > 0
-      ? `${scan.failCount} Hardware Issue(s) Flagged`
-      : (scan.warnCount > 0 ? `Healthy Hardware (${scan.warnCount} Optimization Tip)` : 'Verified Healthy — Passed All Checks');
+    const isPartialWeb = Boolean(
+      scan.isPartialBrowserScan ||
+      (typeof window.isPartialBrowserScan === 'function' && window.isPartialBrowserScan(scan))
+    );
+    const cleanDeviceHeader = (typeof window.formatCleanDeviceHeader === 'function')
+      ? window.formatCleanDeviceHeader(profile.displayName || d.friendlyModel || 'System', d.model)
+      : (profile.displayName || d.friendlyModel || 'System');
 
-    const benchLine = suiteState.lastNvmeBench
+    const scoreColor = isPartialWeb
+      ? '#0369a1'
+      : (scan.failCount > 0 ? '#ef4444' : (scan.warnCount > 0 ? '#f59e0b' : '#10b981'));
+    const topBadgeMainText = isPartialWeb ? 'Browser Scan &mdash; Partial' : `${scan.score} / 100`;
+    const topBadgeFontSize = isPartialWeb ? '18px' : '28px';
+    const verdictLabel = isPartialWeb
+      ? 'OS-Sandboxed Web Check • Deep Sensors Require Standalone App'
+      : (scan.failCount > 0
+          ? `${scan.failCount} Hardware Issue(s) Flagged`
+          : (scan.warnCount > 0 ? `Healthy Hardware (${scan.warnCount} Optimization Tip)` : 'Verified Healthy — Passed All Checks'));
+
+    const benchLine = (!isPartialWeb && suiteState.lastNvmeBench)
       ? ` • Measured Speed: ${suiteState.lastNvmeBench.readMBps} MB/s Read / ${suiteState.lastNvmeBench.writeMBps} MB/s Write`
       : '';
 
+    const sandboxedRowDetails = {
+      ram: {
+        sub: 'Browser Privacy Sandbox (RAM Speed & Slot Count Restricted)',
+        telemetry: 'Exact RAM Capacity, DDR Clock Speed (MT/s) & Stick Layout Cannot Be Read by Web Browsers'
+      },
+      ssd: {
+        sub: 'OS Storage Controller Sandbox',
+        telemetry: 'Physical NVMe Drive Model, SMART Lifespan %, Media Errors & Free Sectors Cannot Be Read by Web Browsers'
+      },
+      battery: {
+        sub: 'OS Power Management Sandbox',
+        telemetry: 'Factory Design Wh, Full-Charge Wh Capacity, Wear % & Charge Cycle Count Cannot Be Read by Web Browsers'
+      },
+      stability: {
+        sub: 'OS Kernel & SMBIOS Sandbox',
+        telemetry: 'Hardware Bus Error Logs (WHEA / Kernel) & Exact Motherboard BIOS Version Cannot Be Read by Web Browsers'
+      },
+      sanity: {
+        sub: `${d.osName || 'OS'} • Browser Session`,
+        telemetry: 'Browser Network Active — Pending OS Updates & Installed GPU Driver Versions Require Standalone App'
+      }
+    };
+
     const cardsRowsHtml = (scan.cards || []).map(c => {
-      const stBadge = c.status === 'fail'
-        ? '<span style="background:#fee2e2;color:#b91c1c;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;">ISSUE</span>'
-        : c.status === 'warn'
+      const isSandboxedCard = isPartialWeb && Boolean(c.sandboxedInBrowser || sandboxedRowDetails[c.key]);
+      let rowSub = c.subtitle;
+      let rowTelemetry = c.statusPillText;
+      let rowDateLine = c.productDateBadge ? `<div style="font-size:11px;color:#0284c7;margin-top:2px;">${esc(c.productDateBadge)}</div>` : '';
+      let stBadge = '';
+
+      if (isSandboxedCard) {
+        const info = sandboxedRowDetails[c.key] || { sub: c.subtitle, telemetry: 'Not Readable in Web Browser Sandbox' };
+        rowSub = info.sub;
+        rowTelemetry = info.telemetry;
+        rowDateLine = '<div style="font-size:11px;color:#64748b;margin-top:2px;">Run Standalone Desktop App (or paste Tab 3 Full Scan) to certify</div>';
+        stBadge = '<span style="background:#f1f5f9;color:#334155;border:1px solid #94a3b8;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:700;">Requires Standalone App</span>';
+      } else if (isPartialWeb) {
+        if (c.key === 'cpu') {
+          rowSub = `${d.cpuName || 'Processor'} (${d.cpuThreads || 8} Logical Threads)`;
+          rowTelemetry = `${d.cpuThreads || 8} Logical Threads Active • Die Temperature Locked by Browser Sandbox`;
+          rowDateLine = '';
+        } else if (c.key === 'gpu') {
+          rowSub = `${d.gpuName || 'Graphics'} (WebGL Renderer)`;
+          rowTelemetry = 'WebGL 3D Hardware Acceleration Verified • Driver Version & Temp Require Standalone App';
+          rowDateLine = '';
+        } else if (c.key === 'display') {
+          rowDateLine = d.nativeResolution ? `<div style="font-size:11px;color:#0284c7;margin-top:2px;">Viewport / Retina Output: ${esc(d.nativeResolution)}</div>` : '';
+        }
+        stBadge = c.status === 'warn'
           ? '<span style="background:#fef3c7;color:#b45309;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;">CHECK TIP</span>'
-          : '<span style="background:#d1fae5;color:#047857;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;">HEALTHY ✓</span>';
+          : '<span style="background:#e0f2fe;color:#0369a1;border:1px solid #7dd3fc;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;">BROWSER VERIFIED ✓</span>';
+      } else {
+        stBadge = c.status === 'fail'
+          ? '<span style="background:#fee2e2;color:#b91c1c;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;">ISSUE</span>'
+          : c.status === 'warn'
+            ? '<span style="background:#fef3c7;color:#b45309;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;">CHECK TIP</span>'
+            : '<span style="background:#d1fae5;color:#047857;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;">HEALTHY ✓</span>';
+      }
+
       return `
         <tr>
           <td style="padding:10px 12px;border-bottom:1px solid #e2e8f0;font-weight:700;color:#0f172a;">
             ${esc(c.title)}
-            <div style="font-size:11px;font-weight:500;color:#64748b;margin-top:2px;">${esc(c.subtitle)}</div>
+            <div style="font-size:11px;font-weight:500;color:#64748b;margin-top:2px;">${esc(rowSub)}</div>
           </td>
-          <td style="padding:10px 12px;border-bottom:1px solid #e2e8f0;font-family:Consolas,monospace;font-size:12px;color:#1e293b;">
-            ${esc(c.statusPillText)}
-            ${c.productDateBadge ? `<div style="font-size:11px;color:#0284c7;margin-top:2px;">${esc(c.productDateBadge)}</div>` : ''}
+          <td style="padding:10px 12px;border-bottom:1px solid #e2e8f0;font-family:Consolas,monospace;font-size:12px;color:${isSandboxedCard ? '#475569' : '#1e293b'};">
+            ${esc(rowTelemetry)}
+            ${rowDateLine}
           </td>
           <td style="padding:10px 12px;border-bottom:1px solid #e2e8f0;text-align:right;white-space:nowrap;">${stBadge}</td>
         </tr>
@@ -9666,16 +9872,54 @@ window.LEGION_LOGO_DATA_URI = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAA
       ? window.getEffectiveGithubUrl()
       : (window.LEGION_DEFAULT_GITHUB_URL || 'https://github.com/SilentHunter629/Legion-Pulse');
     const isDesktopPower = d.hasBattery === false || Boolean(profile.isDesktop);
-    const powerCardLabel = isDesktopPower ? 'Power, Display &amp; BIOS' : 'Battery, Display &amp; BIOS';
-    const powerCardPrimary = isDesktopPower
-      ? `Direct AC Mains Power (${esc(d.powerPlan || 'Balanced')})`
-      : `${Number(d.batteryFullWh || 60).toFixed(1)} / ${Number(d.batteryDesignWh || 60).toFixed(1)} Wh (${esc(d.batteryHealthPct)}% &bull; ${esc(d.batteryCycles)} cyc)`;
+    const powerCardLabel = isPartialWeb
+      ? 'Display, Battery &amp; Firmware'
+      : (isDesktopPower ? 'Power, Display &amp; BIOS' : 'Battery, Display &amp; BIOS');
+    const powerCardPrimary = isPartialWeb
+      ? `${esc(d.displayHz || 60)}Hz Display (${esc(d.nativeResolution || 'Browser Verified')})`
+      : (isDesktopPower
+          ? `Direct AC Mains Power (${esc(d.powerPlan || 'Balanced')})`
+          : `${Number(d.batteryFullWh || 60).toFixed(1)} / ${Number(d.batteryDesignWh || 60).toFixed(1)} Wh (${esc(d.batteryHealthPct)}% &bull; ${esc(d.batteryCycles)} cyc)`);
+
+    const metaCardsHtml = isPartialWeb ? `
+      <div class="meta-card">
+        <div class="meta-label">Processor &amp; WebGL Graphics</div>
+        <div class="meta-val">${esc(d.cpuName)}<br/><span style="font-weight:600;color:#334155;font-size:12px;">${esc(d.gpuName)} (Driver: Requires Standalone App)</span></div>
+      </div>
+      <div class="meta-card">
+        <div class="meta-label">Memory &amp; Primary NVMe</div>
+        <div class="meta-val" style="color:#475569;">Requires Standalone App<br/><span style="font-weight:600;color:#64748b;font-size:12px;">Browser sandbox blocks RAM MT/s &amp; NVMe SMART wear</span></div>
+      </div>
+      <div class="meta-card">
+        <div class="meta-label">${powerCardLabel}</div>
+        <div class="meta-val">${powerCardPrimary}<br/><span style="font-weight:600;color:#64748b;font-size:12px;">Battery Wh / Cycles &amp; BIOS: Requires Standalone App</span></div>
+      </div>
+    ` : `
+      <div class="meta-card">
+        <div class="meta-label">Processor &amp; Graphics</div>
+        <div class="meta-val">${esc(d.cpuName)}<br/><span style="font-weight:600;color:#334155;font-size:12px;">${esc(d.gpuName)} (Drv ${esc(d.gpuDriverVersion || 'Verified')})</span></div>
+      </div>
+      <div class="meta-card">
+        <div class="meta-label">Memory &amp; Primary NVMe</div>
+        <div class="meta-val">${esc(d.ramTotalGB)}GB ${esc(d.ramType || 'DDR5')} @ ${esc(d.ramSpeedMHz || 5600)} MT/s<br/><span style="font-weight:600;color:#334155;font-size:12px;">${esc(d.ssdModel)} (${esc(d.ssdHealthPct)}% Health${d.ssdFreeGB ? ' • ' + esc(d.ssdFreeGB) + 'GB Free' : ''}${esc(benchLine)})</span></div>
+      </div>
+      <div class="meta-card">
+        <div class="meta-label">${powerCardLabel}</div>
+        <div class="meta-val">${powerCardPrimary}<br/><span style="font-weight:600;color:#334155;font-size:12px;">${esc(d.displayHz)}/${esc(d.maxDisplayHz || d.displayHz || 60)}Hz Display &bull; BIOS ${esc(d.bios)} (${esc(d.biosDate || 'Verified')})</span></div>
+      </div>
+    `;
+
+    const partialNoticeBannerHtml = isPartialWeb ? `
+      <div style="margin-top:16px;padding:11px 14px;border-radius:12px;background:#eff6ff;border:1px solid #93c5fd;font-size:12px;color:#1e3a8a;line-height:1.45;">
+        <strong>Partial Browser Scan Notice:</strong> This report was generated from an OS-sandboxed web browser session. Only <strong>Display Refresh Rate</strong>, <strong>WebGL GPU Renderer</strong>, and <strong>Logical CPU Threads</strong> were measured directly. For buyer/resale verification of NVMe SMART wear, Battery Wh/cycles, DDR speed, and BIOS firmware, run the <strong>Standalone Desktop App</strong> or import a <strong>Tab 3 Full Hardware Scan</strong>.
+      </div>
+    ` : '';
 
     const htmlDoc = `<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <title>Legion Pulse v${esc(appVer)} — Hardware Health Certificate (${esc(profile.displayName)})</title>
+  <title>Legion Pulse v${esc(appVer)} — Hardware Health Certificate (${esc(cleanDeviceHeader)})</title>
   <style>
     body { font-family: 'Segoe UI', Inter, system-ui, sans-serif; background: #f1f5f9; color: #0f172a; margin: 0; padding: 28px; }
     .sheet { max-width: 880px; margin: 0 auto; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 18px; padding: 32px 36px; box-shadow: 0 12px 32px rgba(15,23,42,0.08); }
@@ -9686,7 +9930,7 @@ window.LEGION_LOGO_DATA_URI = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAA
     .brand span { color: #0284c7; }
     .credit-sub { font-size: 11px; font-weight: 800; color: #0369a1; letter-spacing: 0.02em; margin-top: 2px; }
     .score-box { text-align: right; flex-shrink: 0; }
-    .score-pill { display: inline-block; font-size: 28px; font-weight: 900; color: #ffffff; background: ${scoreColor}; padding: 6px 18px; border-radius: 14px; }
+    .score-pill { display: inline-block; font-size: ${topBadgeFontSize}; font-weight: 900; color: #ffffff; background: ${scoreColor}; padding: 8px 18px; border-radius: 14px; }
     .meta-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 20px 0; }
     .meta-card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 12px 14px; }
     .meta-label { font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: #64748b; }
@@ -9714,29 +9958,20 @@ window.LEGION_LOGO_DATA_URI = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAA
         <div>
           <div class="brand">LEGION <span>PULSE</span> <small style="font-size:13px;color:#64748b;font-weight:700;">v${esc(appVer)} Health Certificate</small></div>
           <div class="credit-sub">Designed by Silent Hunter &bull; Powered by Google Antigravity</div>
-          <div style="font-size:16px;font-weight:800;margin-top:4px;">${esc(profile.displayName)} (${esc(d.model || 'System')})</div>
+          <div style="font-size:16px;font-weight:800;margin-top:4px;">${esc(cleanDeviceHeader)}</div>
           <div style="font-size:12px;color:#475569;margin-top:2px;">Generated: ${esc(scan.createdAt || d.timestamp)} &bull; Source: ${esc(scan.sourceType)}</div>
         </div>
       </div>
       <div class="score-box">
-        <div class="score-pill">${scan.score} / 100</div>
+        <div class="score-pill">${topBadgeMainText}</div>
         <div style="font-size:12px;font-weight:700;color:${scoreColor};margin-top:5px;">${esc(verdictLabel)}</div>
       </div>
     </div>
 
+    ${partialNoticeBannerHtml}
+
     <div class="meta-grid">
-      <div class="meta-card">
-        <div class="meta-label">Processor &amp; Graphics</div>
-        <div class="meta-val">${esc(d.cpuName)}<br/><span style="font-weight:600;color:#334155;font-size:12px;">${esc(d.gpuName)} (Drv ${esc(d.gpuDriverVersion || 'Verified')})</span></div>
-      </div>
-      <div class="meta-card">
-        <div class="meta-label">Memory &amp; Primary NVMe</div>
-        <div class="meta-val">${esc(d.ramTotalGB)}GB ${esc(d.ramType || 'DDR5')} @ ${esc(d.ramSpeedMHz || 5600)} MT/s<br/><span style="font-weight:600;color:#334155;font-size:12px;">${esc(d.ssdModel)} (${esc(d.ssdHealthPct)}% Health${d.ssdFreeGB ? ' • ' + esc(d.ssdFreeGB) + 'GB Free' : ''}${esc(benchLine)})</span></div>
-      </div>
-      <div class="meta-card">
-        <div class="meta-label">${powerCardLabel}</div>
-        <div class="meta-val">${powerCardPrimary}<br/><span style="font-weight:600;color:#334155;font-size:12px;">${esc(d.displayHz)}/${esc(d.maxDisplayHz || d.displayHz || 60)}Hz Display &bull; BIOS ${esc(d.bios)} (${esc(d.biosDate || 'Verified')})</span></div>
-      </div>
+      ${metaCardsHtml}
     </div>
 
     <table>
@@ -10589,17 +10824,41 @@ window.LEGION_LOGO_DATA_URI = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAA
     const scan = (typeof state !== 'undefined' && state.history && state.history[0]) ? state.history[0] : null;
     const d = (scan && scan.data) ? scan.data : {};
     const prof = (scan && scan.brandProfile) ? scan.brandProfile : (typeof getActiveBrandProfile === 'function' ? getActiveBrandProfile() : {});
-    const appVer = window.LEGION_APP_VERSION || '7.00';
+    const appVer = window.LEGION_APP_VERSION || '7.05';
     const isDesk = Boolean(prof.isDesktop || d.hasBattery === false);
     const ff = prof.formFactor || d.formFactor || (isDesk ? 'Desktop PC' : 'Laptop');
     const threads = Number(d.cpuThreads) || (typeof state !== 'undefined' && state.browser ? state.browser.threads : 8);
+    const isPartialWeb = Boolean(
+      (scan && scan.isPartialBrowserScan) ||
+      (typeof window.isPartialBrowserScan === 'function' && window.isPartialBrowserScan(scan || d))
+    );
+    const cleanTitle = (typeof window.formatCleanDeviceHeader === 'function')
+      ? window.formatCleanDeviceHeader(prof.displayName || d.friendlyModel || 'Computer', d.model)
+      : (prof.displayName || d.friendlyModel || 'Computer');
+
+    if (isPartialWeb) {
+      return [
+        `=== LEGION PULSE v${appVer} — BROWSER SCAN SPEC SHEET (PARTIAL) ===`,
+        `Device     : ${cleanTitle} (${ff})`,
+        `OS & BIOS  : ${d.osName || 'OS'} • BIOS Requires Standalone App (Browser Sandboxed)`,
+        `Processor  : ${d.cpuName || 'Processor'} (${threads} Logical Threads)`,
+        `Graphics   : ${d.gpuName || 'Graphics'} (WebGL Renderer)`,
+        `Memory     : Requires Standalone App / Tab 3 Scan (Browser Privacy Sandbox)`,
+        `Storage    : Requires Standalone App / Tab 3 Scan (NVMe SMART Sandboxed in Browser)`,
+        `Display    : ${d.displayHz || 60} Hz Active${d.nativeResolution ? ' (' + d.nativeResolution + ')' : ''}`,
+        `Power      : Requires Standalone App / Tab 3 Scan (Battery Wh & Cycles Sandboxed)`,
+        `Status     : Browser Scan — Partial (Live Display, GPU & CPU Verified)`,
+        `Credits    : Designed by Silent Hunter • Powered by Google Antigravity`
+      ].join('\n');
+    }
+
     const pwrLine = isDesk
       ? `Direct AC Mains Power (${d.powerPlan || 'Balanced'})`
       : `${Number(d.batteryFullWh || 60).toFixed(1)} / ${Number(d.batteryDesignWh || 60).toFixed(1)} Wh (${d.batteryHealthPct ?? 100}% Health • ${d.batteryCycles ?? 0} Cycles)`;
 
     return [
       `=== LEGION PULSE v${appVer} — VERIFIED SYSTEM SPEC SHEET ===`,
-      `Device     : ${prof.displayName || d.friendlyModel || 'Computer'} (${d.model || 'System'} • ${ff})`,
+      `Device     : ${cleanTitle} (${ff})`,
       `OS & BIOS  : ${d.osName || 'OS'} ${d.osBuild ? '(Build ' + d.osBuild + ')' : ''} • BIOS ${d.bios || 'UEFI'}`,
       `Processor  : ${d.cpuName || 'Processor'} (${threads} Logical Threads)`,
       `Graphics   : ${d.gpuName || 'Graphics'}${d.gpuDriverVersion ? ' (Driver ' + d.gpuDriverVersion + ')' : ''}`,
@@ -11067,11 +11326,34 @@ window.LEGION_LOGO_DATA_URI = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAA
     root.removeAttribute('data-audit-lock');
     root.classList.remove('lp-theme-switching');
 
+    // Verify v7.05 Report Integrity: Header deduplication & Partial Browser Scan honesty
+    const dedupedLegionHeader = typeof window.formatCleanDeviceHeader === 'function'
+      ? window.formatCleanDeviceHeader('Lenovo Legion 7 16IAX10 (83KY)', '83KY')
+      : '';
+    const dedupedBrowserWinHeader = typeof window.formatCleanDeviceHeader === 'function'
+      ? window.formatCleanDeviceHeader('PC Windows System (NVIDIA GeForce RTX 5070 Laptop GPU)', 'Windows-InstantWeb')
+      : '';
+    let partialScanSandboxHonest = false;
+    if (typeof evaluateHardwareScan === 'function' && typeof window.detectLiveBrowserHardwareSnapshot === 'function') {
+      const fakeWebSnap = window.detectLiveBrowserHardwareSnapshot(144);
+      const fakeWebScan = evaluateHardwareScan(fakeWebSnap, { id: 'test_web', sourceType: 'Instant Browser Scan' });
+      const ssdCard = (fakeWebScan.cards || []).find(c => c.key === 'ssd');
+      const batCard = (fakeWebScan.cards || []).find(c => c.key === 'battery');
+      partialScanSandboxHonest = Boolean(
+        fakeWebScan.isPartialBrowserScan === true &&
+        ssdCard && ssdCard.sandboxedInBrowser === true && ssdCard.statusPillText.includes('Requires Standalone App') &&
+        batCard && batCard.sandboxedInBrowser === true
+      );
+    }
+
     return {
       checkedElements: checkedCount,
       lowContrastCount: lowContrast.length,
       lowContrastSamples: lowContrast,
       accentIsolationVerified: accentIsolated,
+      dedupedLegionHeader,
+      dedupedBrowserWinHeader,
+      partialScanSandboxHonest,
       greenOnWhiteContrast: themeSemanticChecks.clean_daylight.green,
       yellowOnWhiteContrast: themeSemanticChecks.clean_daylight.yellow,
       redOnWhiteContrast: themeSemanticChecks.clean_daylight.red,
