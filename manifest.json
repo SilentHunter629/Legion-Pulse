@@ -1,13 +1,13 @@
 {
-    "version":  "8.00",
-    "publishedAt":  "2026-11-30 13:20:52",
-    "fileName":  "Legion Pulse v8.00 - All-In-One Hardware Health, Driver, OS \u0026 DIY Diagnostic Suite.exe",
-    "downloadUrl":  "https://github.com/SilentHunter629/Legion-Pulse/releases/download/v8.00/LegionPulse-Latest.exe",
-    "zipDownloadUrl":  "https://github.com/SilentHunter629/Legion-Pulse/releases/download/v8.00/Legion-Pulse-v8.00-Read-Only-Windows.zip",
-    "instantHtmlUrl":  "https://github.com/SilentHunter629/Legion-Pulse/releases/download/v8.00/Legion-Pulse-v8.00-Instant-Open-Mac-and-PC.html",
+    "version":  "8.01",
+    "publishedAt":  "2026-11-30 13:54:20",
+    "fileName":  "Legion Pulse v8.01 - All-In-One Hardware Health, Driver, OS \u0026 DIY Diagnostic Suite.exe",
+    "downloadUrl":  "https://github.com/SilentHunter629/Legion-Pulse/releases/download/v8.01/LegionPulse-Latest.exe",
+    "zipDownloadUrl":  "https://github.com/SilentHunter629/Legion-Pulse/releases/download/v8.01/Legion-Pulse-v8.01-Read-Only-Windows.zip",
+    "instantHtmlUrl":  "https://github.com/SilentHunter629/Legion-Pulse/releases/download/v8.01/Legion-Pulse-v8.01-Instant-Open-Mac-and-PC.html",
     "webAppUrl":  "https://silenthunter629.github.io/Legion-Pulse/",
-    "sha256":  "5CD54B22A8E913C777B9BF1580919E80A09739D334EB11C6E045BAA63EEE00E8",
+    "sha256":  "38E8458B08EDD775512EBA9AB03A9843629A78EBB5BAB829C7BD22594B6F3FFC",
     "githubUrl":  "https://github.com/SilentHunter629/Legion-Pulse",
     "credits":  "Designed by Silent Hunter • Powered by Google Antigravity",
-    "notes":  "Added multi-mode Unit Diagnostic, Error, Part \u0026 Tool Advisor strictly locked to computer hardware \u0026 Legion Pulse scope (rejecting homework/off-topic requests), enforcing Verified Official OEM Sources first with a mandatory Warning + User Acknowledgment gate for Unofficial/Community routes, 1-click GitHub fix contributions, and 4 user-selectable modes: Offline Built-In Engine (0 MB bloat), Online Gemini 3.8 Interactions AI (0 MB local load), Optional Local AI Runtime (Ollama/NPU), and Simple Offline Mode (No AI)."
+    "notes":  "Upgraded the Unit Advisor into \u0027Silent Hunter\u0027 — a viewport-following bottom-right phone-bubble chat assistant with a warm welcome greeting, minimizable \u0026 revisitable conversation history, formatted multi-line text composer, typo-tolerant plain-English \u0026 multi-turn follow-up understanding, and streamlined app-specific scope messaging."
 }
