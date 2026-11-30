@@ -1,13 +1,13 @@
 {
     "version":  "7.05",
-    "publishedAt":  "2026-11-30 12:19:52",
+    "publishedAt":  "2026-11-30 12:35:25",
     "fileName":  "Legion Pulse v7.05 - All-In-One Hardware Health, Driver, OS \u0026 DIY Diagnostic Suite.exe",
     "downloadUrl":  "https://github.com/SilentHunter629/Legion-Pulse/releases/download/v7.05/LegionPulse-Latest.exe",
     "zipDownloadUrl":  "https://github.com/SilentHunter629/Legion-Pulse/releases/download/v7.05/Legion-Pulse-v7.05-Read-Only-Windows.zip",
     "instantHtmlUrl":  "https://github.com/SilentHunter629/Legion-Pulse/releases/download/v7.05/Legion-Pulse-v7.05-Instant-Open-Mac-and-PC.html",
     "webAppUrl":  "https://silenthunter629.github.io/Legion-Pulse/",
-    "sha256":  "45AF0BB085E57767BF9518910701BF5E9D93BE67D91C65D8CBAEEA98D1021DD9",
+    "sha256":  "0AD6186B5DD47D3A9D5198DAA53173218E334AE8819D21598B8272343F3E29DB",
     "githubUrl":  "https://github.com/SilentHunter629/Legion-Pulse",
     "credits":  "Designed by Silent Hunter • Powered by Google Antigravity",
-    "notes":  "Report \u0026 Certificate Integrity Upgrade: labeled OS-sandboxed web reports \u0027Browser Scan — Partial\u0027 with \u0027Requires Standalone App\u0027 badges instead of placeholder Verified Healthy metrics, eliminated duplicate/nested model strings in headers, and trimmed Improvements Report PDF printouts by making the app changelog collapsible \u0026 hidden in print by default."
+    "notes":  "Labeled OS-sandboxed web exports \u0027Browser Scan — Partial\u0027 with \u0027Requires Standalone App\u0027 badges instead of placeholder Verified Healthy metrics, eliminated duplicate/nested model strings in headers, added Proprietary Free-to-Use license notices, and trimmed Improvements Report PDF printouts by making the app changelog collapsible and hidden in print by default."
 }
