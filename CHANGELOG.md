@@ -1,12 +1,15 @@
 # Legion Pulse — Official Version & Improvement Repository
 
-**Current Version:** `v6.01` (2026-11-30)  
+**Current Version:** `v6.02` (2026-11-30)  
 **Versioning Policy:** Major architectural/feature milestones increment X.00; Minor enhancements and fixes increment .XX  
 **Credits:** Designed by **Silent Hunter** • Powered by **Google Antigravity**
 
 ---
 
 ## Release & Improvement History
+
+### v6.02 — *Minor Release* (2026-11-30)
+- Dynamic Tab 6 CPU, thread count, WebGL GPU, fullscreen display resolution, and input lab adaptation across all devices (eliminated hardcoded Core Ultra 9 copy).
 
 ### v6.01 — *Minor Release* (2026-11-30)
 - Added embedded Spartan Legion Pulse logo & Silent Hunter / Google Antigravity credits to all printable HTML & JSON exports; simplified 1-click GitHub download link & automatic GitHub Release/Branch update sync.
