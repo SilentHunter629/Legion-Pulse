@@ -21,7 +21,7 @@
 ---
 
 ## Automatic Cross-Device Updates (`v6.01+`)
-Once **Legion Pulse `v6.01+`** is downloaded on any PC or Surface:
+Once **Legion Pulse `v6.01+`** is downloaded on any PC or Laptop:
 - It automatically checks this repository on launch (or click **Updates &rarr; 1-Click Check & Auto-Update Now**).
 - Whenever a new version is published by **Silent Hunter**, installed copies verify the SHA-256 checksum, update in-place, and relaunch automatically!
 - View the full version history in [CHANGELOG.md](./CHANGELOG.md).
