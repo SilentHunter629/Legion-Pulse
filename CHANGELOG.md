@@ -1,6 +1,6 @@
 # Legion Pulse — Official Version & Improvement Repository
 
-**Current Version:** `v8.01` (2026-11-30)  
+**Current Version:** `v8.02` (2026-11-30)  
 **Versioning Policy:** Major architectural/feature milestones increment X.00; Minor enhancements and fixes increment .XX and roll up under their parent Major Release.  
 **License:** Free-to-Use Product (**Not Open-Source** • All Rights Reserved by **Silent Hunter**)  
 **Credits:** Designed by **Silent Hunter** • Powered by **Google Antigravity**
@@ -11,7 +11,9 @@
 
 ### v8.00 — *Major Release* (2026-11-30)
 - **v8.00 (Guardrailed Unit Diagnostic, Part & Tool AI Advisor):** Added multi-mode Unit Diagnostic, Error, Part & Tool Advisor tailored strictly to computer hardware & Legion Pulse features, enforcing Verified Official OEM Sources first with a mandatory Warning + User Acknowledgment gate for Unofficial/Community routes, 1-click GitHub fix contributions, and 4 user-selectable modes: Offline Built-In Engine (0 MB bloat), Online Gemini 3.8 Interactions AI (0 MB local load), Optional Local AI Runtime (Ollama/NPU), and Simple Offline Mode (No AI).
-- **v8.01 (Minor Enhancements & Fixes):** **Silent Hunter Phone-Bubble Chat Assistant** — Upgraded the Unit Advisor into 'Silent Hunter' — a viewport-following bottom-right phone-bubble chat assistant with a warm welcome greeting, minimizable & revisitable conversation history, formatted multi-line text composer, typo-tolerant plain-English & multi-turn follow-up understanding, and streamlined app-specific scope messaging.
+- **v8.01–v8.02 (Minor Enhancements & Fixes):**
+  - **Silent Hunter Phone-Bubble Chat Assistant:** Upgraded the Unit Advisor into 'Silent Hunter' — a viewport-following bottom-right phone-bubble chat assistant with a warm welcome greeting, minimizable & revisitable conversation history, formatted multi-line text composer, typo-tolerant plain-English & multi-turn follow-up understanding, and streamlined app-specific scope messaging.
+  - **Tab 2 Hardware, Peripheral & Software Date Accuracy Overhaul:** Fixed Windows WMI/PnP UTC-to-local timezone shifts that pushed BIOS and GPU/peripheral INF driver dates back by 1 day, switched to exact DST-safe calendar-day age math, added non-admin battery XML capacity/part-ID lookup, excluded built-in IR/virtual cameras from Column 2 while separating live-connected vs. paired-offline Bluetooth devices with last-connected dates, and clarified OS build upgrades vs. initial PC setup dates across Columns 1–3.
 
 ### v7.00 — *Major Release* (2026-11-30)
 - **v7.00 (Suite Customization & Efficiency Studio):** Slide-Over Menu & Theme/Background Studio (Cyber Dark, True OLED Black, Carbon Gunmetal, Clean Daylight + 5 Accent Swatches + Large Text Mode), 1-Click Copy Clean Spec Sheet, Startup Apps & Top RAM Hog Inspector, Overnight Modern Standby / Sleep Drain Checker, Split Router vs. Internet Latency & Wi-Fi Band Check, and Local Warranty Reminder Vault.
