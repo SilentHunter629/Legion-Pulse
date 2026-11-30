@@ -1,11 +1,11 @@
 {
-    "version":  "7.00",
-    "publishedAt":  "2026-11-30 00:11:40",
-    "fileName":  "Legion Pulse v7.00 - All-In-One Hardware Health, Driver, OS \u0026 DIY Diagnostic Suite.exe",
-    "downloadUrl":  "https://github.com/SilentHunter629/Legion-Pulse/releases/download/v7.00/LegionPulse-Latest.exe",
-    "zipDownloadUrl":  "https://github.com/SilentHunter629/Legion-Pulse/releases/download/v7.00/Legion-Pulse-v7.00-Read-Only-Windows.zip",
-    "sha256":  "B9FF55B216C2835161A900E1D8A3D67DDABC7494BA139389FA000501A4FD02B2",
+    "version":  "7.01",
+    "publishedAt":  "2026-11-30 00:44:27",
+    "fileName":  "Legion Pulse v7.01 - All-In-One Hardware Health, Driver, OS \u0026 DIY Diagnostic Suite.exe",
+    "downloadUrl":  "https://github.com/SilentHunter629/Legion-Pulse/releases/download/v7.01/LegionPulse-Latest.exe",
+    "zipDownloadUrl":  "https://github.com/SilentHunter629/Legion-Pulse/releases/download/v7.01/Legion-Pulse-v7.01-Read-Only-Windows.zip",
+    "sha256":  "0A7F667CEC4C957645B7EFFC481E835F4534E30D0911CB105682E5EA72B4DF6E",
     "githubUrl":  "https://github.com/SilentHunter629/Legion-Pulse",
     "credits":  "Designed by Silent Hunter • Powered by Google Antigravity",
-    "notes":  "Major v7.00 Suite Upgrade: Slide-Over Menu \u0026 Theme/Background Studio (Cyber Dark, True OLED Black, Carbon Gunmetal, Clean Daylight + 5 Accent Swatches + Large Text Mode), 1-Click Copy Clean Spec Sheet, Startup Apps \u0026 Top RAM Hog Inspector, Overnight Modern Standby / Sleep Drain Checker, Split Router vs. Internet Latency \u0026 Wi-Fi Band Check, and Local Warranty Reminder Vault."
+    "notes":  "High-contrast Clean Daylight mode overhaul across all tabs, modals, inputs, and tables; guaranteed WCAG visibility for Green, Yellow, and Red status indicators on every background and accent color."
 }
