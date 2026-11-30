@@ -1,27 +1,36 @@
-# Legion Pulse v7.01 — Universal PC, Laptop & Mac Diagnostic Suite
+# Legion Pulse v7.02 — Universal PC, Laptop & Mac Diagnostic Suite
 
 **Designed by Silent Hunter • Powered by Google Antigravity**
 
-100% offline-first, Read-Only standalone hardware health, driver, OS, firmware, display refresh-rate, and home DIY diagnostic suite for **Windows PCs, Laptops, Microsoft Surface 2-in-1s, Apple MacBooks, Mac Desktops, and Linux**.
+100% offline-first, Read-Only standalone hardware health, driver, OS, firmware, display refresh-rate, and home DIY diagnostic suite for **Apple MacBooks, Mac Desktops, Windows PCs, Laptops, Microsoft Surface 2-in-1s, and Linux**.
 
 ---
 
-## Direct 1-Click Downloads (Latest Release: `v7.01`)
+## Instant Launch for Mac & Any Device (Zero Tools • Zero Apple Developer Popup!)
+
+- **1-Click Open in Safari / Chrome (No Download Required):** [**https://silenthunter629.github.io/Legion-Pulse/**](https://silenthunter629.github.io/Legion-Pulse/)
+- **Offline Single-File Mac & PC Download (Just Double-Click — Zero Gatekeeper Block):** [**Download Legion-Pulse-v7.02-Instant-Open-Mac-and-PC.html**](https://github.com/SilentHunter629/Legion-Pulse/releases/download/v7.02/Legion-Pulse-v7.02-Instant-Open-Mac-and-PC.html)
+
+---
+
+## All Official Downloads (Latest Release: `v7.02`)
 
 | Platform | Download Link | Notes |
 | :--- | :--- | :--- |
-| **Windows 10 / 11 (`.zip` — Recommended)** | [**Download Legion-Pulse-v7.01-Read-Only-Windows.zip**](https://github.com/SilentHunter629/Legion-Pulse/releases/download/v7.01/Legion-Pulse-v7.01-Read-Only-Windows.zip) | Avoids browser raw-EXE warnings. Extract & double-click! |
-| **Windows 10 / 11 (Direct `.exe`)** | [**Download LegionPulse-Latest.exe**](https://github.com/SilentHunter629/Legion-Pulse/releases/download/v7.01/LegionPulse-Latest.exe) | Used automatically by in-app **1-Click Check & Auto-Update** |
-| **macOS (Apple Silicon M1–M4)** | [**Download Legion-Pulse-v7.01-macOS-AppleSilicon.zip**](https://github.com/SilentHunter629/Legion-Pulse/releases/download/v7.01/Legion-Pulse-v7.01-macOS-AppleSilicon.zip) | Extract & open `Legion Pulse.app` |
-| **macOS (Intel x64)** | [**Download Legion-Pulse-v7.01-macOS-Intel.zip**](https://github.com/SilentHunter629/Legion-Pulse/releases/download/v7.01/Legion-Pulse-v7.01-macOS-Intel.zip) | Extract & open `Legion Pulse.app` |
+| **Mac & Universal (Zero-Popup Offline `.html`)** | [**Download Legion-Pulse-v7.02-Instant-Open-Mac-and-PC.html**](https://github.com/SilentHunter629/Legion-Pulse/releases/download/v7.02/Legion-Pulse-v7.02-Instant-Open-Mac-and-PC.html) | **Easiest on macOS!** Double-click in Finder — opens 100% offline in Safari/Chrome with zero Apple Gatekeeper prompts! |
+| **Mac & Any Browser (Live Web App)** | [**Open https://silenthunter629.github.io/Legion-Pulse/**](https://silenthunter629.github.io/Legion-Pulse/) | Runs immediately from the link with zero downloads or tools! |
+| **Windows 10 / 11 (`.zip` — Recommended on PC)** | [**Download Legion-Pulse-v7.02-Read-Only-Windows.zip**](https://github.com/SilentHunter629/Legion-Pulse/releases/download/v7.02/Legion-Pulse-v7.02-Read-Only-Windows.zip) | Full native WMI / SMART / WebView2 standalone desktop suite. |
+| **Windows 10 / 11 (Direct `.exe`)** | [**Download LegionPulse-Latest.exe**](https://github.com/SilentHunter629/Legion-Pulse/releases/download/v7.02/LegionPulse-Latest.exe) | Used automatically by in-app **1-Click Check & Auto-Update**. |
+| **macOS Bundle (Apple Silicon M1–M4)** | [**Download Legion-Pulse-v7.02-macOS-AppleSilicon.zip**](https://github.com/SilentHunter629/Legion-Pulse/releases/download/v7.02/Legion-Pulse-v7.02-macOS-AppleSilicon.zip) | Includes both Instant-Open `.html` (zero popup) + `Legion Pulse.app`. |
+| **macOS Bundle (Intel x64)** | [**Download Legion-Pulse-v7.02-macOS-Intel.zip**](https://github.com/SilentHunter629/Legion-Pulse/releases/download/v7.02/Legion-Pulse-v7.02-macOS-Intel.zip) | Includes both Instant-Open `.html` (zero popup) + `Legion Pulse.app`. |
 
 - **Official Releases Page:** [https://github.com/SilentHunter629/Legion-Pulse/releases/latest](https://github.com/SilentHunter629/Legion-Pulse/releases/latest)
-- **Windows Executable SHA-256:** `0A7F667CEC4C957645B7EFFC481E835F4534E30D0911CB105682E5EA72B4DF6E`
+- **Windows Executable SHA-256:** `F535156682AB49DE89C1CE4C4D483397394F251F5054CACD501139DC368AB764`
 
 ---
 
 ## Automatic Cross-Device Updates (`v6.01+`)
-Once **Legion Pulse `v6.01+`** is downloaded on any PC or Surface:
-- It automatically checks this repository on launch (or click **Updates &rarr; 1-Click Check & Auto-Update Now**).
-- Whenever a new version is published by **Silent Hunter**, installed copies verify the SHA-256 checksum, update in-place, and relaunch automatically!
+Once **Legion Pulse** is downloaded on any PC, Surface, or Mac:
+- Windows copies automatically check this repository on launch (or click **Menu &rarr; Check for Updates & GitHub Sync**).
+- Mac & Browser users can bookmark [**https://silenthunter629.github.io/Legion-Pulse/**](https://silenthunter629.github.io/Legion-Pulse/) to always open the latest build automatically in one click!
 - View the full version history in [CHANGELOG.md](./CHANGELOG.md).
