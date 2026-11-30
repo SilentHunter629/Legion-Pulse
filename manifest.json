@@ -1,13 +1,13 @@
 {
-    "version":  "9.00",
-    "publishedAt":  "2026-11-30 14:46:17",
-    "fileName":  "Legion Pulse v9.00 - All-In-One Hardware Health, Driver, OS \u0026 DIY Diagnostic Suite.exe",
-    "downloadUrl":  "https://github.com/SilentHunter629/Legion-Pulse/releases/download/v9.00/LegionPulse-Latest.exe",
-    "zipDownloadUrl":  "https://github.com/SilentHunter629/Legion-Pulse/releases/download/v9.00/Legion-Pulse-v9.00-Read-Only-Windows.zip",
-    "instantHtmlUrl":  "https://github.com/SilentHunter629/Legion-Pulse/releases/download/v9.00/Legion-Pulse-v9.00-Instant-Open-Mac-and-PC.html",
+    "version":  "10.00",
+    "publishedAt":  "2026-11-30 15:40:31",
+    "fileName":  "Legion Pulse v10.00 - All-In-One Hardware Health, Driver, OS \u0026 DIY Diagnostic Suite.exe",
+    "downloadUrl":  "https://github.com/SilentHunter629/Legion-Pulse/releases/download/v10.00/LegionPulse-Latest.exe",
+    "zipDownloadUrl":  "https://github.com/SilentHunter629/Legion-Pulse/releases/download/v10.00/Legion-Pulse-v10.00-Read-Only-Windows.zip",
+    "instantHtmlUrl":  "https://github.com/SilentHunter629/Legion-Pulse/releases/download/v10.00/Legion-Pulse-v10.00-Instant-Open-Mac-and-PC.html",
     "webAppUrl":  "https://silenthunter629.github.io/Legion-Pulse/",
-    "sha256":  "16C5CF629D72E6C1FC330C2338FE860C6BB5F19DB9EA58D550475836AE5FF1D0",
+    "sha256":  "B0E1309A7CDAAF41C16B1751BDCCCAAB4648375FE320DDC5046AF3606A92B254",
     "githubUrl":  "https://github.com/SilentHunter629/Legion-Pulse",
     "credits":  "Designed by Silent Hunter • Powered by Google Antigravity",
-    "notes":  "Replaced multiple cluttered report exports with one Unified, Section-Filterable Full-Health Report covering all 6 tabs (Subsystem Health, OS/Drivers/BIOS \u0026 System Dates 1-2-3, Wi-Fi/Startup/RAM/Standby, Tab 6 CPU/WebGL 3D/Thermal Stress Tests \u0026 Keyboard/Mouse Hz/Controller Drift Input Lab, Scan Delta \u0026 Improvements History, and DIY Parts \u0026 Tools, with interactive screen/PDF section toggles); and added automatic single-active-language detection (using ONLY the user\u0027s current active display language and ignoring secondary saved languages) plus a manual 32+ language selector with RTL support."
+    "notes":  "Added dedicated Tab 7 Gamers Hub tailored dynamically to the detected computer: interactive 60Hz -\u003e 120Hz -\u003e 240Hz display frame-latency explainer \u0026 1-click refresh-rate booster, 6 live unit-specific hardware/OS game boosters (AC GPU wattage, Dual-Channel RAM \u0026 auto-start launcher diet, Game Mode/HAGS + DLSS/FSR/XeSS/MetalFX, NVMe DirectStorage shader headroom, and 5GHz/6GHz network jitter), filterable 9-platform Recommended Specs vs. Your Computer capability matrix (Steam, Xbox App / PC Game Pass, EA App \u0026 Epic Games, Battle.net/Riot/Ubisoft, Cloud Gaming, PSP PPSSPP \u0026 Handhelds, Classic Retro ROMs \u0026 PS1, PS2 PCSX2 \u0026 Dolphin, and PS3 RPCS3 \u0026 PCVR), genre graphics presets, Silent Hunter gaming chat support, and filterable Section 7 in the Unified Full-Health Report."
 }
