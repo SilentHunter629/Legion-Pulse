@@ -1,6 +1,6 @@
 # Legion Pulse — Official Version & Improvement Repository
 
-**Current Version:** `v7.05` (2026-11-30)  
+**Current Version:** `v8.00` (2026-11-30)  
 **Versioning Policy:** Major architectural/feature milestones increment X.00; Minor enhancements and fixes increment .XX and roll up under their parent Major Release.  
 **License:** Free-to-Use Product (**Not Open-Source** • All Rights Reserved by **Silent Hunter**)  
 **Credits:** Designed by **Silent Hunter** • Powered by **Google Antigravity**
@@ -8,6 +8,9 @@
 ---
 
 ## Release & Improvement History
+
+### v8.00 — *Major Release* (2026-11-30)
+- **v8.00 (Guardrailed Unit Diagnostic, Part & Tool AI Advisor):** Added multi-mode Unit Diagnostic, Error, Part & Tool Advisor strictly locked to computer hardware & Legion Pulse scope (rejecting homework/off-topic requests), enforcing Verified Official OEM Sources first with a mandatory Warning + User Acknowledgment gate for Unofficial/Community routes, 1-click GitHub fix contributions, and 4 user-selectable modes: Offline Built-In Engine (0 MB bloat), Online Gemini 3.8 Interactions AI (0 MB local load), Optional Local AI Runtime (Ollama/NPU), and Simple Offline Mode (No AI).
 
 ### v7.00 — *Major Release* (2026-11-30)
 - **v7.00 (Suite Customization & Efficiency Studio):** Slide-Over Menu & Theme/Background Studio (Cyber Dark, True OLED Black, Carbon Gunmetal, Clean Daylight + 5 Accent Swatches + Large Text Mode), 1-Click Copy Clean Spec Sheet, Startup Apps & Top RAM Hog Inspector, Overnight Modern Standby / Sleep Drain Checker, Split Router vs. Internet Latency & Wi-Fi Band Check, and Local Warranty Reminder Vault.
