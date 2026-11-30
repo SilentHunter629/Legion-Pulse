@@ -1,6 +1,6 @@
 # Legion Pulse — Official Version & Improvement Repository
 
-**Current Version:** `v8.02` (2026-11-30)  
+**Current Version:** `v9.00` (2026-11-30)  
 **Versioning Policy:** Major architectural/feature milestones increment X.00; Minor enhancements and fixes increment .XX and roll up under their parent Major Release.  
 **License:** Free-to-Use Product (**Not Open-Source** • All Rights Reserved by **Silent Hunter**)  
 **Credits:** Designed by **Silent Hunter** • Powered by **Google Antigravity**
@@ -8,6 +8,9 @@
 ---
 
 ## Release & Improvement History
+
+### v9.00 — *Major Release* (2026-11-30)
+- **v9.00 (Unified Filterable Full-Health Report & Multi-Language Engine):** Replaced multiple cluttered report exports with one Unified, Section-Filterable Full-Health Report covering all 6 tabs (Subsystem Health, OS/Drivers/BIOS & System Dates 1-2-3, Wi-Fi/Startup/RAM/Standby, Tab 6 CPU/WebGL 3D/Thermal Stress Tests & Keyboard/Mouse Hz/Controller Drift Input Lab, Scan Delta & Improvements History, and DIY Parts & Tools, with interactive screen/PDF section toggles); and added automatic single-active-language detection (using ONLY the user's current active display language and ignoring secondary saved languages) plus a manual 32+ language selector with RTL support.
 
 ### v8.00 — *Major Release* (2026-11-30)
 - **v8.00 (Guardrailed Unit Diagnostic, Part & Tool AI Advisor):** Added multi-mode Unit Diagnostic, Error, Part & Tool Advisor tailored strictly to computer hardware & Legion Pulse features, enforcing Verified Official OEM Sources first with a mandatory Warning + User Acknowledgment gate for Unofficial/Community routes, 1-click GitHub fix contributions, and 4 user-selectable modes: Offline Built-In Engine (0 MB bloat), Online Gemini 3.8 Interactions AI (0 MB local load), Optional Local AI Runtime (Ollama/NPU), and Simple Offline Mode (No AI).
