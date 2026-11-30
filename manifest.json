@@ -1,11 +1,11 @@
 {
-    "version":  "6.01",
-    "publishedAt":  "2026-11-29 22:58:51",
-    "fileName":  "Legion Pulse v6.01 - All-In-One Hardware Health, Driver, OS \u0026 DIY Diagnostic Suite.exe",
-    "downloadUrl":  "https://github.com/SilentHunter629/Legion-Pulse/releases/download/v6.01/LegionPulse-Latest.exe",
-    "zipDownloadUrl":  "https://github.com/SilentHunter629/Legion-Pulse/releases/download/v6.01/Legion-Pulse-v6.01-Read-Only-Windows.zip",
-    "sha256":  "FC43A1E1E180E89F4C964C370AB0DD0C514220D7CFE50C2DF744A7FC10D8F32A",
+    "version":  "6.02",
+    "publishedAt":  "2026-11-29 23:44:56",
+    "fileName":  "Legion Pulse v6.02 - All-In-One Hardware Health, Driver, OS \u0026 DIY Diagnostic Suite.exe",
+    "downloadUrl":  "https://github.com/SilentHunter629/Legion-Pulse/releases/download/v6.02/LegionPulse-Latest.exe",
+    "zipDownloadUrl":  "https://github.com/SilentHunter629/Legion-Pulse/releases/download/v6.02/Legion-Pulse-v6.02-Read-Only-Windows.zip",
+    "sha256":  "45F38FFB28AD767B79043217DCCF7C6F6CF73335D5F65DECA21443F0082F8C83",
     "githubUrl":  "https://github.com/SilentHunter629/Legion-Pulse",
     "credits":  "Designed by Silent Hunter • Powered by Google Antigravity",
-    "notes":  "Added embedded Spartan Legion Pulse logo \u0026 Silent Hunter / Google Antigravity credits to all printable HTML \u0026 JSON exports; simplified 1-click GitHub download link \u0026 automatic GitHub Release/Branch update sync."
+    "notes":  "Dynamic Tab 6 CPU, thread count, WebGL GPU, fullscreen display resolution, and input lab adaptation across all devices (eliminated hardcoded Core Ultra 9 copy)."
 }
