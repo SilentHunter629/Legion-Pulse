@@ -1,11 +1,13 @@
 {
-    "version":  "7.01",
-    "publishedAt":  "2026-11-30 00:44:27",
-    "fileName":  "Legion Pulse v7.01 - All-In-One Hardware Health, Driver, OS \u0026 DIY Diagnostic Suite.exe",
-    "downloadUrl":  "https://github.com/SilentHunter629/Legion-Pulse/releases/download/v7.01/LegionPulse-Latest.exe",
-    "zipDownloadUrl":  "https://github.com/SilentHunter629/Legion-Pulse/releases/download/v7.01/Legion-Pulse-v7.01-Read-Only-Windows.zip",
-    "sha256":  "0A7F667CEC4C957645B7EFFC481E835F4534E30D0911CB105682E5EA72B4DF6E",
+    "version":  "7.02",
+    "publishedAt":  "2026-11-30 01:12:17",
+    "fileName":  "Legion Pulse v7.02 - All-In-One Hardware Health, Driver, OS \u0026 DIY Diagnostic Suite.exe",
+    "downloadUrl":  "https://github.com/SilentHunter629/Legion-Pulse/releases/download/v7.02/LegionPulse-Latest.exe",
+    "zipDownloadUrl":  "https://github.com/SilentHunter629/Legion-Pulse/releases/download/v7.02/Legion-Pulse-v7.02-Read-Only-Windows.zip",
+    "instantHtmlUrl":  "https://github.com/SilentHunter629/Legion-Pulse/releases/download/v7.02/Legion-Pulse-v7.02-Instant-Open-Mac-and-PC.html",
+    "webAppUrl":  "https://silenthunter629.github.io/Legion-Pulse/",
+    "sha256":  "F535156682AB49DE89C1CE4C4D483397394F251F5054CACD501139DC368AB764",
     "githubUrl":  "https://github.com/SilentHunter629/Legion-Pulse",
     "credits":  "Designed by Silent Hunter • Powered by Google Antigravity",
-    "notes":  "High-contrast Clean Daylight mode overhaul across all tabs, modals, inputs, and tables; guaranteed WCAG visibility for Green, Yellow, and Red status indicators on every background and accent color."
+    "notes":  "Added zero-tool Instant-Open Universal Mac \u0026 Browser Edition (single offline .html + live 1-click GitHub Pages web app with zero Apple Gatekeeper developer prompts), live Mac/Apple Silicon browser hardware \u0026 ProMotion Hz auto-detection, and POSIX 0755 macOS .app ZIP permissions."
 }
