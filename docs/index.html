@@ -628,6 +628,10 @@
             </div>
           </div>
         </div>
+
+        <div id="bootLicenseNotice" class="pt-1 text-center text-[11px] font-mono text-slate-400">
+          Free-to-Use Product &bull; <strong class="text-slate-200">Not Open-Source</strong> &bull; All Rights Reserved by Silent Hunter
+        </div>
       </div>
     </div>
   </div>
@@ -2133,13 +2137,18 @@
 
   </main>
 
-  <footer class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 mt-8 border-t border-slate-800/80 text-xs text-slate-500 flex flex-col sm:flex-row items-center justify-between gap-3">
-    <div id="footerBrandText">
-      <strong class="text-slate-300">Legion Pulse <span id="footerVersionSpan">v4.03</span> All-In-One Diagnostic Tool</strong> &mdash; Designed by <strong class="text-[#00d2ff]">Silent Hunter</strong> &bull; Powered by <strong class="text-[#ff3b5c]">Google Antigravity</strong>
+  <footer class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 mt-8 border-t border-slate-800/80 text-xs text-slate-400 space-y-3">
+    <div class="flex flex-col sm:flex-row items-center justify-between gap-3">
+      <div id="footerBrandText">
+        <strong class="text-slate-300">Legion Pulse <span id="footerVersionSpan">v7.05</span> All-In-One Diagnostic Tool</strong> &mdash; Designed by <strong class="text-[#00d2ff]">Silent Hunter</strong> &bull; Powered by <strong class="text-[#ff3b5c]">Google Antigravity</strong>
+      </div>
+      <div class="flex flex-wrap items-center gap-3">
+        <span>100% Offline-First Engine &bull; Windows, Linux &amp; macOS</span>
+        <button onclick="openOfficialGithubDownload()" class="text-[#00d2ff] hover:underline font-bold">GitHub &amp; License &nearr;</button>
+      </div>
     </div>
-    <div class="flex flex-wrap items-center gap-3">
-      <span>100% Offline-First Engine &bull; Windows, Linux &amp; macOS</span>
-      <button onclick="openOfficialGithubDownload()" class="text-[#00d2ff] hover:underline font-bold">GitHub Latest Download &nearr;</button>
+    <div id="footerLicenseNotice" class="pt-2.5 border-t border-slate-800/80 text-[11px] text-slate-400 text-center sm:text-left leading-relaxed">
+      <strong class="text-slate-300">License &mdash; Free-to-Use Product (Not Open-Source &bull; All Rights Reserved):</strong> Free to try, test, and use for personal diagnostics &amp; community feedback. Unauthorized copying, cloning, rebranding, or commercial use of this software or its design is prohibited.
     </div>
   </footer>
 
