@@ -29,8 +29,26 @@
 
 ---
 
+## Why Legion Pulse Exists — One Honest Stop vs. Bloatware & Repair Bills
+
+**Legion Pulse** was created to fight modern software bloat and give everyday people **one honest, zero-bloat 1-stop diagnostic shop** instead of installing 15 separate bloated utilities, paying unnecessary repair-shop diagnostic bills, or prematurely selling valuable laptops, PCs, and Macs that still have years of life left with simple, clear hardware knowledge.
+
+- **Try, Test & Share Real Feedback:** Please try Legion Pulse on your machines and share real-world test results, edge cases, or ideas on [**GitHub Issues**](https://github.com/SilentHunter629/Legion-Pulse/issues) to help this tool grow!
+
+---
+
 ## Automatic Cross-Device Updates (`v6.01+`)
 Once **Legion Pulse** is downloaded on any PC, Surface, or Mac:
 - Windows copies automatically check this repository on launch (or click **Menu &rarr; Check for Updates & GitHub Sync**).
 - Mac & Browser users can bookmark [**https://silenthunter629.github.io/Legion-Pulse/**](https://silenthunter629.github.io/Legion-Pulse/) to always open the latest build automatically in one click!
 - View the full version history in [CHANGELOG.md](./CHANGELOG.md).
+
+---
+
+## License — Free to Use, Try & Test (Proprietary • NOT Open-Source)
+
+Copyright &copy; 2026 **Silent Hunter** (SilentHunter629). **All Rights Reserved.**
+
+- **100% Free to Use & Test:** Free for personal, household, and evaluation use with zero ads, zero subscriptions, and zero bloat.
+- **Not Open-Source:** Hosting compiled Read-Only releases and the Instant-Open Web Edition on GitHub does **not** grant open-source rights. Copying, cloning, reverse-engineering, rebranding, redistributing modified builds, or commercializing the software or its underlying concept/design is strictly prohibited without prior written permission.
+- Read the full terms in [**LICENSE**](./LICENSE).
