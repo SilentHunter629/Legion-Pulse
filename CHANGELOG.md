@@ -1,12 +1,15 @@
 # Legion Pulse — Official Version & Improvement Repository
 
-**Current Version:** `v7.00` (2026-11-30)  
+**Current Version:** `v7.01` (2026-11-30)  
 **Versioning Policy:** Major architectural/feature milestones increment X.00; Minor enhancements and fixes increment .XX  
 **Credits:** Designed by **Silent Hunter** • Powered by **Google Antigravity**
 
 ---
 
 ## Release & Improvement History
+
+### v7.01 — *Minor Release* (2026-11-30)
+- High-contrast Clean Daylight mode overhaul across all tabs, modals, inputs, and tables; guaranteed WCAG visibility for Green, Yellow, and Red status indicators on every background and accent color.
 
 ### v7.00 — *Major Release* (2026-11-30)
 - Major v7.00 Suite Upgrade: Slide-Over Menu & Theme/Background Studio (Cyber Dark, True OLED Black, Carbon Gunmetal, Clean Daylight + 5 Accent Swatches + Large Text Mode), 1-Click Copy Clean Spec Sheet, Startup Apps & Top RAM Hog Inspector, Overnight Modern Standby / Sleep Drain Checker, Split Router vs. Internet Latency & Wi-Fi Band Check, and Local Warranty Reminder Vault.
