@@ -25,7 +25,7 @@
 | **macOS Bundle (Intel x64)** | [**Download Legion-Pulse-v7.05-macOS-Intel.zip**](https://github.com/SilentHunter629/Legion-Pulse/releases/download/v7.05/Legion-Pulse-v7.05-macOS-Intel.zip) | Includes both Instant-Open `.html` (zero popup) + `Legion Pulse.app`. |
 
 - **Official Releases Page:** [https://github.com/SilentHunter629/Legion-Pulse/releases/latest](https://github.com/SilentHunter629/Legion-Pulse/releases/latest)
-- **Windows Executable SHA-256:** `45AF0BB085E57767BF9518910701BF5E9D93BE67D91C65D8CBAEEA98D1021DD9`
+- **Windows Executable SHA-256:** `0AD6186B5DD47D3A9D5198DAA53173218E334AE8819D21598B8272343F3E29DB`
 
 ---
 
