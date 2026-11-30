@@ -1,12 +1,15 @@
 # Legion Pulse — Official Version & Improvement Repository
 
-**Current Version:** `v7.01` (2026-11-30)  
+**Current Version:** `v7.02` (2026-11-30)  
 **Versioning Policy:** Major architectural/feature milestones increment X.00; Minor enhancements and fixes increment .XX  
 **Credits:** Designed by **Silent Hunter** • Powered by **Google Antigravity**
 
 ---
 
 ## Release & Improvement History
+
+### v7.02 — *Minor Release* (2026-11-30)
+- Added zero-tool Instant-Open Universal Mac & Browser Edition (single offline .html + live 1-click GitHub Pages web app with zero Apple Gatekeeper developer prompts), live Mac/Apple Silicon browser hardware & ProMotion Hz auto-detection, and POSIX 0755 macOS .app ZIP permissions.
 
 ### v7.01 — *Minor Release* (2026-11-30)
 - High-contrast Clean Daylight mode overhaul across all tabs, modals, inputs, and tables; guaranteed WCAG visibility for Green, Yellow, and Red status indicators on every background and accent color.
