@@ -1,13 +1,13 @@
 {
-    "version":  "7.02",
-    "publishedAt":  "2026-11-30 01:12:17",
-    "fileName":  "Legion Pulse v7.02 - All-In-One Hardware Health, Driver, OS \u0026 DIY Diagnostic Suite.exe",
-    "downloadUrl":  "https://github.com/SilentHunter629/Legion-Pulse/releases/download/v7.02/LegionPulse-Latest.exe",
-    "zipDownloadUrl":  "https://github.com/SilentHunter629/Legion-Pulse/releases/download/v7.02/Legion-Pulse-v7.02-Read-Only-Windows.zip",
-    "instantHtmlUrl":  "https://github.com/SilentHunter629/Legion-Pulse/releases/download/v7.02/Legion-Pulse-v7.02-Instant-Open-Mac-and-PC.html",
+    "version":  "7.03",
+    "publishedAt":  "2026-11-30 01:40:48",
+    "fileName":  "Legion Pulse v7.03 - All-In-One Hardware Health, Driver, OS \u0026 DIY Diagnostic Suite.exe",
+    "downloadUrl":  "https://github.com/SilentHunter629/Legion-Pulse/releases/download/v7.03/LegionPulse-Latest.exe",
+    "zipDownloadUrl":  "https://github.com/SilentHunter629/Legion-Pulse/releases/download/v7.03/Legion-Pulse-v7.03-Read-Only-Windows.zip",
+    "instantHtmlUrl":  "https://github.com/SilentHunter629/Legion-Pulse/releases/download/v7.03/Legion-Pulse-v7.03-Instant-Open-Mac-and-PC.html",
     "webAppUrl":  "https://silenthunter629.github.io/Legion-Pulse/",
-    "sha256":  "F535156682AB49DE89C1CE4C4D483397394F251F5054CACD501139DC368AB764",
+    "sha256":  "2206D89AE22BC6596596C7F8FF1A47835C29844A8B8CA2CD6946587A4C7739B0",
     "githubUrl":  "https://github.com/SilentHunter629/Legion-Pulse",
     "credits":  "Designed by Silent Hunter • Powered by Google Antigravity",
-    "notes":  "Added zero-tool Instant-Open Universal Mac \u0026 Browser Edition (single offline .html + live 1-click GitHub Pages web app with zero Apple Gatekeeper developer prompts), live Mac/Apple Silicon browser hardware \u0026 ProMotion Hz auto-detection, and POSIX 0755 macOS .app ZIP permissions."
+    "notes":  "Added required Browser Edition Sensor Limitations pop-up \u0026 acknowledgment prompt (plus persistent Browser Limits header pill) so Web / Instant-Open HTML users clearly see which OS-sandboxed hardware metrics require the standalone desktop app."
 }
