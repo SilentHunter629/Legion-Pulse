@@ -1,13 +1,13 @@
 {
-    "version":  "7.04",
-    "publishedAt":  "2026-11-30 02:03:28",
-    "fileName":  "Legion Pulse v7.04 - All-In-One Hardware Health, Driver, OS \u0026 DIY Diagnostic Suite.exe",
-    "downloadUrl":  "https://github.com/SilentHunter629/Legion-Pulse/releases/download/v7.04/LegionPulse-Latest.exe",
-    "zipDownloadUrl":  "https://github.com/SilentHunter629/Legion-Pulse/releases/download/v7.04/Legion-Pulse-v7.04-Read-Only-Windows.zip",
-    "instantHtmlUrl":  "https://github.com/SilentHunter629/Legion-Pulse/releases/download/v7.04/Legion-Pulse-v7.04-Instant-Open-Mac-and-PC.html",
+    "version":  "7.05",
+    "publishedAt":  "2026-11-30 11:33:51",
+    "fileName":  "Legion Pulse v7.05 - All-In-One Hardware Health, Driver, OS \u0026 DIY Diagnostic Suite.exe",
+    "downloadUrl":  "https://github.com/SilentHunter629/Legion-Pulse/releases/download/v7.05/LegionPulse-Latest.exe",
+    "zipDownloadUrl":  "https://github.com/SilentHunter629/Legion-Pulse/releases/download/v7.05/Legion-Pulse-v7.05-Read-Only-Windows.zip",
+    "instantHtmlUrl":  "https://github.com/SilentHunter629/Legion-Pulse/releases/download/v7.05/Legion-Pulse-v7.05-Instant-Open-Mac-and-PC.html",
     "webAppUrl":  "https://silenthunter629.github.io/Legion-Pulse/",
-    "sha256":  "C6FAF940B338DB20C44D2E4AF763C0D106E0B731C884CB3E4ACB4FF537B6A543",
+    "sha256":  "4EE7B4E371EE4EB8BC2629F704AF3AAAABEAB0B90AED554FF43091A9300EDB98",
     "githubUrl":  "https://github.com/SilentHunter629/Legion-Pulse",
     "credits":  "Designed by Silent Hunter • Powered by Google Antigravity",
-    "notes":  "Added automatic Windows vs. Apple Mac OS detection \u0026 switcher on Tab 3 (with built-in read-only macOS system_profiler/sysctl/ioreg -\u003e pbcopy full hardware scan command requiring zero developer tools or Gatekeeper approval) plus 1-click jump from the Browser Limitations modal."
+    "notes":  "Report \u0026 Certificate Integrity Upgrade: labeled OS-sandboxed web reports \u0027Browser Scan — Partial\u0027 with \u0027Requires Standalone App\u0027 badges instead of placeholder Verified Healthy metrics, eliminated duplicate/nested model strings in headers, and trimmed Improvements Report PDF printouts by making the app changelog collapsible \u0026 hidden in print by default."
 }
