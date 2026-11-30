@@ -1,13 +1,13 @@
 {
-    "version":  "8.01",
-    "publishedAt":  "2026-11-30 13:54:20",
-    "fileName":  "Legion Pulse v8.01 - All-In-One Hardware Health, Driver, OS \u0026 DIY Diagnostic Suite.exe",
-    "downloadUrl":  "https://github.com/SilentHunter629/Legion-Pulse/releases/download/v8.01/LegionPulse-Latest.exe",
-    "zipDownloadUrl":  "https://github.com/SilentHunter629/Legion-Pulse/releases/download/v8.01/Legion-Pulse-v8.01-Read-Only-Windows.zip",
-    "instantHtmlUrl":  "https://github.com/SilentHunter629/Legion-Pulse/releases/download/v8.01/Legion-Pulse-v8.01-Instant-Open-Mac-and-PC.html",
+    "version":  "8.02",
+    "publishedAt":  "2026-11-30 14:24:26",
+    "fileName":  "Legion Pulse v8.02 - All-In-One Hardware Health, Driver, OS \u0026 DIY Diagnostic Suite.exe",
+    "downloadUrl":  "https://github.com/SilentHunter629/Legion-Pulse/releases/download/v8.02/LegionPulse-Latest.exe",
+    "zipDownloadUrl":  "https://github.com/SilentHunter629/Legion-Pulse/releases/download/v8.02/Legion-Pulse-v8.02-Read-Only-Windows.zip",
+    "instantHtmlUrl":  "https://github.com/SilentHunter629/Legion-Pulse/releases/download/v8.02/Legion-Pulse-v8.02-Instant-Open-Mac-and-PC.html",
     "webAppUrl":  "https://silenthunter629.github.io/Legion-Pulse/",
-    "sha256":  "38E8458B08EDD775512EBA9AB03A9843629A78EBB5BAB829C7BD22594B6F3FFC",
+    "sha256":  "E4FF62BD729FF453886ED86157C48E080A35FE5D9599DD533DDE35F7D3F3525C",
     "githubUrl":  "https://github.com/SilentHunter629/Legion-Pulse",
     "credits":  "Designed by Silent Hunter • Powered by Google Antigravity",
-    "notes":  "Upgraded the Unit Advisor into \u0027Silent Hunter\u0027 — a viewport-following bottom-right phone-bubble chat assistant with a warm welcome greeting, minimizable \u0026 revisitable conversation history, formatted multi-line text composer, typo-tolerant plain-English \u0026 multi-turn follow-up understanding, and streamlined app-specific scope messaging."
+    "notes":  "Fixed Windows WMI/PnP UTC-to-local timezone shifts that pushed BIOS and GPU/peripheral INF driver dates back by 1 day, switched to exact DST-safe calendar-day age math, added non-admin battery XML capacity/part-ID lookup, excluded built-in IR/virtual cameras from Column 2 while separating live-connected vs. paired-offline Bluetooth devices with last-connected dates, and clarified OS build upgrades vs. initial PC setup dates across Columns 1–3."
 }
