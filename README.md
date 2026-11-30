@@ -1,4 +1,4 @@
-# Legion Pulse v7.03 — Universal PC, Laptop & Mac Diagnostic Suite
+# Legion Pulse v7.04 — Universal PC, Laptop & Mac Diagnostic Suite
 
 **Designed by Silent Hunter • Powered by Google Antigravity**
 
@@ -9,23 +9,23 @@
 ## Instant Launch for Mac & Any Device (Zero Tools • Zero Apple Developer Popup!)
 
 - **1-Click Open in Safari / Chrome (No Download Required):** [**https://silenthunter629.github.io/Legion-Pulse/**](https://silenthunter629.github.io/Legion-Pulse/)
-- **Offline Single-File Mac & PC Download (Just Double-Click — Zero Gatekeeper Block):** [**Download Legion-Pulse-v7.03-Instant-Open-Mac-and-PC.html**](https://github.com/SilentHunter629/Legion-Pulse/releases/download/v7.03/Legion-Pulse-v7.03-Instant-Open-Mac-and-PC.html)
+- **Offline Single-File Mac & PC Download (Just Double-Click — Zero Gatekeeper Block):** [**Download Legion-Pulse-v7.04-Instant-Open-Mac-and-PC.html**](https://github.com/SilentHunter629/Legion-Pulse/releases/download/v7.04/Legion-Pulse-v7.04-Instant-Open-Mac-and-PC.html)
 
 ---
 
-## All Official Downloads (Latest Release: `v7.03`)
+## All Official Downloads (Latest Release: `v7.04`)
 
 | Platform | Download Link | Notes |
 | :--- | :--- | :--- |
-| **Mac & Universal (Zero-Popup Offline `.html`)** | [**Download Legion-Pulse-v7.03-Instant-Open-Mac-and-PC.html**](https://github.com/SilentHunter629/Legion-Pulse/releases/download/v7.03/Legion-Pulse-v7.03-Instant-Open-Mac-and-PC.html) | **Easiest on macOS!** Double-click in Finder — opens 100% offline in Safari/Chrome with zero Apple Gatekeeper prompts! |
+| **Mac & Universal (Zero-Popup Offline `.html`)** | [**Download Legion-Pulse-v7.04-Instant-Open-Mac-and-PC.html**](https://github.com/SilentHunter629/Legion-Pulse/releases/download/v7.04/Legion-Pulse-v7.04-Instant-Open-Mac-and-PC.html) | **Easiest on macOS!** Double-click in Finder — opens 100% offline in Safari/Chrome with zero Apple Gatekeeper prompts! |
 | **Mac & Any Browser (Live Web App)** | [**Open https://silenthunter629.github.io/Legion-Pulse/**](https://silenthunter629.github.io/Legion-Pulse/) | Runs immediately from the link with zero downloads or tools! |
-| **Windows 10 / 11 (`.zip` — Recommended on PC)** | [**Download Legion-Pulse-v7.03-Read-Only-Windows.zip**](https://github.com/SilentHunter629/Legion-Pulse/releases/download/v7.03/Legion-Pulse-v7.03-Read-Only-Windows.zip) | Full native WMI / SMART / WebView2 standalone desktop suite. |
-| **Windows 10 / 11 (Direct `.exe`)** | [**Download LegionPulse-Latest.exe**](https://github.com/SilentHunter629/Legion-Pulse/releases/download/v7.03/LegionPulse-Latest.exe) | Used automatically by in-app **1-Click Check & Auto-Update**. |
-| **macOS Bundle (Apple Silicon M1–M4)** | [**Download Legion-Pulse-v7.03-macOS-AppleSilicon.zip**](https://github.com/SilentHunter629/Legion-Pulse/releases/download/v7.03/Legion-Pulse-v7.03-macOS-AppleSilicon.zip) | Includes both Instant-Open `.html` (zero popup) + `Legion Pulse.app`. |
-| **macOS Bundle (Intel x64)** | [**Download Legion-Pulse-v7.03-macOS-Intel.zip**](https://github.com/SilentHunter629/Legion-Pulse/releases/download/v7.03/Legion-Pulse-v7.03-macOS-Intel.zip) | Includes both Instant-Open `.html` (zero popup) + `Legion Pulse.app`. |
+| **Windows 10 / 11 (`.zip` — Recommended on PC)** | [**Download Legion-Pulse-v7.04-Read-Only-Windows.zip**](https://github.com/SilentHunter629/Legion-Pulse/releases/download/v7.04/Legion-Pulse-v7.04-Read-Only-Windows.zip) | Full native WMI / SMART / WebView2 standalone desktop suite. |
+| **Windows 10 / 11 (Direct `.exe`)** | [**Download LegionPulse-Latest.exe**](https://github.com/SilentHunter629/Legion-Pulse/releases/download/v7.04/LegionPulse-Latest.exe) | Used automatically by in-app **1-Click Check & Auto-Update**. |
+| **macOS Bundle (Apple Silicon M1–M4)** | [**Download Legion-Pulse-v7.04-macOS-AppleSilicon.zip**](https://github.com/SilentHunter629/Legion-Pulse/releases/download/v7.04/Legion-Pulse-v7.04-macOS-AppleSilicon.zip) | Includes both Instant-Open `.html` (zero popup) + `Legion Pulse.app`. |
+| **macOS Bundle (Intel x64)** | [**Download Legion-Pulse-v7.04-macOS-Intel.zip**](https://github.com/SilentHunter629/Legion-Pulse/releases/download/v7.04/Legion-Pulse-v7.04-macOS-Intel.zip) | Includes both Instant-Open `.html` (zero popup) + `Legion Pulse.app`. |
 
 - **Official Releases Page:** [https://github.com/SilentHunter629/Legion-Pulse/releases/latest](https://github.com/SilentHunter629/Legion-Pulse/releases/latest)
-- **Windows Executable SHA-256:** `2206D89AE22BC6596596C7F8FF1A47835C29844A8B8CA2CD6946587A4C7739B0`
+- **Windows Executable SHA-256:** `C6FAF940B338DB20C44D2E4AF763C0D106E0B731C884CB3E4ACB4FF537B6A543`
 
 ---
 
