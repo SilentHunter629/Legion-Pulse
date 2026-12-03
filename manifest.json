@@ -1,13 +1,13 @@
 {
-    "version": "12.00",
-    "publishedAt": "2026-12-03 14:42:00",
-    "fileName": "Legion Pulse v12.00 - All-In-One Hardware Health, Driver, OS & DIY Diagnostic Suite.html",
-    "downloadUrl": "https://github.com/SilentHunter629/Legion-Pulse/releases/download/v12.00/LegionPulse-Latest.exe",
-    "zipDownloadUrl": "https://github.com/SilentHunter629/Legion-Pulse/releases/download/v12.00/Legion-Pulse-v12.00-Read-Only-Windows.zip",
-    "instantHtmlUrl": "https://github.com/SilentHunter629/Legion-Pulse/releases/download/v12.00/Legion-Pulse-v12.00-Instant-Open-Mac-and-PC.html",
-    "webAppUrl": "https://silenthunter629.github.io/Legion-Pulse/",
-    "sha256": "PENDING-V12-NATIVE-HOST-REBUILD",
-    "githubUrl": "https://github.com/SilentHunter629/Legion-Pulse",
-    "credits": "Designed by Silent Hunter • Powered by Google Antigravity",
-    "notes": "v12.00 Major Release (incl. v11.00): Added Audio & Speaker Quality Studio (5-tier Basic -> Studio Reference scale, speaker configuration & firing direction, Dolby Atmos / Nahimic 3D / DTS:X / SoundWire Smart-Amp / BT LE Audio capabilities, and 4 offline Web Audio L/R/Bass/Chime tests), 6-tier Display Quality Scale (720p -> 5K+) + Touch Screen Enabled/Not-Enabled detection, 3-tier Information Depth (Essential Only • Normal • Advanced), Tab 8 Special Edition & Aura Edition Capabilities Hub, and reversible Whole-App 32+ Language Translation."
+    "version":  "12.00",
+    "publishedAt":  "2026-12-03 15:17:47",
+    "fileName":  "Legion Pulse v12.00 - All-In-One Hardware Health, Driver, OS \u0026 DIY Diagnostic Suite.exe",
+    "downloadUrl":  "https://github.com/SilentHunter629/Legion-Pulse/releases/download/v12.00/LegionPulse-Latest.exe",
+    "zipDownloadUrl":  "https://github.com/SilentHunter629/Legion-Pulse/releases/download/v12.00/Legion-Pulse-v12.00-Read-Only-Windows.zip",
+    "instantHtmlUrl":  "https://github.com/SilentHunter629/Legion-Pulse/releases/download/v12.00/Legion-Pulse-v12.00-Instant-Open-Mac-and-PC.html",
+    "webAppUrl":  "https://silenthunter629.github.io/Legion-Pulse/",
+    "sha256":  "61F1667FFF43D09E9F1596E1281D5D261DBBB54611DFE23940BED1E19924297C",
+    "githubUrl":  "https://github.com/SilentHunter629/Legion-Pulse",
+    "credits":  "Designed by Silent Hunter • Powered by Google Antigravity",
+    "notes":  "v12.00 Major Release (incl. v11.00): Audio \u0026 Speaker Quality Studio (5-tier Basic -\u003e Studio Reference scale, firing direction, Dolby Atmos / Nahimic / SoundWire Smart-Amp / BT LE Audio + 4 offline L/R/Bass/Chime speaker tests), 6-tier Display Quality Scale (720p -\u003e 5K+) + Touch Screen Enabled/Not-Enabled detection, 3-tier Information Depth (Essential Only • Normal • Advanced), Tab 8 Special Edition \u0026 Aura Edition Capabilities Hub, and Whole-App 32+ Language Translation."
 }

@@ -18686,7 +18686,530 @@ window.LEGION_LOGO_DATA_URI = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAA
     ar: ['مقارنة الصحة: هل أداء', 'تحسّن أم تراجع؟', 'جاهزية البرامج والنظام الثابت', 'فحص النظام والتعريفات وBIOS', 'عرض جميع تواريخ العتاد والأجهزة والنظام', 'النظام والتعريفات وBIOS محدّثة', 'تواريخ المنتج والنظام', 'القطع القابلة للإصلاح والترقية منزلياً', 'فصل الطاقة بأمان', 'براغي الهيكل', 'الأدوات المطلوبة', 'المواصفات المتوافقة بدقة', 'قدرات واختصارات (تبويب 8)', 'استكشاف', 'الاختصارات ومفاتيح التشغيل السريع لـ', 'ما يمكن تشغيله وكيفية تسريعه', 'معزّزات ألعاب تم فحصها على', 'الشاشة والرسوميات والوسائط', 'الشبكة اللاسلكية والأمان والطاقة', 'الاختصارات المدمجة والوصول السريع', 'ميزات العتاد والإصدار الخاص المكتشفة', 'عتاد سليم', 'نصائح تحسين', 'دون تغيير', 'تحسّن', 'الأساسيات فقط', 'مستوى تفاصيل المعلومات', 'جودة الشاشة', 'شاشة اللمس', 'الصوت ومكبرات الصوت', 'المكبر الأيسر', 'المكبر الأيمن', 'اختبار الجهير', 'نغمة ستيريو', 'نوع مكبرات الصوت:', 'اتجاه الصوت:', 'غير مفعّلة']
   };
 
-  // Pre-build fast Exact Lookup Map + Longest-First Phrase Replacement List per language
+  // v12.00 Deep Whole-App Coverage Pack (New v12 Cards, Scales, Subsystem Explanations, Delta Rows, Modals & Silent Hunter)
+  const V12_DEEP_EN = [
+    // 0..19: Info Levels & Essential / Advanced Panels
+    'Info:', 'Essential', 'Normal', 'Advanced', 'Cycle Detail Tier',
+    'Choose strictly the plain-English basics, standard balanced view, or deep advanced enthusiast telemetry.',
+    'ESSENTIAL ONLY VIEW • STRICTLY THE BASICS', 'Zero technical clutter — just what matters most',
+    'Essential Summary', 'Test Speakers', 'Switch to Normal View', 'Advanced View', 'Return to Normal View',
+    'Overall Health', 'Special Edition & PC Type', 'Processor & Graphics', 'Memory & Storage', 'Power Supply', 'Battery Health',
+    'All core checks look good in plain English.',
+    // 20..44: Display Quality Scale & Touch Screen
+    'DISPLAY QUALITY', 'Display Resolution & Clarity Scale', 'Display Quality Scale', 'Detected:', 'DETECTED',
+    'Basic Entry', 'Standard Crisp', 'Sharp Gaming/Pro', 'Cinema Ultra-HD', 'Reference Master',
+    'Good Everyday Full HD Display', 'Premium High-Clarity Display', 'Flagship Studio / Pro Display', 'Basic 720p HD Entry Display',
+    'Not Enabled (Non-Touch)', 'Touch Screen: NOT ENABLED (Non-Touch Panel)', 'Touch Screen: ENABLED', 'Multi-Touch', 'Touch Points',
+    'Standard non-touch display panel detected (0 touch digitizer points) — controlled via trackpad, mouse, and keyboard without touch-glass reflections.',
+    'Finger tap, pinch-zoom & touch gestures supported.', 'Standard non-touch display — uses mouse/trackpad.',
+    'Fullscreen Pixel & Color Check', 'Open Display & Audio Studio', 'rated',
+    // 45..74: Audio & Speaker Quality Studio
+    'SPEAKER QUALITY', 'Sound & Speaker Quality Scale', 'Speaker Sound Quality Scale', 'Score:',
+    'Basic / Quiet', 'Small / External', 'Good Tuned', 'Branded Stereo', 'Premium Loud', 'Quad Smart-Amp', 'Studio Reference',
+    'Loudness', 'Bass Depth', 'Clarity', 'Spatial Stage', 'Capable Audio Versions & Spatial Formats',
+    'Ready — Click any button to test Left/Right stereo imaging, woofer bass, or clarity.',
+    'Standard Laptop Stereo', 'Premium Quality • Loud Quad-Speaker System', 'Good Tuned Stereo • Clear & Punchy',
+    'Downward-Firing (Bottom)', 'Upward / Side-Keyboard Firing (4 Speakers)', 'External / Monitor Output',
+    'Standard bottom-firing laptop speakers. Vocals and YouTube/calls are clear on a hard desk (which bounces sound upward), while soft surfaces like beds or laps muffle treble and bass.',
+    'ADVANCED TELEMETRY • ENTHUSIAST & TECHNICIAN DEEP DIVE', 'All Pro Drawers Auto-Expanded',
+    'Low-Level SMBIOS, Display Pipeline, Acoustic DSP & Bus Architecture', 'Copy Raw Telemetry JSON', 'Bus Errors',
+    // 75..109: Tab 1 Delta Table, Subsystem Cards, Smart Efficiency, Browser Notice & Silent Hunter
+    'PREVIOUS BASELINE SCAN', 'NET HEALTH TREND', 'ACTIVE CURRENT SCAN', 'Healthy Subsystems', 'Zero Hardware Faults',
+    'Processor Load & Heat', 'Graphics Adapter & Bus', 'Memory Capacity & Mode', 'Primary SSD & Health',
+    'Battery / Power Health', 'Display Refresh Rate', 'BIOS & WHEA Bus Errors', 'OS, Drivers & Network',
+    'Null-safe & Hybrid/Optimus-aware: sleeping power-saving sensors and offline mode are recognized as healthy rather than false errors.',
+    'Detecting System Model & UEFI...', 'Startup App Load, Top Memory Hogs, Modern Standby & Split Wi-Fi/ISP Check',
+    'Measures your processor heat and workload.', 'Staying below', 'in everyday use confirms', 'is moving heat cleanly.',
+    'Locked by', 'security at idle', 'Low idle load and 0 bus errors confirm healthy processor operation.',
+    'Checks your installed OS build & pending patches, dedicated/integrated GPU driver versions & ages (NVIDIA, AMD, Intel, Apple Metal), BIOS/UEFI firmware date, and OS power boost profile—flagging anything outdated with 1-click update launchers.',
+    'Queries your processor, graphics adapter, memory configuration, NVMe SMART health, battery wear, and hardware error logs directly in the background—100% offline.',
+    'Automatically adapts to your detected computer model and operating system, listing only safe home-serviceable parts and maintenance guides.',
+    'Pick any two historical or direct Windows scans to inspect visual progress bars and exact +/- differences.',
+    'Free-to-Use Product', 'Not Open-Source', 'All Rights Reserved', 'Designed by', 'Powered by',
+    'Built-In Hardware & OS Capabilities', 'BROWSER-DETECTED WINDOWS PC', 'Verify Exact Edition (Tab 3)'
+  ];
+
+  const V12_DEEP_PACKS = {
+    es: [
+      'Info:', 'Esencial', 'Normal', 'Avanzado', 'Cambiar Nivel de Detalle',
+      'Elige estrictamente lo básico en lenguaje sencillo, vista estándar equilibrada o telemetría avanzada profunda.',
+      'VISTA SOLO ESENCIAL • ESTRICTAMENTE LO BÁSICO', 'Cero desorden técnico — solo lo más importante',
+      'Resumen Esencial', 'Probar Altavoces', 'Cambiar a Vista Normal', 'Vista Avanzada', 'Volver a Vista Normal',
+      'Salud General', 'Edición Especial y Tipo de PC', 'Procesador y Gráficos', 'Memoria y Almacenamiento', 'Fuente de Energía', 'Salud de Batería',
+      'Todas las comprobaciones principales se ven bien en lenguaje claro.',
+      'CALIDAD DE PANTALLA', 'Escala de Resolución y Nitidez de Pantalla', 'Escala de Calidad de Pantalla', 'Detectado:', 'DETECTADO',
+      'Entrada Básica', 'Estándar Nítido', '2K Nítido Juegos/Pro', 'Cine Ultra-HD', 'Referencia Estudio',
+      'Buena Pantalla Full HD Diaria', 'Pantalla Premium de Alta Claridad', 'Pantalla Insignia de Estudio / Pro', 'Pantalla Básica HD 720p',
+      'No Habilitada (Sin Táctil)', 'Pantalla Táctil: NO HABILITADA (Panel No Táctil)', 'Pantalla Táctil: HABILITADA', 'Multitáctil', 'Puntos Táctiles',
+      'Panel estándar no táctil detectado (0 puntos táctiles) — controlado con panel táctil, ratón y teclado sin reflejos de cristal táctil.',
+      'Toque directo, pellizco de zoom y gestos táctiles compatibles.', 'Pantalla estándar no táctil — usa ratón o trackpad.',
+      'Prueba de Píxeles y Color a Pantalla Completa', 'Abrir Estudio de Pantalla y Audio', 'calificada como',
+      'CALIDAD DE ALTAVOCES', 'Escala de Calidad de Sonido y Altavoces', 'Escala de Calidad de Altavoces', 'Puntuación:',
+      'Básico / Bajo', 'Pequeño / Externo', 'Buen Sonido', 'Estéreo Afinado', 'Premium Potente', 'Cuádruple Smart-Amp', 'Referencia Estudio',
+      'Volumen', 'Profundidad Graves', 'Claridad', 'Escena Espacial', 'Versiones de Audio y Formatos Espaciales Compatibles',
+      'Listo — Haz clic en cualquier botón para probar canal izquierdo/derecho, graves o claridad.',
+      'Estéreo Estándar de Portátil', 'Calidad Premium • Sistema Cuádruple Potente', 'Buen Estéreo Afinado • Claro y Con Fuerza',
+      'Hacia Abajo (Base Inferior)', 'Hacia Arriba / Junto al Teclado (4 Altavoces)', 'Salida Externa / Monitor',
+      'Altavoces inferiores estándar de portátil. Las voces y vídeos suenan claros sobre un escritorio duro (que refleja el sonido), mientras camas o piernas atenúan agudos y graves.',
+      'TELEMETRÍA AVANZADA • ANÁLISIS TÉCNICO PROFUNDO', 'Todos los Paneles Pro Expandidos',
+      'SMBIOS de Bajo Nivel, Canal de Pantalla, DSP Acústico y Arquitectura de Bus', 'Copiar JSON de Telemetría', 'Errores de Bus',
+      'ESCANEO BASE ANTERIOR', 'TENDENCIA NETA DE SALUD', 'ESCANEO ACTUAL ACTIVO', 'Subsistemas Saludables', 'Cero Fallos de Hardware',
+      'Carga y Calor de CPU', 'Adaptador Gráfico y Bus', 'Capacidad y Modo de RAM', 'SSD Principal y Salud',
+      'Salud de Batería / Energía', 'Refresco de Pantalla', 'BIOS y Errores de Bus WHEA', 'SO, Drivers y Red',
+      'Seguro ante valores nulos y Hybrid/Optimus: los sensores en ahorro de energía y el modo offline se reconocen como saludables y no como falsos errores.',
+      'Detectando modelo del sistema y UEFI...', 'Carga de Inicio, Uso de RAM, Suspensión Moderna y Latencia Wi-Fi/ISP',
+      'Mide el calor y la carga de tu procesador.', 'Mantenerse por debajo de', 'en uso diario confirma que', 'disipa el calor limpiamente.',
+      'Bloqueado por seguridad de', 'en reposo', 'La baja carga en reposo y 0 errores de bus confirman un funcionamiento saludable del procesador.',
+      'Revisa la versión de tu SO y parches pendientes, versiones y antigüedad de drivers GPU (NVIDIA, AMD, Intel, Apple Metal), fecha de BIOS/UEFI y perfil de energía con accesos en 1 clic.',
+      'Consulta directamente tu procesador, tarjeta gráfica, memoria RAM, salud SMART NVMe, desgaste de batería y registros de errores 100% offline.',
+      'Se adapta automáticamente al modelo y sistema detectado, mostrando solo piezas y guías seguras para mantenimiento en casa.',
+      'Elige dos escaneos guardados para inspeccionar barras visuales y diferencias exactas +/-.',
+      'Producto Gratuito', 'No es Código Abierto', 'Todos los Derechos Reservados', 'Diseñado por', 'Impulsado por',
+      'Capacidades Integradas de Hardware y SO', 'PC WINDOWS DETECTADO EN NAVEGADOR', 'Verificar Edición Exacta (Pestaña 3)'
+    ],
+    fr: [
+      'Info :', 'Essentiel', 'Normal', 'Avancé', 'Changer le Niveau de Détail',
+      'Choisissez strictement l’essentiel en langage clair, la vue équilibrée standard ou la télémétrie avancée complète.',
+      'VUE ESSENTIEL SEUL • STRICTEMENT LES BASES', 'Zéro encombrement technique — uniquement l’essentiel',
+      'Résumé Essentiel', 'Tester les Haut-Parleurs', 'Passer en Vue Normale', 'Vue Avancée', 'Retour en Vue Normale',
+      'Santé Globale', 'Édition Spéciale & Type de PC', 'Processeur & Graphiques', 'Mémoire & Stockage', 'Alimentation', 'Santé Batterie',
+      'Toutes les vérifications principales sont bonnes en langage simple.',
+      'QUALITÉ D’ÉCRAN', 'Échelle de Résolution & Clarté d’Écran', 'Échelle de Qualité d’Écran', 'Détecté :', 'DÉTECTÉ',
+      'Entrée de Gamme', 'Standard Net', '2K Net Jeux/Pro', 'Cinéma Ultra-HD', 'Référence Studio',
+      'Bon Écran Full HD Quotidien', 'Écran Premium Haute Clarté', 'Écran Phare Studio / Pro', 'Écran HD 720p Basique',
+      'Non Activé (Non Tactile)', 'Écran Tactile : NON ACTIVÉ (Dalle Non Tactile)', 'Écran Tactile : ACTIVÉ', 'Multipoint', 'Points Tactiles',
+      'Dalle standard non tactile détectée (0 point tactile) — pilotée au pavé tactile, souris et clavier sans reflets tactiles.',
+      'Appui tactile, zoom à deux doigts et gestes pris en charge.', 'Écran non tactile standard — utilise souris ou pavé tactile.',
+      'Test Plein Écran Pixels & Couleurs', 'Ouvrir Studio Écran & Audio', 'évalué comme',
+      'QUALITÉ HAUT-PARLEURS', 'Échelle de Qualité Sonore & Haut-Parleurs', 'Échelle Audio des Haut-Parleurs', 'Score :',
+      'Basique / Faible', 'Petit / Externe', 'Bon Son Réglé', 'Stéréo Calibrée', 'Premium Puissant', 'Quad Smart-Amp', 'Référence Studio',
+      'Puissance', 'Profondeur Basses', 'Clarté Vocale', 'Scène Spatiale', 'Versions Audio & Formats Spatiaux Compatibles',
+      'Prêt — Cliquez sur un bouton pour tester le canal gauche/droit, les basses ou la clarté.',
+      'Stéréo Standard d’Ordinateur Portable', 'Qualité Premium • Système Quadruple Puissant', 'Bon Stéréo Calibré • Clair & Dynamique',
+      'Vers le Bas (Châssis Inférieur)', 'Vers le Haut / Côtés du Clavier (4 Haut-Parleurs)', 'Sortie Externe / Moniteur',
+      'Haut-parleurs inférieurs standard. Les voix restent claires sur un bureau rigide (qui réfléchit le son), mais un lit ou les genoux étouffent les aigus et les basses.',
+      'TÉLÉMÉTRIE AVANCÉE • ANALYSE TECHNIQUE COMPLÈTE', 'Tous les Tiroirs Pro Dépliés',
+      'SMBIOS Bas Niveau, Pipeline d’Écran, DSP Acoustique & Architecture Bus', 'Copier JSON Télémétrie Brute', 'Erreurs de Bus',
+      'SCAN PRÉCÉDENT DE RÉFÉRENCE', 'TENDANCE NETTE DE SANTÉ', 'SCAN ACTUEL ACTIF', 'Sous-Systèmes Sains', 'Zéro Défaut Matériel',
+      'Charge & Chaleur CPU', 'Carte Graphique & Bus', 'Capacité & Mode RAM', 'SSD Principal & Santé',
+      'Santé Batterie / Secteur', 'Fréquence d’Écran', 'BIOS & Erreurs Bus WHEA', 'OS, Pilotes & Réseau',
+      'Tolérant aux capteurs en veille Hybrid/Optimus : l’économie d’énergie et le mode hors-ligne sont reconnus comme sains.',
+      'Détection du modèle système et UEFI...', 'Applications au Démarrage, Mémoire RAM, Veille Moderne & Latence Wi-Fi/FAI',
+      'Mesure la température et la charge du processeur.', 'Rester sous', 'en usage courant confirme que', 'évacue proprement la chaleur.',
+      'Verrouillé par la sécurité', 'au repos', 'Une faible charge au repos et 0 erreur de bus confirment le bon état du processeur.',
+      'Vérifie votre version OS et correctifs, l’âge des pilotes GPU (NVIDIA, AMD, Intel, Apple Metal), la date BIOS/UEFI et le profil d’alimentation en 1 clic.',
+      'Interroge directement processeur, carte graphique, mémoire, santé SMART NVMe, usure batterie et journaux d’erreurs 100% hors-ligne.',
+      'S’adapte automatiquement à votre modèle et système pour lister uniquement les pièces et guides réparables à domicile.',
+      'Choisissez deux scans enregistrés pour inspecter les barres visuelles et les écarts exacts +/-.',
+      'Produit Gratuit', 'Non Open-Source', 'Tous Droits Réservés', 'Conçu par', 'Propulsé par',
+      'Capacités Matérielles & OS Intégrées', 'PC WINDOWS DÉTECTÉ PAR NAVIGATEUR', 'Vérifier l’Édition Exacte (Onglet 3)'
+    ],
+    de: [
+      'Info:', 'Basis', 'Normal', 'Erweitert', 'Detailstufe Wechseln',
+      'Wählen Sie strikt die einfachen Grundlagen, die ausgewogene Standardansicht oder tiefe Profi-Telemetrie.',
+      'NUR-BASIS-ANSICHT • STRIKT DAS WICHTIGSTE', 'Kein technischer Ballast — nur das Wesentliche',
+      'Basis-Übersicht', 'Lautsprecher Testen', 'Zur Normalansicht', 'Erweiterte Ansicht', 'Zurück zur Normalansicht',
+      'Gesamtzustand', 'Sonderedition & PC-Typ', 'Prozessor & Grafik', 'Arbeitsspeicher & SSD', 'Stromversorgung', 'Akkuzustand',
+      'Alle wichtigen Prüfungen sind im Klartext einwandfrei.',
+      'DISPLAY-QUALITÄT', 'Display-Auflösungs- & Schärfeskala', 'Display-Qualitätsskala', 'Erkannt:', 'ERKANNT',
+      'Basis-HD', 'Standard Scharf', '2K Scharf Gaming/Pro', 'Kino Ultra-HD', 'Studio-Referenz',
+      'Gutes Alltags-Full-HD-Display', 'Premium-Display mit Hoher Klarheit', 'Flaggschiff Studio- / Pro-Display', 'Einfaches 720p-HD-Display',
+      'Nicht Aktiviert (Kein Touch)', 'Touchscreen: NICHT AKTIVIERT (Kein Touch-Panel)', 'Touchscreen: AKTIVIERT', 'Multi-Touch', 'Touch-Punkte',
+      'Standard-Display ohne Touch erkannt (0 Touch-Punkte) — Steuerung per Trackpad, Maus und Tastatur ohne Touchglas-Spiegelung.',
+      'Fingertipp, Pinch-Zoom & Touch-Gesten werden unterstützt.', 'Standard-Nicht-Touch-Display — nutzt Maus/Trackpad.',
+      'Vollbild-Pixel- & Farbtest', 'Display- & Audio-Studio Öffnen', 'bewertet als',
+      'LAUTSPRECHER-QUALITÄT', 'Klang- & Lautsprecher-Qualitätsskala', 'Lautsprecher-Klangskala', 'Wertung:',
+      'Einfach / Leise', 'Klein / Extern', 'Gut Abgestimmt', 'Marken-Stereo', 'Premium Laut', 'Quad Smart-Amp', 'Studio-Referenz',
+      'Lautstärke', 'Basstiefe', 'Sprachklarheit', 'Raumklang', 'Unterstützte Audio-Versionen & Spatial-Formate',
+      'Bereit — Klicken Sie auf eine Taste, um Links/Rechts, Bass oder Klarheit zu testen.',
+      'Standard-Laptop-Stereo', 'Premium-Qualität • Lautes Quad-Lautsprechersystem', 'Gut Abgestimmtes Stereo • Klar & Kräftig',
+      'Nach Unten Abstrahlend (Unterseite)', 'Nach Oben / Neben der Tastatur (4 Lautsprecher)', 'Externer / Monitor-Ausgang',
+      'Standard-Unterseitenlautsprecher. Sprache klingt auf einer harten Tischplatte klar, während weiche Unterlagen wie Bett oder Schoß Höhen und Bass dämpfen.',
+      'ERWEITERTE TELEMETRIE • TECHNISCHE TIEFENANALYSE', 'Alle Profi-Bereiche Aufgeklappt',
+      'Low-Level-SMBIOS, Display-Pipeline, Audio-DSP & Bus-Architektur', 'Roh-Telemetrie-JSON Kopieren', 'Bus-Fehler',
+      'VORHERIGER BASIS-SCAN', 'NETTO-ZUSTANDSTREND', 'AKTUELLER AKTIVER SCAN', 'Gesunde Subsysteme', 'Null Hardwarefehler',
+      'CPU-Last & Temperatur', 'Grafikkarte & Bus', 'RAM-Kapazität & Modus', 'Primäre SSD & Zustand',
+      'Akku- / Stromzustand', 'Bildwiederholrate', 'BIOS & WHEA-Busfehler', 'OS, Treiber & Netzwerk',
+      'Null-sicher & Hybrid/Optimus-intelligent: schlafende Energiesparsensoren und Offline-Modus gelten als gesund statt als Fehlalarm.',
+      'Systemmodell & UEFI werden erkannt...', 'Autostart-Last, Top-RAM-Verbraucher, Modern Standby & WLAN/ISP-Latenz',
+      'Misst Wärme und Auslastung Ihres Prozessors.', 'Werte unter', 'im Alltag bestätigen, dass', 'die Wärme sauber abführt.',
+      'Gesperrt durch', 'Sicherheit im Leerlauf', 'Niedrige Leerlauflast und 0 Busfehler bestätigen einen gesunden Prozessorbetrieb.',
+      'Prüft OS-Build & ausstehende Patches, GPU-Treiberversionen & Alter (NVIDIA, AMD, Intel, Apple Metal), BIOS/UEFI-Datum und Energieprofil per 1-Klick.',
+      'Fragt Prozessor, Grafikkarte, Arbeitsspeicher, NVMe-SMART-Zustand, Akkuverschleiß und Fehlerprotokolle direkt im Hintergrund ab — 100% offline.',
+      'Passt sich automatisch an Ihr erkanntes Computermodell und Betriebssystem an und zeigt nur sichere Heim-Wartungsanleitungen.',
+      'Wählen Sie zwei gespeicherte Scans aus, um Fortschrittsbalken und exakte +/--Unterschiede zu vergleichen.',
+      'Kostenloses Produkt', 'Kein Open-Source', 'Alle Rechte Vorbehalten', 'Entworfen von', 'Unterstützt durch',
+      'Integrierte Hardware- & OS-Fähigkeiten', 'IM BROWSER ERKANNTER WINDOWS-PC', 'Exakte Edition Prüfen (Tab 3)'
+    ],
+    pt: [
+      'Info:', 'Essencial', 'Normal', 'Avançado', 'Alternar Nível de Detalhe',
+      'Escolha estritamente o básico em linguagem simples, visão padrão equilibrada ou telemetria avançada completa.',
+      'VISÃO APENAS ESSENCIAL • ESTRITAMENTE O BÁSICO', 'Zero poluição técnica — apenas o que mais importa',
+      'Resumo Essencial', 'Testar Alto-Falantes', 'Mudar para Visão Normal', 'Visão Avançada', 'Voltar à Visão Normal',
+      'Saúde Geral', 'Edição Especial e Tipo de PC', 'Processador e Gráficos', 'Memória e Armazenamento', 'Fonte de Energia', 'Saúde da Bateria',
+      'Todas as verificações principais estão ótimas em linguagem simples.',
+      'QUALIDADE DA TELA', 'Escala de Resolução e Nitidez da Tela', 'Escala de Qualidade da Tela', 'Detectado:', 'DETECTADO',
+      'Entrada Básica', 'Padrão Nítido', '2K Nítido Jogos/Pro', 'Cinema Ultra-HD', 'Referência Estúdio',
+      'Boa Tela Full HD para Uso Diário', 'Tela Premium de Alta Nitidez', 'Tela Topo de Linha Estúdio / Pro', 'Tela Básica HD 720p',
+      'Não Ativada (Sem Toque)', 'Tela Sensível ao Toque: NÃO ATIVADA (Painel Sem Toque)', 'Tela Sensível ao Toque: ATIVADA', 'Multitoque', 'Pontos de Toque',
+      'Painel padrão sem toque detectado (0 pontos de toque) — controlado via touchpad, mouse e teclado.',
+      'Toque direto, pinça de zoom e gestos suportados.', 'Tela padrão sem toque — usa mouse/touchpad.',
+      'Teste de Pixels e Cores em Tela Cheia', 'Abrir Estúdio de Tela e Áudio', 'classificada como',
+      'QUALIDADE DOS ALTO-FALANTES', 'Escala de Qualidade de Som e Alto-Falantes', 'Escala Sonora dos Alto-Falantes', 'Nota:',
+      'Básico / Baixo', 'Pequeno / Externo', 'Bom Som Ajustado', 'Estéreo Calibrado', 'Premium Alto', 'Quad Smart-Amp', 'Referência Estúdio',
+      'Volume', 'Profundidade Graves', 'Clareza', 'Palco Espacial', 'Versões de Áudio e Formatos Espaciais Compatíveis',
+      'Pronto — Clique em qualquer botão para testar canal esquerdo/direito, graves ou clareza.',
+      'Estéreo Padrão de Notebook', 'Qualidade Premium • Sistema Quádruplo Potente', 'Bom Estéreo Calibrado • Claro e Forte',
+      'Voltado para Baixo (Base)', 'Voltado para Cima / Ao Lado do Teclado (4 Alto-Falantes)', 'Saída Externa / Monitor',
+      'Alto-falantes inferiores padrão. Vozes e vídeos ficam claros sobre uma mesa rígida, enquanto camas ou colo abafam agudos e graves.',
+      'TELEMETRIA AVANÇADA • ANÁLISE TÉCNICA PROFUNDA', 'Todas as Gavetas Pro Expandidas',
+      'SMBIOS de Baixo Nível, Pipeline de Tela, DSP Acústico e Arquitetura de Barramento', 'Copiar JSON Bruto', 'Erros de Barramento',
+      'LEITURA BASE ANTERIOR', 'TENDÊNCIA LÍQUIDA DE SAÚDE', 'LEITURA ATUAL ATIVA', 'Subsistemas Saudáveis', 'Zero Falhas de Hardware',
+      'Carga e Calor da CPU', 'Placa de Vídeo e Bus', 'Capacidade e Modo de RAM', 'SSD Principal e Saúde',
+      'Saúde da Bateria / Energia', 'Taxa de Atualização', 'BIOS e Erros WHEA', 'SO, Drivers e Rede',
+      'Seguro para sensores em economia Hybrid/Optimus: repouso e modo offline são reconhecidos como saudáveis.',
+      'Detectando modelo do sistema e UEFI...', 'Inicialização, Uso de RAM, Suspensão Moderna e Latência Wi-Fi/ISP',
+      'Mede o calor e a carga do processador.', 'Ficar abaixo de', 'no uso diário confirma que', 'move o calor com eficiência.',
+      'Bloqueado pela segurança do', 'em repouso', 'Baixa carga em repouso e 0 erros de barramento confirmam operação saudável do processador.',
+      'Verifica versão do SO e correções pendentes, versões e idade dos drivers GPU, data do BIOS/UEFI e plano de energia com atalhos em 1 clique.',
+      'Consulta diretamente processador, vídeo, memória, saúde SMART NVMe, desgaste de bateria e logs de erros — 100% offline.',
+      'Adapta-se automaticamente ao modelo e sistema detectados, listando apenas peças e guias seguros para casa.',
+      'Escolha duas leituras salvas para comparar barras visuais e diferenças exatas +/-.',
+      'Produto Gratuito', 'Não é Código Aberto', 'Todos os Direitos Reservados', 'Projetado por', 'Desenvolvido com',
+      'Recursos Integrados de Hardware e SO', 'PC WINDOWS DETECTADO NO NAVEGADOR', 'Verificar Edição Exata (Aba 3)'
+    ],
+    it: [
+      'Info:', 'Essenziale', 'Normale', 'Avanzato', 'Cambia Livello Dettaglio',
+      'Scegli rigorosamente le basi in parole semplici, la vista standard bilanciata o la telemetria avanzata completa.',
+      'VISTA SOLO ESSENZIALE • STRETTAMENTE LE BASI', 'Zero ingombro tecnico — solo ciò che conta davvero',
+      'Riepilogo Essenziale', 'Testa Altoparlanti', 'Passa a Vista Normale', 'Vista Avanzata', 'Torna a Vista Normale',
+      'Salute Complessiva', 'Edizione Speciale e Tipo PC', 'Processore e Grafica', 'Memoria e Archiviazione', 'Alimentazione', 'Salute Batteria',
+      'Tutti i controlli principali risultano ottimi in parole semplici.',
+      'QUALITÀ DISPLAY', 'Scala Risoluzione e Nitidezza Display', 'Scala Qualità Display', 'Rilevato:', 'RILEVATO',
+      'Base HD', 'Standard Nitido', '2K Nitido Gaming/Pro', 'Cinema Ultra-HD', 'Riferimento Studio',
+      'Buon Display Full HD Quotidiano', 'Display Premium ad Alta Nitidezza', 'Display Ammiraglia Studio / Pro', 'Display Base HD 720p',
+      'Non Attivo (Non Touch)', 'Touch Screen: NON ATTIVO (Pannello Non Touch)', 'Touch Screen: ATTIVO', 'Multi-Touch', 'Punti Touch',
+      'Pannello standard non touch rilevato (0 punti touch) — controllato tramite touchpad, mouse e tastiera.',
+      'Tocco diretto, pinch-zoom e gesti touch supportati.', 'Display standard non touch — usa mouse/touchpad.',
+      'Controllo Pixel e Colori a Schermo Intero', 'Apri Studio Display e Audio', 'valutato come',
+      'QUALITÀ ALTOPARLANTI', 'Scala Qualità Suono e Altoparlanti', 'Scala Sonora Altoparlanti', 'Punteggio:',
+      'Base / Basso', 'Piccolo / Esterno', 'Buon Audio Tarato', 'Stereo di Marca', 'Premium Potente', 'Quad Smart-Amp', 'Riferimento Studio',
+      'Volume', 'Profondità Bassi', 'Chiarezza', 'Scena Spaziale', 'Versioni Audio e Formati Spaziali Supportati',
+      'Pronto — Clicca un pulsante per testare canale sinistro/destro, bassi o chiarezza.',
+      'Stereo Standard per Notebook', 'Qualità Premium • Sistema Quadruplo Potente', 'Buon Stereo Calibrato • Chiaro e Dinamico',
+      'Verso il Basso (Fondo)', 'Verso l’Alto / Lati Tastiera (4 Altoparlanti)', 'Uscita Esterna / Monitor',
+      'Altoparlanti inferiori standard. Le voci sono chiare su una scrivania rigida, mentre letto o gambe attenuano alti e bassi.',
+      'TELEMETRIA AVANZATA • ANALISI TECNICA APPROFONDITA', 'Tutti i Pannelli Pro Espansi',
+      'SMBIOS di Basso Livello, Pipeline Display, DSP Acustico e Architettura Bus', 'Copia JSON Telemetria', 'Errori Bus',
+      'SCANSIONE BASE PRECEDENTE', 'TREND NETTO SALUTE', 'SCANSIONE ATTUALE ATTIVA', 'Sottosistemi Sani', 'Zero Guasti Hardware',
+      'Carico e Calore CPU', 'Scheda Grafica e Bus', 'Capacità e Modalità RAM', 'SSD Principale e Salute',
+      'Salute Batteria / Rete', 'Frequenza Display', 'BIOS ed Errori WHEA', 'OS, Driver e Rete',
+      'Sicuro per sensori in risparmio Hybrid/Optimus: standby e modalità offline sono riconosciuti come sani.',
+      'Rilevamento modello sistema e UEFI...', 'Avvio App, Uso RAM, Modern Standby e Latenza Wi-Fi/ISP',
+      'Misura calore e carico del processore.', 'Restare sotto', 'nell’uso quotidiano conferma che', 'dissipa bene il calore.',
+      'Bloccato dalla sicurezza di', 'a riposo', 'Basso carico a riposo e 0 errori di bus confermano il funzionamento sano del processore.',
+      'Controlla build OS e patch, versioni ed età dei driver GPU, data BIOS/UEFI e profilo energetico con avvio in 1 clic.',
+      'Interroga direttamente processore, scheda grafica, memoria, salute SMART NVMe, usura batteria e log errori — 100% offline.',
+      'Si adatta automaticamente al modello e sistema rilevati, elencando solo componenti e guide sicure fai-da-te.',
+      'Scegli due scansioni salvate per confrontare barre visive e differenze esatte +/-.',
+      'Prodotto Gratuito', 'Non Open-Source', 'Tutti i Diritti Riservati', 'Progettato da', 'Basato su',
+      'Funzionalità Hardware e OS Integrate', 'PC WINDOWS RILEVATO DAL BROWSER', 'Verifica Edizione Esatta (Scheda 3)'
+    ],
+    ja: [
+      '情報量:', '基本のみ', '標準', '詳細プロ', '表示レベル切替',
+      'わかりやすい基本項目のみ・バランスの取れた標準表示・上級者向け詳細テレメトリから選択できます。',
+      '基本のみ表示 • 重要なポイントだけを簡潔に', '専門用語を省き、最も大切な情報だけを表示',
+      '基本サマリー', 'スピーカーテスト', '標準表示へ切替', '詳細プロ表示', '標準表示に戻る',
+      '総合ヘルス', '特別仕様＆PCタイプ', 'プロセッサ＆グラフィックス', 'メモリ＆ストレージ', '電源ユニット', 'バッテリー健康度',
+      'すべての主要チェック項目が良好な状態です。',
+      'ディスプレイ品質', '解像度＆鮮明度スケール', 'ディスプレイ品質スケール', '検出:', '検出済',
+      '基本 HD', '標準くっきり', '2K 高精細', '4K 超高精細', 'スタジオ最高峰',
+      '良好なフルHDディスプレイ', 'プレミアム高精細ディスプレイ', 'フラッグシップ Pro ディスプレイ', '基本 720p HD ディスプレイ',
+      '非対応（タッチなし）', 'タッチスクリーン: 非対応（非タッチパネル）', 'タッチスクリーン: 有効', 'マルチタッチ', 'タッチ点数',
+      '標準の非タッチパネルを検出（0点）— トラックパッド・マウス・キーボードで操作します。',
+      '指でのタップ、ピンチズーム、タッチ操作に対応しています。', '非タッチパネル — マウス・トラックパッドを使用。',
+      '全画面ドット抜け＆色チェック', '画面＆オーディオスタジオを開く', '評価:',
+      'スピーカー品質', 'サウンド＆スピーカー品質スケール', 'スピーカー音質スケール', 'スコア:',
+      '基本 / 小音量', '小型 / 外部出力', '良好チューニング', 'ブランドステレオ', 'プレミアム大音量', '4スピーカーAMP', 'スタジオ最高峰',
+      '音量パワー', '重低音の深み', '明瞭度', '立体感', '対応オーディオ規格＆空間サウンド',
+      '準備完了 — ボタンを押して左右チャンネル・重低音・クリアさをテストできます。',
+      '標準ノートPCステレオ', 'プレミアム品質 • 高出力クアッドスピーカー', '良好なチューンドステレオ • クリア＆明瞭',
+      '下向き放射（底面）', '上向き / キーボード横放射（4スピーカー）', '外部スピーカー / モニター出力',
+      '標準的な底面スピーカーです。硬い机の上では音が反射して聞き取りやすく、布団や膝の上では高音や低音がこもりやすくなります。',
+      '詳細テレメトリ • 上級者・技術者向け詳細解析', 'すべての詳細ドロワーを自動展開',
+      '低レベルSMBIOS・表示パイプライン・音響DSP・バス構成', '生テレメトリJSONをコピー', 'バスエラー',
+      '前回の基準スキャン', '総合ヘルス推移', '現在のアクティブスキャン', '正常なサブシステム', 'ハードウェア異常ゼロ',
+      'CPU負荷と温度', 'GPUとバス接続', 'メモリ容量とモード', 'メインSSDと健康度',
+      'バッテリー / 電源状態', '画面リフレッシュレート', 'BIOSとWHEAエラー', 'OS・ドライバ・通信',
+      '省電力待機中のセンサーやオフライン状態をエラーと誤判定せず正常と認識します。',
+      'システムモデルとUEFIを検出中...', 'スタートアップ負荷・メモリ消費・スリープ＆Wi-Fi遅延チェック',
+      'プロセッサの温度と負荷を測定します。', '通常使用で', '未満に収まっていれば', 'が正常に排熱しています。',
+      'OSのセキュリティにより待機中は非公開（', '）', '待機時の低負荷とバスエラー0件によりCPUの正常動作を確認済みです。',
+      'OSビルドと更新パッチ、GPUドライバのバージョンと経過日数、BIOS日付、電源プランを診断し1クリックで更新画面を開けます。',
+      'CPU・GPU・メモリ構成・NVMe SMART寿命・バッテリー劣化・エラーログを100%オフラインで直接取得します。',
+      '検出された機種とOSに合わせ、自宅で安全に交換・清掃できるパーツと手順だけを表示します。',
+      '保存された2つのスキャンを選んで進捗バーと正確な増減差を比較できます。',
+      '無料利用ソフト', 'オープンソースではありません', '無断転載・複製禁止', '設計:', '技術基盤:',
+      '内蔵ハードウェア＆OS機能', 'ブラウザ検出 Windows PC', '正確な特別仕様を確認 (タブ3)'
+    ],
+    ko: [
+      '정보 수준:', '필수만', '보통', '고급 상세', '상세 단계 전환',
+      '꼭 필요한 기본 요약, 균형 잡힌 일반 보기, 전문가용 심층 텔레메트리 중에서 선택하세요.',
+      '필수 정보 전용 보기 • 핵심 기본 항목만 표시', '복잡한 전문 용어 없이 가장 중요한 상태만 한눈에',
+      '필수 요약', '스피커 테스트', '일반 보기로 전환', '고급 보기', '일반 보기로 돌아가기',
+      '종합 상태', '스페셜 에디션 및 PC 유형', '프로세서 및 그래픽', '메모리 및 저장장치', '전원 공급', '배터리 수명',
+      '모든 핵심 점검 항목이 양호합니다.',
+      '디스플레이 품질', '화면 해상도 및 선명도 등급표', '디스플레이 품질 등급', '감지됨:', '감지됨',
+      '기본 HD', '표준 선명함', '2K 게이밍/프로', '4K 시네마 UHD', '스튜디오 레퍼런스',
+      '우수한 일상용 Full HD 화면', '프리미엄 고선명 디스플레이', '플래그십 스튜디오 / 프로 디스플레이', '기본 720p HD 디스플레이',
+      '비활성화됨 (터치 미지원)', '터치스크린: 비활성화됨 (일반 논터치 패널)', '터치스크린: 활성화됨', '멀티터치', '터치 포인트',
+      '일반 논터치 패널이 감지되었습니다 (0 포인트) — 트랙패드, 마우스, 키보드로 조작합니다.',
+      '손가락 터치, 핀치 줌 및 터치 제스처를 지원합니다.', '일반 논터치 화면 — 마우스/트랙패드 사용.',
+      '전체화면 픽셀 및 색상 점검', '화면 및 오디오 스튜디오 열기', '등급:',
+      '스피커 품질', '사운드 및 스피커 품질 등급표', '스피커 음질 등급', '점수:',
+      '기본 / 작음', '소형 / 외부출력', '우수한 튜닝', '브랜드 스테레오', '프리미엄 고출력', '쿼드 스마트앰프', '스튜디오 레퍼런스',
+      '최대 음량', '중저음 깊이', '선명도', '공간감', '지원 오디오 버전 및 공간 음향 포맷',
+      '준비 완료 — 버튼을 눌러 좌/우 스피커, 베이스, 선명도를 바로 테스트하세요.',
+      '표준 노트북 스테레오', '프리미엄 품질 • 고출력 쿼드 스피커 시스템', '우수한 튜닝 스테레오 • 선명하고 힘 있는 사운드',
+      '하단 방향 출력 (바닥면)', '상단 / 키보드 측면 출력 (4 스피커)', '외부 스피커 / 모니터 출력',
+      '표준 하단 출력 노트북 스피커입니다. 단단한 책상 위에서는 소리가 반사되어 또렷하지만 침대나 무릎 위에서는 소리가 먹먹해질 수 있습니다.',
+      '고급 텔레메트리 • 전문가 및 엔지니어 심층 분석', '모든 프로 상세 서랍 자동 펼침',
+      '로우레벨 SMBIOS, 디스플레이 파이프라인, 오디오 DSP 및 버스 아키텍처', '원시 JSON 복사', '버스 오류',
+      '이전 기준 스캔', '순 상태 변화 추세', '현재 활성 스캔', '정상 하위 시스템', '하드웨어 오류 0건',
+      'CPU 부하 및 온도', '그래픽 카드 및 버스', '메모리 용량 및 모드', '기본 SSD 및 수명',
+      '배터리 / 전원 상태', '화면 주사율 (Hz)', 'BIOS 및 WHEA 오류', 'OS, 드라이버 및 네트워크',
+      '절전 대기 센서 및 오프라인 모드를 오류로 오인하지 않고 정상 상태로 안전하게 인식합니다.',
+      '시스템 모델 및 UEFI 감지 중...', '시작 프로그램 부하, RAM 점유율, 모던 스탠바이 및 Wi-Fi 지연 점검',
+      '프로세서 온도와 작업 부하를 측정합니다.', '일상 사용 시', '이하로 유지되면', '냉각이 원활함을 의미합니다.',
+      '대기 중 보안 잠금 (', ')', '낮은 유휴 부하와 버스 오류 0건으로 정상적인 CPU 작동이 확인되었습니다.',
+      '설치된 OS 빌드 및 패치, GPU 드라이버 버전 및 경과일, BIOS 날짜, 전원 옵션을 확인하고 원클릭 업데이트를 제공합니다.',
+      'CPU, 그래픽, 메모리, NVMe SMART 수명, 배터리 마모도, 하드웨어 오류 로그를 100% 오프라인으로 직접 스캔합니다.',
+      '감지된 컴퓨터 모델과 OS에 맞춰 안전하게 자가 교체 및 청소 가능한 부품과 가이드를 안내합니다.',
+      '저장된 두 스캔을 선택해 시각적 진행 바와 정확한 +/- 차이를 비교하세요.',
+      '무료 사용 제품', '오픈소스 아님', '모든 권리 보유', '설계:', '기반 기술:',
+      '내장 하드웨어 및 OS 기능', '브라우저 감지 Windows PC', '정확한 에디션 확인 (탭 3)'
+    ],
+    'zh-CN': [
+      '详略:', '极简核心', '标准', '高级专业', '切换详略级别',
+      '可在纯白话核心基础、标准均衡视图或深度发烧友级硬件遥测之间自由切换。',
+      '极简核心模式 • 仅显示最关键的基础信息', '零繁杂术语 — 只看最重要的电脑状态',
+      '核心状态摘要', '测试扬声器', '切换到标准视图', '高级专业视图', '返回标准视图',
+      '整体健康度', '特别版与电脑类型', '处理器与显卡', '内存与硬盘', '电源供电', '电池健康度',
+      '所有核心硬件检查结果均健康良好。',
+      '屏幕画质等级', '屏幕分辨率与清晰度等级标尺', '屏幕画质标尺', '当前检测：', '已检测',
+      '基础高清', '标准清晰', '2K 游戏/创作', '4K 影院超清', '工作室参考级',
+      '良好的日常全高清屏幕', '高品质高清晰度屏幕', '旗舰级专业创作屏幕', '基础 720p 高清屏幕',
+      '未启用（非触控屏）', '触控屏状态：未启用（非触控面板）', '触控屏状态：已启用', '多点触控', '个触控点',
+      '检测到标准非触控面板（0 触控点）— 使用触控板、鼠标与键盘操作，无触控玻璃反光。',
+      '支持手指点按、双指缩放与系统触控手势。', '标准非触控屏幕 — 使用鼠标或触控板操作。',
+      '全屏坏点与色彩均匀度检测', '打开屏幕与音频工作室', '评级为',
+      '扬声器音质', '声音与扬声器品质标尺', '扬声器音质标尺', '评分：',
+      '基础 / 偏轻', '小型 / 外接输出', '良好调校', '品牌立体声', '高品质洪亮', '四扬声器智能功放', '旗舰监听级',
+      '响度表现', '低音深度', '人声清晰度', '空间声场', '支持的音频版本与空间音效格式',
+      '就绪 — 点击上方任意按钮即可离线测试左/右声道、低音下潜与立体声清晰度。',
+      '标准笔记本双扬声器', '高品质 • 洪亮四扬声器系统', '良好调校立体声 • 清晰有力',
+      '向下发声（机身底部）', '向上 / 键盘两侧发声（4 扬声器）', '外接音箱 / 显示器音频输出',
+      '标准底部向下发声笔记本扬声器。放在硬质桌面上反射声音时人声清晰，放在床面或腿上会削弱高音与低音。',
+      '高级硬件遥测 • 发烧友与工程师深度视图', '已自动展开全部专业抽屉面板',
+      '底层 SMBIOS、显示管线、音频 DSP 与总线架构', '复制原始遥测 JSON', '总线错误',
+      '上次基准扫描', '净健康度趋势', '当前活动扫描', '项健康子系统', '零硬件故障',
+      '处理器负载与温度', '显卡与总线连接', '内存容量与通道', '主 SSD 与寿命',
+      '电池 / 供电健康', '屏幕刷新率 (Hz)', 'BIOS 与 WHEA 总线错误', '系统、驱动与网络',
+      '空值安全且兼容混合显卡节能：休眠传感器与离线模式会被正确识别为健康状态，绝不误报故障。',
+      '正在识别机型与 UEFI 固件...', '开机自启负载、内存占用大户、现代待机与 Wi-Fi/外网延迟检测',
+      '测量处理器的温度与工作负载。', '日常使用保持在', '以下表明', '散热表现干净顺畅。',
+      '空闲时受系统安全保护（', '）', '低空闲负载与 0 总线错误表明处理器运行完全健康。',
+      '检查当前系统版本与补丁、独立/集成显卡驱动版本与天数、BIOS 日期及电源计划，并提供一键更新入口。',
+      '在后台 100% 离线直接查询处理器、显卡、内存通道、NVMe SMART 寿命、电池损耗与硬件错误日志。',
+      '自动适配检测到的电脑型号与操作系统，仅列出安全的居家可更换配件与保养指南。',
+      '选择任意两次历史扫描，直观对比进度条与精确 +/- 变化。',
+      '免费使用软件', '非开源软件', '保留所有权利', '设计：', '技术驱动：',
+      '内置硬件与系统能力', '浏览器识别的 Windows 电脑', '验证精确特别版型号（标签 3）'
+    ],
+    'zh-TW': [
+      '詳略:', '僅基本重點', '標準', '進階專業', '切換詳細程度',
+      '可在純白話基本重點、標準均衡檢視或深度玩家級硬體遙測之間自由切換。',
+      '僅基本重點檢視 • 嚴格顯示最核心的基礎資訊', '零繁雜術語 — 只看最重要的電腦狀態',
+      '基本重點摘要', '測試喇叭', '切換至標準檢視', '進階專業檢視', '返回標準檢視',
+      '整體健康度', '特別版與電腦類型', '處理器與顯示卡', '記憶體與儲存空間', '電源供應', '電池健康度',
+      '所有核心硬體檢查結果皆健康良好。',
+      '螢幕畫質等級', '螢幕解析度與清晰度等級尺標', '螢幕畫質尺標', '目前偵測：', '已偵測',
+      '基礎 HD', '標準清晰', '2K 遊戲/創作', '4K 劇院超清', '工作室參考級',
+      '良好的日常 Full HD 螢幕', '高品質高清晰度螢幕', '旗艦級專業創作螢幕', '基礎 720p HD 螢幕',
+      '未啟用（非觸控螢幕）', '觸控螢幕：未啟用（非觸控面板）', '觸控螢幕：已啟用', '多點觸控', '個觸控點',
+      '偵測到標準非觸控面板（0 觸控點）— 使用觸控板、滑鼠與鍵盤操作。',
+      '支援手指點按、雙指縮放與系統觸控手勢。', '標準非觸控螢幕 — 使用滑鼠或觸控板操作。',
+      '全螢幕壞點與色彩檢查', '開啟螢幕與音效工作室', '評級為',
+      '喇叭音質', '聲音與喇叭品質尺標', '喇叭音質尺標', '評分：',
+      '基礎 / 偏輕', '小型 / 外接輸出', '良好調校', '品牌立體聲', '高品質響亮', '四喇叭智慧功放', '旗艦監聽級',
+      '音量表現', '低音深度', '人聲清晰度', '空間音場', '支援的音效版本與空間音訊格式',
+      '就緒 — 點擊上方按鈕即可離線測試左/右聲道、重低音與立體聲清晰度。',
+      '標準筆電雙喇叭', '高品質 • 響亮四喇叭系統', '良好調校立體聲 • 清晰有力',
+      '向下發聲（機身底部）', '向上 / 鍵盤兩側發聲（4 喇叭）', '外接喇叭 / 螢幕音訊輸出',
+      '標準底部向下發聲筆電喇叭。放在硬質桌面上反射聲音時人聲清晰，放在床面或腿上會減弱高音與低音。',
+      '進階硬體遙測 • 玩家與工程師深度檢視', '已自動展開全部專業抽屜面板',
+      '底層 SMBIOS、顯示管線、音訊 DSP 與匯流排架構', '複製原始遙測 JSON', '匯流排錯誤',
+      '上次基準掃描', '淨健康度趨勢', '目前啟用中掃描', '項健康子系統', '零硬體故障',
+      '處理器負載與溫度', '顯示卡與匯流排', '記憶體容量與通道', '主 SSD 與壽命',
+      '電池 / 供電健康', '螢幕更新率 (Hz)', 'BIOS 與 WHEA 錯誤', '系統、驅動與網路',
+      '空值安全且相容混合顯卡節能：休眠感測器與離線模式會被正確識別為健康狀態。',
+      '正在偵測系統機型與 UEFI...', '開機啟動負載、記憶體佔用、現代待命與 Wi-Fi/外網延遲檢查',
+      '測量處理器的溫度與工作負載。', '日常使用保持在', '以下代表', '散熱運作順暢。',
+      '閒置時受系統安全保護（', '）', '低閒置負載與 0 匯流排錯誤代表處理器運作健康。',
+      '檢查系統組建與更新修補、顯示卡驅動版本與天數、BIOS 日期及電源計畫，並提供一鍵更新捷徑。',
+      '在背景 100% 離線直接查詢處理器、顯示卡、記憶體、NVMe SMART 壽命、電池損耗與錯誤紀錄。',
+      '自動適配偵測到的電腦機型與作業系統，僅列出安全的居家可更換零件與保養指南。',
+      '選擇任兩筆歷史掃描，直觀比較進度條與精確 +/- 差異。',
+      '免費使用軟體', '非開源軟體', '保留所有權利', '設計：', '技術驅動：',
+      '內建硬體與系統功能', '瀏覽器偵測的 Windows 電腦', '驗證精確特別版機型（分頁 3）'
+    ],
+    ru: [
+      'Инфо:', 'Основное', 'Обычный', 'Расширенный', 'Сменить уровень деталей',
+      'Выберите строго базовую сводку простым языком, стандартный вид или глубокую инженерную телеметрию.',
+      'ТОЛЬКО ОСНОВНОЕ • СТРОГО ГЛАВНЫЕ ПОКАЗАТЕЛИ', 'Без лишних терминов — только самое важное',
+      'Краткая сводка', 'Тест динамиков', 'Обычный режим', 'Расширенный режим', 'Вернуться в обычный режим',
+      'Общее здоровье', 'Спецверсия и тип ПК', 'Процессор и графика', 'Память и накопитель', 'Питание', 'Здоровье батареи',
+      'Все основные проверки в полном порядке.',
+      'КАЧЕСТВО ЭКРАНА', 'Шкала разрешения и чёткости экрана', 'Шкала качества экрана', 'Обнаружено:', 'ОБНАРУЖЕНО',
+      'Базовый HD', 'Стандарт FHD', 'Чёткий 2K Игры/Про', 'Кино 4K Ultra-HD', 'Эталон Студия',
+      'Хороший экран Full HD на каждый день', 'Премиальный чёткий экран', 'Флагманский студийный экран', 'Базовый экран 720p HD',
+      'Не включен (Без касания)', 'Сенсорный экран: НЕ ВКЛЮЧЕН (Обычная панель)', 'Сенсорный экран: ВКЛЮЧЕН', 'Мультитач', 'точек касания',
+      'Обнаружена обычная несенсорная панель (0 точек касания) — управление через тачпад, мышь и клавиатуру.',
+      'Поддерживаются нажатия пальцем, масштабирование и сенсорные жесты.', 'Обычный экран без сенсора — мышь/тачпад.',
+      'Полноэкранный тест пикселей и цвета', 'Открыть студию экрана и звука', 'оценка:',
+      'КАЧЕСТВО ДИНАМИКОВ', 'Шкала качества звука и динамиков', 'Шкала звука динамиков', 'Оценка:',
+      'Базовый / Тихий', 'Малый / Внешний', 'Хороший стерео', 'Фирменный звук', 'Премиум Громкий', '4 динамика Smart-Amp', 'Студийный эталон',
+      'Громкость', 'Глубина баса', 'Чистота речи', 'Объём сцены', 'Поддерживаемые аудиоформаты и пространственный звук',
+      'Готово — нажмите любую кнопку для проверки левого/правого канала, баса или чистоты.',
+      'Стандартное стерео ноутбука', 'Премиум качество • Громкая система из 4 динамиков', 'Хорошее настроенное стерео • Чистый звук',
+      'Направлены вниз (Днище)', 'Направлены вверх / По бокам клавиатуры (4 динамика)', 'Внешний выход / Монитор',
+      'Стандартные нижние динамики ноутбука. На твёрдом столе речь звучит чётко за счёт отражения, а на кровати или коленях звук приглушается.',
+      'РАСШИРЕННАЯ ТЕЛЕМЕТРИЯ • ГЛУБОКИЙ ТЕХНИЧЕСКИЙ АНАЛИЗ', 'Все профессиональные панели раскрыты',
+      'Низкоуровневый SMBIOS, конвейер экрана, аудио DSP и шины', 'Копировать сырой JSON', 'Ошибок шины',
+      'ПРЕДЫДУЩИЙ БАЗОВЫЙ СКАН', 'ЧИСТЫЙ ТРЕНД ЗДОРОВЬЯ', 'ТЕКУЩИЙ АКТИВНЫЙ СКАН', 'Исправных подсистем', 'Ноль сбоев железа',
+      'Нагрузка и нагрев CPU', 'Видеокарта и шина', 'Объём и режим RAM', 'Основной SSD и ресурс',
+      'Батарея / Питание', 'Частота экрана (Гц)', 'BIOS и ошибки WHEA', 'ОС, драйверы и сеть',
+      'Спящие датчики Hybrid/Optimus и офлайн-режим корректно распознаются как норма, а не ошибка.',
+      'Определение модели ПК и UEFI...', 'Автозагрузка, расход RAM, спящий режим и задержка Wi-Fi/провайдера',
+      'Измеряет нагрев и нагрузку процессора.', 'Температура ниже', 'при обычной работе подтверждает, что', 'отводит тепло чисто.',
+      'Скрыто защитой', 'в простое', 'Низкая нагрузка в простое и 0 ошибок шины подтверждают исправную работу процессора.',
+      'Проверяет сборку ОС и обновления, возраст драйверов GPU, дату BIOS/UEFI и схему питания с запуском обновления в 1 клик.',
+      'Напрямую опрашивает процессор, видеокарту, память, SMART NVMe, износ батареи и журналы ошибок — 100% офлайн.',
+      'Автоматически подстраивается под вашу модель ПК и ОС, показывая только безопасные инструкции по домашнему обслуживанию.',
+      'Выберите два сохранённых скана для наглядного сравнения полос и точной разницы +/-.',
+      'Бесплатный продукт', 'Не открытый код', 'Все права защищены', 'Разработано', 'На базе',
+      'Встроенные возможности железа и ОС', 'ПК WINDOWS (ОПРЕДЕЛЁН В БРАУЗЕРЕ)', 'Проверить точную серию (Вкладка 3)'
+    ],
+    ar: [
+      'التفاصيل:', 'الأساسي', 'عادي', 'متقدم', 'تبديل مستوى التفاصيل',
+      'اختر إما الأساسيات البسيطة فقط، أو العرض المتوازن القياسي، أو القياسات التقنية المتقدمة.',
+      'عرض الأساسيات فقط • أهم المعلومات ببساطة', 'بدون تعقيد تقني — فقط ما يهمك فعلاً',
+      'الملخص الأساسي', 'اختبار السماعات', 'التبديل للعرض العادي', 'العرض المتقدم', 'العودة للعرض العادي',
+      'الصحة العامة', 'الإصدار الخاص ونوع الجهاز', 'المعالج والرسوميات', 'الذاكرة والتخزين', 'مزود الطاقة', 'صحة البطارية',
+      'جميع الفحوصات الأساسية تبدو ممتازة بلغة واضحة.',
+      'جودة الشاشة', 'مقياس دقة ووضوح الشاشة', 'مقياس جودة الشاشة', 'المكتشف:', 'مكتشف',
+      'أساسي HD', 'قياسي واضح', '2K ألعاب/احترافي', '4K سينمائي فائق', 'مرجعي للاستوديو',
+      'شاشة Full HD جيدة للاستخدام اليومي', 'شاشة ممتازة عالية الوضوح', 'شاشة رائدة احترافية', 'شاشة أساسية 720p HD',
+      'غير مفعّلة (بدون لمس)', 'شاشة اللمس: غير مفعّلة (لوحة غير لمسية)', 'شاشة اللمس: مفعّلة', 'لمس متعدد', 'نقاط لمس',
+      'تم اكتشاف شاشة قياسية غير لمسية (0 نقطة لمس) — تعمل عبر لوحة اللمس والفأرة ولوحة المفاتيح.',
+      'تدعم اللمس المباشر والتكبير بالإصبعين وإيماءات اللمس.', 'شاشة غير لمسية — تستخدم الفأرة أو لوحة اللمس.',
+      'فحص البكسلات والألوان بملء الشاشة', 'فتح استوديو الشاشة والصوت', 'بتقييم',
+      'جودة السماعات', 'مقياس جودة الصوت والسماعات', 'مقياس صوت السماعات', 'التقييم:',
+      'أساسي / منخفض', 'صغير / خارجي', 'صوت مضبوط جيد', 'ستيريو احترافي', 'ممتاز وعالي الصوت', 'رباعي بمضخم ذكي', 'مرجعي للاستوديو',
+      'قوة الصوت', 'عمق الجهير', 'وضوح الصوت', 'المجال المكاني', 'إصدارات الصوت والصيغ المكانية المدعومة',
+      'جاهز — اضغط أي زر لاختبار السماعة اليسرى أو اليمنى أو الجهير أو الوضوح.',
+      'ستيريو قياسي للحاسوب المحمول', 'جودة ممتازة • نظام رباعي عالي الصوت', 'ستيريو مضبوط جيد • واضح وقوي',
+      'موجه للأسفل (أسفل الجهاز)', 'موجه للأعلى / بجانب لوحة المفاتيح (4 سماعات)', 'مخرج خارجي / شاشة',
+      'سماعات سفلية قياسية؛ يظهر الصوت واضحاً على مكتب صلب يعكس الصوت، بينما الأسطح الناعمة كالسرير تكتم الصوت.',
+      'قياسات متقدمة • تحليل تقني عميق', 'تم توسيع جميع اللوحات الاحترافية',
+      'بيانات SMBIOS ومسار الشاشة ومعالج الصوت DSP وبنية الناقل', 'نسخ بيانات JSON الخام', 'أخطاء الناقل',
+      'الفحص الأساسي السابق', 'الاتجاه الصافي للصحة', 'الفحص النشط الحالي', 'أنظمة فرعية سليمة', 'صفر أعطال عتاد',
+      'حمل وحرارة المعالج', 'بطاقة الرسوميات والناقل', 'سعة ووضع الذاكرة RAM', 'قرص SSD الرئيسي وصحته',
+      'صحة البطارية / الطاقة', 'معدل تحديث الشاشة', 'BIOS وأخطاء ناقل WHEA', 'النظام والتعريفات والشبكة',
+      'يتعرف بذكاء على مستشعرات توفير الطاقة والوضع غير المتصل كحالة سليمة وليس خطأً كاذباً.',
+      'جارٍ اكتشاف طراز النظام وUEFI...', 'برامج بدء التشغيل واستهلاك الذاكرة والسبات الحديث وزمن استجابة Wi-Fi',
+      'يقيس حرارة المعالج وحمل العمل.', 'البقاء تحت', 'في الاستخدام اليومي يؤكد أن', 'يصرف الحرارة بكفاءة.',
+      'مقفل بواسطة أمان', 'في وضع الخمول', 'انخفاض الحمل في الخمول و0 أخطاء ناقل يؤكدان سلامة عمل المعالج.',
+      'يفحص إصدار النظام والتحديثات، وإصدارات وعمر تعريفات GPU، وتاريخ BIOS وخطة الطاقة بضغطة واحدة.',
+      'يفحص مباشرة المعالج والرسوميات والذاكرة وصحة NVMe SMART وتآكل البطارية وسجل الأخطاء بدون إنترنت 100%.',
+      'يتكيف تلقائياً مع طراز حاسوبك ونظام التشغيل لعرض القطع وأدلة الصيانة المنزلية الآمنة فقط.',
+      'اختر أي فحصين محفوظين لمقارنة أشرطة التقدم والفروقات الدقيقة +/-.',
+      'منتج مجاني للاستخدام', 'ليس مفتوح المصدر', 'جميع الحقوق محفوظة', 'تصميم', 'مدعوم بواسطة',
+      'قدرات العتاد والنظام المدمجة', 'حاسوب WINDOWS مكتشف عبر المتصفح', 'التحقق من الإصدار الدقيق (تبويب 3)'
+    ]
+  };
+
+  // Universal 52-Term Core UI & Hardware Vocabulary across ALL remaining 20 languages
+  // so EVERY ONE of the 32 languages translates cards, buttons, scales, metrics & statuses!
+  const UNIV_VOCAB_EN = [
+    'Essential', 'Normal', 'Advanced', 'Essential Only', 'Information Detail Level',
+    'Overall Health', 'Display Quality', 'Touch Screen', 'Audio & Speakers', 'Battery Health',
+    'Speaker Quality', 'Loudness', 'Bass Depth', 'Clarity', 'Spatial Stage',
+    'Left Speaker', 'Right Speaker', 'Bass Sweep', 'Stereo Chime', 'Test Speakers',
+    'Enabled', 'Not Enabled', 'Detected', 'Healthy', 'Up to Date',
+    'Update Available', 'System Profile Preview', 'Auto-Detect My Computer (Live)', 'Hardware Fault Simulator', 'Live / Real Scan',
+    'Re-Check Live Hz', 'Open Silent Hunter Chat', 'Copy Clean PC Spec Sheet', 'Share App via Email', 'Improvements',
+    'Active Language', 'Background & Color Theme', 'Standard (100%)', 'Large Easy-Read', 'Simple (No AI)',
+    'Offline Chat', 'Online Gemini AI', 'Replay Splash', 'Export JSON', 'Run Instant Direct Scan',
+    'Deep Admin Scan (UAC)', 'Read Clipboard & Analyze', 'Paste & Analyze Hardware Report', 'Include in Full-Health Report', 'Free-to-Use Product',
+    'Not Open-Source', 'All Rights Reserved'
+  ];
+
+  const UNIV_VOCAB_PACKS = {
+    hi: ['आवश्यक', 'सामान्य', 'उन्नत', 'केवल आवश्यक', 'जानकारी विस्तार स्तर', 'कुल स्वास्थ्य', 'डिस्प्ले गुणवत्ता', 'टच स्क्रीन', 'ऑडियो और स्पीकर', 'बैटरी स्वास्थ्य', 'स्पीकर गुणवत्ता', 'आवाज़ प्रबलता', 'बेस गहराई', 'स्पष्टता', 'स्पेशियल साउंड', 'बायाँ स्पीकर', 'दायाँ स्पीकर', 'बेस टेस्ट', 'स्टीरियो चाइम', 'स्पीकर जाँचें', 'सक्रिय', 'सक्रिय नहीं', 'पहचाना गया', 'स्वस्थ', 'अप टू डेट', 'अपडेट उपलब्ध', 'सिस्टम प्रोफ़ाइल पूर्वावलोकन', 'मेरा कंप्यूटर स्वतः पहचानें', 'हार्डवेयर दोष सिम्युलेटर', 'लाइव / वास्तविक स्कैन', 'लाइव Hz फिर जाँचें', 'Silent Hunter चैट खोलें', 'स्वच्छ पीसी स्पेक कॉपी करें', 'ईमेल से साझा करें', 'सुधार', 'सक्रिय भाषा', 'पृष्ठभूमि और रंग थीम', 'मानक (100%)', 'बड़ा आसान पठन', 'सरल (बिना AI)', 'ऑफ़लाइन चैट', 'ऑनलाइन Gemini AI', 'इंट्रो फिर चलाएँ', 'JSON निर्यात', 'तुरंत डायरेक्ट स्कैन चलाएँ', 'डीप एडमिन स्कैन (UAC)', 'क्लिपबोर्ड पढ़ें और विश्लेषण करें', 'पेस्ट और रिपोर्ट विश्लेषण करें', 'पूर्ण रिपोर्ट में शामिल करें', 'निःशुल्क उत्पाद', 'ओपन-सोर्स नहीं', 'सर्वाधिकार सुरक्षित'],
+    nl: ['Essentieel', 'Normaal', 'Geavanceerd', 'Alleen Essentieel', 'Informatiedetailniveau', 'Algehele Gezondheid', 'Schermkwaliteit', 'Touchscreen', 'Audio & Luidsprekers', 'Batterijstatus', 'Luidsprekerkwaliteit', 'Volume', 'Basdiepte', 'Helderheid', 'Ruimtelijk Geluid', 'Linkerluidspreker', 'Rechterluidspreker', 'Bastest', 'Stereogong', 'Test Luidsprekers', 'Ingeschakeld', 'Niet Ingeschakeld', 'Gedetecteerd', 'Gezond', 'Up-to-date', 'Update Beschikbaar', 'Systeemprofiel Voorbeeld', 'Mijn PC Automatisch Detecteren', 'Hardwarefout-simulator', 'Live / Echte Scan', 'Live Hz Controleren', 'Silent Hunter Chat Openen', 'Specificaties Kopiëren', 'Delen via E-mail', 'Verbeteringen', 'Actieve Taal', 'Achtergrond & Kleurthema', 'Standaard (100%)', 'Groot & Leesbaar', 'Eenvoudig (Geen AI)', 'Offline Chat', 'Online Gemini AI', 'Intro Afspelen', 'JSON Exporteren', 'Directe Scan Starten', 'Diepe Admin-scan (UAC)', 'Klembord Lezen & Analyseren', 'Plakken & Analyseren', 'Opnemen in Volledig Rapport', 'Gratis Product', 'Niet Open-Source', 'Alle Rechten Voorbehouden'],
+    pl: ['Podstawowe', 'Normalny', 'Zaawansowany', 'Tylko Podstawowe', 'Poziom Szczegółowości', 'Ogólna Kondycja', 'Jakość Ekranu', 'Ekran Dotykowy', 'Audio i Głośniki', 'Stan Baterii', 'Jakość Głośników', 'Głośność', 'Głębia Basu', 'Czystość', 'Scena Przestrzenna', 'Lewy Głośnik', 'Prawy Głośnik', 'Test Basu', 'Dźwięk Stereo', 'Testuj Głośniki', 'Włączony', 'Niewłączony', 'Wykryto', 'Zdrowy', 'Aktualny', 'Dostępna Aktualizacja', 'Podgląd Profilu Systemu', 'Wykryj Mój Komputer (Na Żywo)', 'Symulator Usterek Sprzętu', 'Prawdziwy Skan', 'Sprawdź Hz na Żywo', 'Otwórz Czat Silent Hunter', 'Kopiuj Specyfikację PC', 'Udostępnij E-mailem', 'Ulepszenia', 'Aktywny Język', 'Tło i Motyw Kolorów', 'Standardowy (100%)', 'Duży Czytelny Tekst', 'Prosty (Bez AI)', 'Czat Offline', 'Online Gemini AI', 'Odtwórz Intro', 'Eksportuj JSON', 'Uruchom Szybki Skan', 'Pełny Skan Admin (UAC)', 'Odczytaj Schowek i Analizuj', 'Wklej i Analizuj Raport', 'Dołącz do Pełnego Raportu', 'Produkt Bezpłatny', 'Nie Open-Source', 'Wszelkie Prawa Zastrzeżone'],
+    tr: ['Temel', 'Normal', 'Gelişmiş', 'Yalnızca Temel', 'Bilgi Ayrıntı Düzeyi', 'Genel Sağlık', 'Ekran Kalitesi', 'Dokunmatik Ekran', 'Ses ve Hoparlörler', 'Pil Sağlığı', 'Hoparlör Kalitesi', 'Ses Gücü', 'Bas Derinliği', 'Netlik', 'Uzamsal Sahne', 'Sol Hoparlör', 'Sağ Hoparlör', 'Bas Testi', 'Stereo Zil', 'Hoparlörleri Test Et', 'Etkin', 'Etkin Değil', 'Algılandı', 'Sağlıklı', 'Güncel', 'Güncelleme Mevcut', 'Sistem Profili Önizleme', 'Bilgisayarımı Otomatik Algıla', 'Donanım Arıza Simülatörü', 'Canlı / Gerçek Tarama', 'Canlı Hz Kontrol Et', 'Silent Hunter Sohbetini Aç', 'Temiz Teknik Özeti Kopyala', 'E-posta ile Paylaş', 'İyileştirmeler', 'Etkin Dil', 'Arka Plan ve Renk Teması', 'Standart (%100)', 'Büyük Kolay Okuma', 'Basit (Yapay Zekasız)', 'Çevrimdışı Sohbet', 'Çevrimiçi Gemini AI', 'Açılışı Tekrarla', 'JSON Dışa Aktar', 'Anında Doğrudan Tarama', 'Derin Yönetici Taraması (UAC)', 'Panoyu Oku ve Analiz Et', 'Yapıştır ve Analiz Et', 'Tam Rapora Dahil Et', 'Ücretsiz Ürün', 'Açık Kaynak Değildir', 'Tüm Hakları Saklıdır'],
+    vi: ['Cơ Bản', 'Bình Thường', 'Nâng Cao', 'Chỉ Cơ Bản', 'Mức Độ Chi Tiết', 'Sức Khỏe Tổng Thể', 'Chất Lượng Màn Hình', 'Màn Hình Cảm Ứng', 'Âm Thanh & Loa', 'Độ Bền Pin', 'Chất Lượng Loa', 'Độ To', 'Độ Sâu Âm Trầm', 'Độ Trong Trẻo', 'Âm Thanh Không Gian', 'Loa Trái', 'Loa Phải', 'Thử Âm Trầm', 'Chuông Stereo', 'Thử Loa', 'Đã Bật', 'Không Bật', 'Đã Phát Hiện', 'Khỏe Mạnh', 'Đã Cập Nhật', 'Có Bản Cập Nhật', 'Xem Trước Cấu Hình', 'Tự Động Nhận Diện Máy Tính', 'Mô Phỏng Lỗi Phần Cứng', 'Quét Thực Tế', 'Kiểm Tra Lại Hz', 'Mở Trò Chuyện Silent Hunter', 'Sao Chép Cấu Hình Máy', 'Chia Sẻ Qua Email', 'Cải Tiến', 'Ngôn Ngữ Đang Dùng', 'Nền & Chủ Đề Màu', 'Tiêu Chuẩn (100%)', 'Chữ Lớn Dễ Đọc', 'Đơn Giản (Tắt AI)', 'Chat Ngoại Tuyến', 'Gemini AI Trực Tuyến', 'Phát Lại Mở Đầu', 'Xuất JSON', 'Quét Trực Tiếp Ngay', 'Quét Quản Trị Sâu (UAC)', 'Đọc Clipboard & Phân Tích', 'Dán & Phân Tích Báo Cáo', 'Đưa Vào Báo Cáo Đầy Đủ', 'Sản Phẩm Miễn Phí', 'Không Mã Nguồn Mở', 'Bảo Lưu Mọi Quyền'],
+    th: ['พื้นฐาน', 'ปกติ', 'ขั้นสูง', 'เฉพาะพื้นฐาน', 'ระดับรายละเอียดข้อมูล', 'สุขภาพโดยรวม', 'คุณภาพหน้าจอ', 'หน้าจอสัมผัส', 'เสียงและลำโพง', 'สุขภาพแบตเตอรี่', 'คุณภาพลำโพง', 'ความดัง', 'ความลึกเสียงเบส', 'ความคมชัด', 'มิติเสียงรอบทิศ', 'ลำโพงซ้าย', 'ลำโพงขวา', 'ทดสอบเบส', 'เสียงสเตอริโอ', 'ทดสอบลำโพง', 'เปิดใช้งาน', 'ไม่รองรับสัมผัส', 'ตรวจพบ', 'สมบูรณ์ดี', 'เป็นปัจจุบัน', 'มีอัปเดตใหม่', 'ตัวอย่างโปรไฟล์ระบบ', 'ตรวจจับคอมพิวเตอร์อัตโนมัติ', 'จำลองอาการเสียฮาร์ดแวร์', 'สแกนจริงสด', 'ตรวจเช็ก Hz สด', 'เปิดแชท Silent Hunter', 'คัดลอกสเปกเครื่อง', 'แชร์ผ่านอีเมล', 'ประวัติการปรับปรุง', 'ภาษาที่ใช้งาน', 'พื้นหลังและธีมสี', 'มาตรฐาน (100%)', 'ตัวอักษรใหญ่อ่านง่าย', 'โหมดเรียบง่าย (ไม่ใช้ AI)', 'แชทออฟไลน์', 'Gemini AI ออนไลน์', 'เล่นหน้าเปิดตัวซ้ำ', 'ส่งออก JSON', 'สแกนโดยตรงทันที', 'สแกนเชิงลึกผู้ดูแล (UAC)', 'อ่านคลิปบอร์ดและวิเคราะห์', 'วางและวิเคราะห์รายงาน', 'รวมในรายงานฉบับเต็ม', 'ใช้งานฟรี', 'ไม่ใช่โอเพนซอร์ส', 'สงวนลิขสิทธิ์'],
+    uk: ['Основне', 'Звичайний', 'Розширений', 'Лише Основне', 'Рівень Деталізації', 'Загальний Стан', 'Якість Екрана', 'Сенсорний Екран', 'Звук і Динаміки', 'Здоров’я Батареї', 'Якість Динаміків', 'Гучність', 'Глибина Басів', 'Чіткість', 'Просторова Сцена', 'Лівий Динамік', 'Правий Динамік', 'Тест Басів', 'Стерео Дзвін', 'Тест Динаміків', 'Увімкнено', 'Не Увімкнено', 'Виявлено', 'Справний', 'Актуально', 'Є Оновлення', 'Перегляд Профілю ПК', 'Автовизначення Мого ПК', 'Симулятор Збоїв Заліза', 'Реальний Скан', 'Перевірити Гц', 'Відкрити Чат Silent Hunter', 'Копіювати Специфікацію', 'Поділитися Поштою', 'Покращення', 'Активна Мова', 'Фон і Кольорова Тема', 'Стандарт (100%)', 'Великий Шрифт', 'Простий (Без ШІ)', 'Офлайн-Чат', 'Онлайн Gemini ШІ', 'Повторити Заставку', 'Експорт JSON', 'Миттєвий Прямий Скан', 'Глибокий Адмін-Скан (UAC)', 'Зчитати Буфер і Аналізувати', 'Вставити й Аналізувати', 'Додати до Повного Звіту', 'Безкоштовний Продукт', 'Не Відкритий Код', 'Усі Права Захищено'],
+    id: ['Esensial', 'Normal', 'Lanjutan', 'Hanya Esensial', 'Tingkat Detail Informasi', 'Kesehatan Umum', 'Kualitas Layar', 'Layar Sentuh', 'Audio & Speaker', 'Kesehatan Baterai', 'Kualitas Speaker', 'Kelantangan', 'Kedalaman Bass', 'Kejernihan', 'Ruang Spasial', 'Speaker Kiri', 'Speaker Kanan', 'Tes Bass', 'Nada Stereo', 'Uji Speaker', 'Aktif', 'Tidak Aktif', 'Terdeteksi', 'Sehat', 'Terbaru', 'Pembaruan Tersedia', 'Pratinjau Profil Sistem', 'Deteksi Otomatis Komputer Saya', 'Simulator Kerusakan Perangkat', 'Pindai Nyata / Langsung', 'Periksa Ulang Hz', 'Buka Chat Silent Hunter', 'Salin Spesifikasi PC', 'Bagikan Lewat Email', 'Peningkatan', 'Bahasa Aktif', 'Tema Latar & Warna', 'Standar (100%)', 'Teks Besar Mudah Dibaca', 'Sederhana (Tanpa AI)', 'Chat Offline', 'Gemini AI Online', 'Putar Ulang Pembuka', 'Ekspor JSON', 'Jalankan Pindai Langsung', 'Pindai Admin Mendalam (UAC)', 'Baca Papan Klip & Analisis', 'Tempel & Analisis Laporan', 'Sertakan di Laporan Lengkap', 'Produk Gratis', 'Bukan Open-Source', 'Hak Cipta Dilindungi'],
+    tl: ['Mahalaga', 'Normal', 'Advanced', 'Mahahalaga Lang', 'Antas ng Detalye', 'Kabuuang Kalusugan', 'Kalidad ng Screen', 'Touch Screen', 'Audio at Speaker', 'Kalusugan ng Baterya', 'Kalidad ng Speaker', 'Lakas ng Tunog', 'Lalim ng Bass', 'Linaw ng Tunog', 'Spatial Stage', 'Kaliwang Speaker', 'Kanang Speaker', 'Subukan ang Bass', 'Stereo Chime', 'Subukan ang Speaker', 'Naka-enable', 'Hindi Touch', 'Na-detect', 'Malusog', 'Updated Na', 'May Update', 'Preview ng System Profile', 'I-detect ang Aking Computer', 'Simulator ng Sira sa Hardware', 'Totoong Live Scan', 'Suriin Muli ang Hz', 'Buksan ang Silent Hunter Chat', 'Kopyahin ang Spec Sheet', 'Ibahagi sa Email', 'Mga Pagpapabuti', 'Aktibong Wika', 'Background at Kulay', 'Standard (100%)', 'Malaking Letra', 'Simple (Walang AI)', 'Offline Chat', 'Online Gemini AI', 'Ulitin ang Splash', 'I-export ang JSON', 'Patakbuhin ang Direct Scan', 'Malalim na Admin Scan (UAC)', 'Basahin ang Clipboard', 'I-paste at Suriin', 'Isama sa Buong Report', 'Libreng Gamitin', 'Hindi Open-Source', 'Lahat ng Karapatan ay Nakalaan'],
+    sv: ['Grundläggande', 'Normal', 'Avancerad', 'Endast Grunderna', 'Informationsdetaljnivå', 'Övergripande Hälsa', 'Skärmkvalitet', 'Pekskärm', 'Ljud & Högtalare', 'Batterihälsa', 'Högtalarkvalitet', 'Ljudstyrka', 'Basdjup', 'Klarhet', 'Rymdklang', 'Vänster Högtalare', 'Höger Högtalare', 'Bastest', 'Stereoklang', 'Testa Högtalare', 'Aktiverad', 'Ej Aktiverad', 'Identifierad', 'Frisk', 'Uppdaterad', 'Uppdatering Finns', 'Förhandsgranska Systemprofil', 'Identifiera Min Dator Automatiskt', 'Felsimulator för Hårdvara', 'Riktig Live-skanning', 'Kontrollera Hz Igen', 'Öppna Silent Hunter Chatt', 'Kopiera Specifikationsblad', 'Dela via E-post', 'Förbättringar', 'Aktivt Språk', 'Bakgrund & Färgtema', 'Standard (100%)', 'Stor Lättläst Text', 'Enkel (Ingen AI)', 'Offlinechatt', 'Online Gemini AI', 'Spela Intro Igen', 'Exportera JSON', 'Kör Direktskanning', 'Djup Adminskanning (UAC)', 'Läs Urklipp & Analysera', 'Klistra in & Analysera', 'Inkludera i Full Rapport', 'Gratis Produkt', 'Ej Öppen Källkod', 'Alla Rättigheter Förbehållna'],
+    da: ['Grundlæggende', 'Normal', 'Avanceret', 'Kun det Vigtigste', 'Informationsdetaljeniveau', 'Samlet Sundhed', 'Skærmkvalitet', 'Touchskærm', 'Lyd & Højttalere', 'Batterisundhed', 'Højttalerkvalitet', 'Lydstyrke', 'Basdybde', 'Klarhed', 'Rumlig Lyd', 'Venstre Højttaler', 'Højre Højttaler', 'Bastest', 'Stereoklang', 'Test Højttalere', 'Aktiveret', 'Ikke Aktiveret', 'Fundet', 'Sund', 'Opdateret', 'Opdatering Klar', 'Forhåndsvis Systemprofil', 'Find Min Computer Automatisk', 'Fejlsimulator', 'Ægte Live-scanning', 'Tjek Live Hz Igen', 'Åbn Silent Hunter Chat', 'Kopiér Specifikationsark', 'Del via E-mail', 'Forbedringer', 'Aktivt Sprog', 'Baggrund & Farvetema', 'Standard (100%)', 'Stor Letlæselig', 'Enkel (Ingen AI)', 'Offline Chat', 'Online Gemini AI', 'Afspil Intro Igen', 'Eksportér JSON', 'Kør Direkte Scanning', 'Dyb Admin-scanning (UAC)', 'Læs Udklipsholder & Analysér', 'Indsæt & Analysér', 'Medtag i Fuld Rapport', 'Gratis Produkt', 'Ikke Open-Source', 'Alle Rettigheder Forbeholdes'],
+    fi: ['Perustiedot', 'Normaali', 'Edistynyt', 'Vain Perusteet', 'Tietojen Tarkkuustaso', 'Kokonaiskunto', 'Näytön Laatu', 'Kosketusnäyttö', 'Ääni & Kaiuttimet', 'Akun Kunto', 'Kaiuttimien Laatu', 'Äänenvoimakkuus', 'Basson Syvyys', 'Selkeys', 'Tilaääni', 'Vasen Kaiutin', 'Oikea Kaiutin', 'Bassotesti', 'Stereoääni', 'Testaa Kaiuttimet', 'Käytössä', 'Ei Käytössä', 'Tunnistettu', 'Hyväkuntoinen', 'Ajan Tasalla', 'Päivitys Saatavilla', 'Järjestelmäprofiilin Esikatselu', 'Tunnista Tietokoneeni Automaattisesti', 'Laitteistovikasimulaattori', 'Oikea Live-skannaus', 'Tarkista Live Hz', 'Avaa Silent Hunter -keskustelu', 'Kopioi Tekniset Tiedot', 'Jaa Sähköpostitse', 'Parannukset', 'Aktiivinen Kieli', 'Tausta & Väriteema', 'Vakio (100%)', 'Suuri Helppolukuinen', 'Yksinkertainen (Ei AI)', 'Offline-keskustelu', 'Online Gemini AI', 'Toista Alkuanimaatio', 'Vie JSON', 'Suorita Suora Skannaus', 'Syvä Ylläpitäjäskannaus (UAC)', 'Lue Leikepöytä & Analysoi', 'Liitä & Analysoi', 'Sisällytä Täyteen Raporttiin', 'Ilmainen Tuote', 'Ei Avointa Lähdekoodia', 'Kaikki Oikeudet Pidätetään'],
+    no: ['Grunnleggende', 'Normal', 'Avansert', 'Kun det Viktigste', 'Detaljnivå for Informasjon', 'Total Helse', 'Skjermkvalitet', 'Berøringsskjerm', 'Lyd & Høyttalere', 'Batterihelse', 'Høyttalerkvalitet', 'Lydstyrke', 'Bassdybde', 'Klarhet', 'Romfølelse', 'Venstre Høyttaler', 'Høyre Høyttaler', 'Basstest', 'Stereoklang', 'Test Høyttalere', 'Aktivert', 'Ikke Aktivert', 'Oppdaget', 'Frisk', 'Oppdatert', 'Oppdatering Klar', 'Forhåndsvis Systemprofil', 'Oppdag Min PC Automatisk', 'Maskinvarefeilsimulator', 'Ekte Live-skanning', 'Sjekk Live Hz På Nytt', 'Åpne Silent Hunter Chat', 'Kopier Spesifikasjoner', 'Del via E-post', 'Forbedringer', 'Aktivt Språk', 'Bakgrunn & Fargetema', 'Standard (100%)', 'Stor Lett-å-lese', 'Enkel (Ingen AI)', 'Offline Chat', 'Online Gemini AI', 'Spill Intro På Nytt', 'Eksporter JSON', 'Kjør Direkte Skanning', 'Dyp Admin-skanning (UAC)', 'Les Utklippstavle & Analyser', 'Lim inn & Analyser', 'Ta med i Full Rapport', 'Gratis Produkt', 'Ikke Åpen Kildekode', 'Alle Rettigheter Forbeholdt'],
+    cs: ['Základní', 'Normální', 'Pokročilé', 'Pouze Základy', 'Úroveň Podrobností', 'Celkové Zdraví', 'Kvalita Displeje', 'Dotyková Obrazovka', 'Zvuk a Reproduktory', 'Zdraví Baterie', 'Kvalita Reproduktorů', 'Hlasitost', 'Hloubka Basů', 'Čistota Zvuku', 'Prostorový Zvuk', 'Levý Reproduktor', 'Pravý Reproduktor', 'Test Basů', 'Stereo Zvonek', 'Otestovat Reproduktory', 'Aktivní', 'Neaktivní', 'Zjištěno', 'V Pořádku', 'Aktuální', 'Dostupná Aktualizace', 'Náhled Profilu Systému', 'Automaticky Zjistit Můj PC', 'Simulátor Závad Hardwaru', 'Skutečný Sken', 'Překontrolovat Hz', 'Otevřít Chat Silent Hunter', 'Kopírovat Specifikaci PC', 'Sdílet E-mailem', 'Vylepšení', 'Aktivní Jazyk', 'Pozadí a Barevný Motiv', 'Standardní (100%)', 'Velké Čitelné Písmo', 'Jednoduchý (Bez AI)', 'Offline Chat', 'Online Gemini AI', 'Přehrát Úvod Znovu', 'Exportovat JSON', 'Spustit Přímý Sken', 'Hloubkový Admin Sken (UAC)', 'Načíst Schránku a Analyzovat', 'Vložit a Analyzovat', 'Zahrnout do Úplné Zprávy', 'Bezplatný Produkt', 'Není Open-Source', 'Všechna Práva Vyhrazena'],
+    el: ['Βασικά', 'Κανονικό', 'Προηγμένο', 'Μόνο τα Βασικά', 'Επίπεδο Λεπτομέρειας', 'Συνολική Υγεία', 'Ποιότητα Οθόνης', 'Οθόνη Αφής', 'Ήχος & Ηχεία', 'Υγεία Μπαταρίας', 'Ποιότητα Ηχείων', 'Ένταση', 'Βάθος Μπάσου', 'Καθαρότητα', 'Χωρικός Ήχος', 'Αριστερό Ηχείο', 'Δεξί Ηχείο', 'Δοκιμή Μπάσου', 'Στερεοφωνικός Ήχος', 'Δοκιμή Ηχείων', 'Ενεργή', 'Μη Ενεργή', 'Εντοπίστηκε', 'Υγιές', 'Ενημερωμένο', 'Διαθέσιμη Ενημέρωση', 'Προεπισκόπηση Προφίλ', 'Αυτόματος Εντοπισμός Η/Υ', 'Προσομοιωτής Βλαβών', 'Πραγματική Σάρωση', 'Επανέλεγχος Hz', 'Άνοιγμα Συνομιλίας Silent Hunter', 'Αντιγραφή Προδιαγραφών', 'Κοινοποίηση μέσω Email', 'Βελτιώσεις', 'Ενεργή Γλώσσα', 'Φόντο & Θέμα Χρωμάτων', 'Τυπικό (100%)', 'Μεγάλα Γράμματα', 'Απλό (Χωρίς AI)', 'Συνομιλία Εκτός Σύνδεσης', 'Online Gemini AI', 'Επανάληψη Εισαγωγής', 'Εξαγωγή JSON', 'Άμεση Σάρωση Συστήματος', 'Βαθιά Σάρωση Διαχειριστή (UAC)', 'Ανάγνωση Προχείρου & Ανάλυση', 'Επικόλληση & Ανάλυση', 'Συμπερίληψη στην Αναφορά', 'Δωρεάν Προϊόν', 'Όχι Ανοιχτού Κώδικα', 'Με Επιφύλαξη Παντός Δικαιώματος'],
+    he: ['בסיסי', 'רגיל', 'מתקדם', 'העיקר בלבד', 'רמת פירוט מידע', 'בריאות כללית', 'איכות תצוגה', 'מסך מגע', 'שמע ורמקולים', 'בריאות סוללה', 'איכות רמקולים', 'עוצמת שמע', 'עומק בס', 'צלילות', 'במת צליל מרחבית', 'רמקול שמאל', 'רמקול ימין', 'בדיקת בס', 'צליל סטריאו', 'בדוק רמקולים', 'מופעל', 'לא מופעל', 'זוהה', 'תקין', 'מעודכן', 'עדכון זמין', 'תצוגה מקדימה של פרופיל', 'זיהוי אוטומטי של המחשב שלי', 'סימולטור תקלות חומרה', 'סריקה אמיתית חיה', 'בדיקת Hz מחדש', 'פתח צ׳אט Silent Hunter', 'העתק מפרט מחשב נקי', 'שתף באמצעות אימייל', 'שיפורים', 'שפה פעילה', 'רקע וערכת צבעים', 'רגיל (100%)', 'טקסט גדול ונוח', 'פשוט (ללא AI)', 'צ׳אט לא מקוון', 'Gemini AI מקוון', 'הפעל פתיח שוב', 'ייצוא JSON', 'הפעל סריקה ישירה מיידית', 'סריקת מנהל עמוקה (UAC)', 'קרא מהלוח ונתח', 'הדבק ונתח דוח חומרה', 'כלול בדוח הבריאות המלא', 'מוצר חינמי לשימוש', 'אינו קוד פתוח', 'כל הזכויות שמורות'],
+    ro: ['Esențial', 'Normal', 'Avansat', 'Doar Esențialul', 'Nivel Detalii Informații', 'Sănătate Generală', 'Calitate Ecran', 'Ecran Tactil', 'Audio & Difuzoare', 'Sănătate Baterie', 'Calitate Difuzoare', 'Volum', 'Profunzime Bas', 'Claritate', 'Spațialitate', 'Difuzor Stânga', 'Difuzor Dreapta', 'Test Bas', 'Sunet Stereo', 'Testează Difuzoarele', 'Activat', 'Neactivat', 'Detectat', 'Sănătos', 'Actualizat', 'Actualizare Disponibilă', 'Previzualizare Profil Sistem', 'Detectează Automat PC-ul Meu', 'Simulator Defecțiuni Hardware', 'Scanare Reală Live', 'Reverifică Hz Live', 'Deschide Chat Silent Hunter', 'Copiază Fișa Tehnică', 'Trimite prin E-mail', 'Îmbunătățiri', 'Limba Activă', 'Fundal & Temă Culori', 'Standard (100%)', 'Text Mare Lizibil', 'Simplu (Fără AI)', 'Chat Offline', 'Gemini AI Online', 'Redă Intro Din Nou', 'Exportă JSON', 'Rulează Scanare Directă', 'Scanare Admin Profundă (UAC)', 'Citește Clipboard & Analizează', 'Lipește & Analizează', 'Include în Raportul Complet', 'Produs Gratuit', 'Nu Este Open-Source', 'Toate Drepturile Rezervate'],
+    hu: ['Alapvető', 'Normál', 'Haladó', 'Csak a Lényeg', 'Információ Részletessége', 'Általános Állapot', 'Kijelző Minősége', 'Érintőképernyő', 'Hang és Hangszórók', 'Akkumulátor Állapot', 'Hangszóró Minősége', 'Hangerő', 'Basszus Mélysége', 'Tisztaság', 'Térhatás', 'Bal Hangszóró', 'Jobb Hangszóró', 'Basszusteszt', 'Sztereó Hang', 'Hangszórók Tesztelése', 'Engedélyezve', 'Nincs Engedélyezve', 'Észlelve', 'Hibátlan', 'Naprakész', 'Frissítés Elérhető', 'Rendszerprofil Előnézet', 'Saját Gép Automatikus Észlelése', 'Hardverhiba-szimulátor', 'Valós Élő Vizsgálat', 'Élő Hz Ellenőrzése', 'Silent Hunter Csevegés Megnyitása', 'Specifikáció Másolása', 'Megosztás E-mailben', 'Fejlesztések', 'Aktív Nyelv', 'Háttér és Színtéma', 'Normál (100%)', 'Nagy Könnyen Olvasható', 'Egyszerű (AI Nélkül)', 'Offline Csevegés', 'Online Gemini AI', 'Bevezető Újrajátszása', 'JSON Exportálása', 'Azonnali Közvetlen Vizsgálat', 'Mély Rendszergazdai Vizsgálat (UAC)', 'Vágólap Olvasása és Elemzése', 'Beillesztés és Elemzés', 'Felvétel a Teljes Jelentésbe', 'Ingyenes Termék', 'Nem Nyílt Forráskódú', 'Minden Jog Fenntartva'],
+    ms: ['Asas', 'Normal', 'Lanjutan', 'Asas Sahaja', 'Tahap Butiran Maklumat', 'Kesihatan Keseluruhan', 'Kualiti Paparan', 'Skrin Sentuh', 'Audio & Pembesar Suara', 'Kesihatan Bateri', 'Kualiti Pembesar Suara', 'Kelantangan', 'Kedalaman Bass', 'Kejelasan', 'Pentas Spatial', 'Pembesar Suara Kiri', 'Pembesar Suara Kanan', 'Ujian Bass', 'Nada Stereo', 'Uji Pembesar Suara', 'Diaktifkan', 'Tidak Diaktifkan', 'Dikesan', 'Sihat', 'Terkini', 'Kemas Kini Tersedia', 'Pratonton Profil Sistem', 'Kesan Komputer Saya Automatik', 'Simulator Kerosakan Perkakasan', 'Imbasan Sebenar', 'Semak Semula Hz', 'Buka Sembang Silent Hunter', 'Salin Spesifikasi PC', 'Kongsi Melalui E-mel', 'Penambahbaikan', 'Bahasa Aktif', 'Latar Belakang & Tema Warna', 'Standard (100%)', 'Teks Besar Mudah Baca', 'Ringkas (Tanpa AI)', 'Sembang Luar Talian', 'Gemini AI Dalam Talian', 'Main Semula Pembuka', 'Eksport JSON', 'Jalankan Imbasan Terus', 'Imbasan Pentadbir Mendalam (UAC)', 'Baca Papan Klip & Analisis', 'Tampal & Analisis Laporan', 'Sertakan Dalam Laporan Penuh', 'Produk Percuma', 'Bukan Sumber Terbuka', 'Hak Cipta Terpelihara'],
+    bn: ['মৌলিক', 'সাধারণ', 'উন্নত', 'শুধু মৌলিক তথ্য', 'তথ্যের বিস্তারিত স্তর', 'সার্বিক স্বাস্থ্য', 'ডিসপ্লে মান', 'টাচ স্ক্রিন', 'অডিও ও স্পিকার', 'ব্যাটারি স্বাস্থ্য', 'স্পিকার মান', 'শব্দের জোর', 'বেস গভীরতা', 'স্বচ্ছতা', 'স্পেশিয়াল সাউন্ড', 'বাম স্পিকার', 'ডান স্পিকার', 'বেস টেস্ট', 'স্টিরিও চাইম', 'স্পিকার পরীক্ষা', 'সক্রিয়', 'সক্রিয় নয়', 'শনাক্তকৃত', 'সুস্থ', 'হালনাগাদ', 'আপডেট উপলব্ধ', 'সিস্টেম প্রোফাইল প্রিভিউ', 'আমার কম্পিউটার স্বয়ংক্রিয়ভাবে খুঁজুন', 'হার্ডওয়্যার ত্রুটি সিমুলেটর', 'সরাসরি বাস্তব স্ক্যান', 'লাইভ Hz পুনরায় দেখুন', 'Silent Hunter চ্যাট খুলুন', 'পরিষ্কার স্পেক শিট কপি', 'ইমেইলে শেয়ার করুন', 'উন্নয়নসমূহ', 'সক্রিয় ভাষা', 'পটভূমি ও রঙের থিম', 'স্ট্যান্ডার্ড (100%)', 'বড় সহজ পাঠ্য', 'সরল (AI ছাড়া)', 'অফলাইন চ্যাট', 'অনলাইন Gemini AI', 'স্প্ল্যাশ পুনরায় চালান', 'JSON এক্সপোর্ট', 'তাৎক্ষণিক সরাসরি স্ক্যান', 'গভীর অ্যাডমিন স্ক্যান (UAC)', 'ক্লিপবোর্ড পড়ুন ও বিশ্লেষণ করুন', 'পেস্ট ও রিপোর্ট বিশ্লেষণ', 'পূর্ণ রিপোর্টে যুক্ত করুন', 'বিনামূল্যে ব্যবহারযোগ্য', 'ওপেন-সোর্স নয়', 'সর্বস্বত্ব সংরক্ষিত']
+  };
+
+  // Subsystem Metrics, Explanations, Modals & Silent Hunter Pack
+  const SUBSYS_MODAL_EN = [
+    'GPU Temp', 'Bus Link', 'Driver', 'Capacity', 'Mode', 'Speed', 'Health', 'Wear', 'Free Space',
+    'Current Hz', 'Max Hz', 'Panel', 'WHEA Errors', 'Network', 'Cycles', 'Shared Die', 'Dual-Channel',
+    '1-Click Check & Auto-Update Now', 'Open Official GitHub Download Page',
+    'Auto-check for updates on launch', 'Auto-install & restart when update found', 'Release & Version Changelog',
+    'Share Legion Pulse via Email', 'Copy Link', 'Open GitHub', 'Save Link',
+    'When Needed', 'Very Easy', 'Easy', 'Moderate', 'Mins',
+    'Click below to start the 15-second multi-thread processor math benchmark.',
+    'Spawns parallel Web Workers across your detected processor\'s logical threads for 15 seconds, measuring total math throughput and checking whether clock speed stays steady under thermal load.',
+    'Runs a heavy per-pixel 3D ray-marched volumetric shader on your detected graphics adapter for 15 seconds while tracking live FPS and 99% frame-pacing consistency.',
+    'Press keys on your keyboard, move/click your mouse inside the polling pad, or press any button on a connected Bluetooth/USB controller.',
+    'Hey there! I\'m', 'thank you so much for using', 'How can I help you today?',
+    'Feel free to ask about any issue, weird noise, compatible upgrade part, or repair tool in your own words.',
+    'Send', 'Clear', 'Minimize', 'Welcome', 'Online', 'Offline'
+  ];
+
+  const SUBSYS_MODAL_PACKS = {
+    es: ['Temp GPU', 'Enlace Bus', 'Driver', 'Capacidad', 'Modo', 'Velocidad', 'Salud', 'Desgaste', 'Espacio Libre', 'Hz Actual', 'Hz Máx', 'Panel', 'Errores WHEA', 'Red', 'Ciclos', 'Chip Compartido', 'Doble Canal', 'Comprobar y Auto-Actualizar en 1 Clic', 'Abrir Página Oficial de GitHub', 'Buscar actualizaciones al iniciar', 'Auto-instalar y reiniciar al hallar actualización', 'Historial de Versiones y Cambios', 'Compartir Legion Pulse por Correo', 'Copiar Enlace', 'Abrir GitHub', 'Guardar Enlace', 'Cuándo se Necesita', 'Muy Fácil', 'Fácil', 'Moderado', 'Min', 'Haz clic abajo para iniciar la prueba matemática multi-hilo de 15 segundos.', 'Ejecuta trabajadores paralelos en todos los hilos lógicos durante 15 segundos para medir rendimiento y estabilidad térmica.', 'Ejecuta un exigente shader volumétrico 3D WebGL durante 15 segundos midiendo FPS en vivo y consistencia del 99%.', 'Pulsa teclas en tu teclado, mueve/haz clic dentro del panel del ratón o pulsa botones en tu mando.', '¡Hola! Soy', 'muchas gracias por usar', '¿Cómo puedo ayudarte hoy?', 'Pregunta con tus propias palabras sobre cualquier fallo, ruido, pieza compatible o herramienta.', 'Enviar', 'Limpiar', 'Minimizar', 'Bienvenida', 'En línea', 'Sin conexión'],
+    fr: ['Temp GPU', 'Lien Bus', 'Pilote', 'Capacité', 'Mode', 'Vitesse', 'Santé', 'Usure', 'Espace Libre', 'Hz Actuel', 'Hz Max', 'Dalle', 'Erreurs WHEA', 'Réseau', 'Cycles', 'Puce Partagée', 'Double Canal', 'Vérifier & Mettre à Jour en 1 Clic', 'Ouvrir la Page Officielle GitHub', 'Vérifier les mises à jour au lancement', 'Installer & redémarrer automatiquement', 'Journal des Versions', 'Partager Legion Pulse par E-mail', 'Copier le Lien', 'Ouvrir GitHub', 'Enregistrer', 'Quand Intervenir', 'Très Facile', 'Facile', 'Modéré', 'Min', 'Cliquez ci-dessous pour lancer le test processeur multi-cœurs de 15 secondes.', 'Lance des calculs parallèles sur tous les threads logiques pendant 15 secondes pour vérifier le débit et la stabilité thermique.', 'Exécute un shader volumétrique 3D intensif pendant 15 secondes en mesurant les FPS et la régularité d’image.', 'Appuyez sur vos touches, déplacez la souris dans la zone ou testez une manette USB/Bluetooth.', 'Bonjour ! Je suis', 'merci beaucoup d’utiliser', 'Comment puis-je vous aider aujourd’hui ?', 'Posez vos questions simplement sur une panne, un bruit, une pièce compatible ou un outil.', 'Envoyer', 'Effacer', 'Réduire', 'Bienvenue', 'En ligne', 'Hors-ligne'],
+    de: ['GPU-Temp', 'Bus-Link', 'Treiber', 'Kapazität', 'Modus', 'Takt', 'Zustand', 'Verschleiß', 'Freier Platz', 'Aktuell Hz', 'Max Hz', 'Panel', 'WHEA-Fehler', 'Netzwerk', 'Zyklen', 'Kombi-Chip', 'Dual-Channel', '1-Klick Update Prüfen & Installieren', 'Offizielle GitHub-Seite Öffnen', 'Beim Start automatisch nach Updates suchen', 'Updates automatisch installieren & neu starten', 'Versions- & Änderungsverlauf', 'Legion Pulse per E-Mail Teilen', 'Link Kopieren', 'GitHub Öffnen', 'Speichern', 'Wann Nötig', 'Sehr Einfach', 'Einfach', 'Mittel', 'Min.', 'Klicken Sie unten, um den 15-Sekunden-Multi-Core-CPU-Benchmark zu starten.', 'Startet parallele Web-Worker über alle logischen Threads für 15 Sekunden und prüft Durchsatz sowie Taktstabilität.', 'Führt 15 Sekunden lang einen anspruchsvollen 3D-Volumen-Shader aus und misst Live-FPS sowie Frame-Pacing.', 'Drücken Sie Tasten auf der Tastatur, bewegen Sie die Maus im Feld oder testen Sie Ihren Controller.', 'Hallo! Ich bin', 'vielen Dank für die Nutzung von', 'Wie kann ich Ihnen heute helfen?', 'Fragen Sie ganz entspannt nach Fehlern, Lüftergeräuschen, passenden Ersatzteilen oder Werkzeugen.', 'Senden', 'Leeren', 'Minimieren', 'Willkommen', 'Online', 'Offline'],
+    pt: ['Temp GPU', 'Link Bus', 'Driver', 'Capacidade', 'Modo', 'Velocidade', 'Saúde', 'Desgaste', 'Espaço Livre', 'Hz Atual', 'Hz Máx', 'Painel', 'Erros WHEA', 'Rede', 'Ciclos', 'Chip Integrado', 'Dual-Channel', 'Verificar e Atualizar em 1 Clique', 'Abrir Página Oficial do GitHub', 'Verificar atualizações ao iniciar', 'Auto-instalar e reiniciar ao encontrar atualização', 'Histórico de Versões', 'Compartilhar Legion Pulse por E-mail', 'Copiar Link', 'Abrir GitHub', 'Salvar Link', 'Quando Necessário', 'Muito Fácil', 'Fácil', 'Moderado', 'Min', 'Clique abaixo para iniciar o teste multi-núcleo de CPU de 15 segundos.', 'Executa cálculos paralelos em todos os threads por 15 segundos medindo desempenho e estabilidade térmica.', 'Executa um shader volumétrico 3D pesado por 15 segundos monitorando FPS ao vivo e estabilidade.', 'Pressione teclas no teclado, mova o mouse na área de teste ou aperte botões no controle.', 'Olá! Eu sou o', 'muito obrigado por usar o', 'Como posso ajudar hoje?', 'Pergunte com suas palavras sobre qualquer erro, barulho, peça compatível ou ferramenta.', 'Enviar', 'Limpar', 'Minimizar', 'Boas-vindas', 'Online', 'Offline'],
+    it: ['Temp GPU', 'Link Bus', 'Driver', 'Capacità', 'Modalità', 'Velocità', 'Salute', 'Usura', 'Spazio Libero', 'Hz Attuali', 'Hz Max', 'Pannello', 'Errori WHEA', 'Rete', 'Cicli', 'Chip Condiviso', 'Dual-Channel', 'Controlla e Aggiorna in 1 Clic', 'Apri Pagina Ufficiale GitHub', 'Controlla aggiornamenti all’avvio', 'Installa e riavvia automaticamente', 'Registro Versioni e Modifiche', 'Condividi Legion Pulse via Email', 'Copia Link', 'Apri GitHub', 'Salva Link', 'Quando Serve', 'Molto Facile', 'Facile', 'Moderato', 'Min', 'Clicca qui sotto per avviare il benchmark CPU multi-thread di 15 secondi.', 'Avvia worker paralleli su tutti i thread logici per 15 secondi misurando potenza e stabilità termica.', 'Esegue uno shader volumetrico 3D pesante per 15 secondi monitorando FPS e fluidità.', 'Premi i tasti sulla tastiera, muovi il mouse nel riquadro o premi i pulsanti del controller.', 'Ciao! Sono', 'grazie mille per aver scelto', 'Come posso aiutarti oggi?', 'Chiedimi liberamente di qualsiasi problema, rumore, ricambio compatibile o attrezzo.', 'Invia', 'Pulisci', 'Riduci', 'Benvenuto', 'Online', 'Offline'],
+    ja: ['GPU温度', 'バス接続', 'ドライバ', '容量', 'モード', '速度', '健康度', '摩耗率', '空き容量', '現在 Hz', '最大 Hz', 'パネル', 'WHEAエラー', '通信', 'サイクル数', '統合チップ', 'デュアルチャネル', '1クリック更新確認＆自動更新', '公式 GitHub ダウンロードを開く', '起動時に自動で更新を確認', '更新検出時に自動インストール＆再起動', 'リリース＆バージョン履歴', 'メールで Legion Pulse を共有', 'リンクをコピー', 'GitHubを開く', '保存', '交換・清掃の目安', 'とても簡単', '簡単', '中級', '分', '下のボタンを押すと15秒間のマルチコアCPU演算テストを開始します。', '全論理スレッドで15秒間の並列演算を実行し、処理速度と熱負荷時の安定性を測定します。', '高負荷な3Dボリュメトリックシェーダーを15秒間実行し、リアルタイムFPSとフレーム安定性を計測します。', 'キーボードのキー入力、パッド内でのマウス移動・クリック、またはコントローラー操作をテストできます。', 'こんにちは！私は', 'ご利用いただきありがとうございます：', '今日はどのようなご用件でしょうか？', '気になる症状や異音、適合パーツ、必要な工具など、普段の言葉で気軽に聞いてください。', '送信', 'クリア', '最小化', 'ようこそ', 'オンライン', 'オフライン'],
+    ko: ['GPU 온도', '버스 링크', '드라이버', '용량', '모드', '속도', '수명', '마모율', '여유 공간', '현재 Hz', '최대 Hz', '패널', 'WHEA 오류', '네트워크', '사이클', '통합 칩', '듀얼 채널', '원클릭 업데이트 확인 및 자동 설치', '공식 GitHub 다운로드 페이지 열기', '실행 시 자동으로 업데이트 확인', '업데이트 발견 시 자동 설치 및 재시작', '릴리스 및 버전 변경 기록', '이메일로 Legion Pulse 공유', '링크 복사', 'GitHub 열기', '저장', '필요 시기', '매우 쉬움', '쉬움', '보통', '분', '아래 버튼을 클릭해 15초 멀티코어 CPU 연산 벤치마크를 시작하세요.', '모든 논리 스레드에서 15초 동안 병렬 연산을 수행하여 처리량과 발열 시 클럭 안정성을 측정합니다.', '고부하 3D 볼류메트릭 셰이더를 15초간 실행하며 실시간 FPS와 프레임 유지율을 추적합니다.', '키보드 키를 누르거나 패드 안에서 마우스를 움직이고 컨트롤러 버튼을 눌러 테스트하세요.', '안녕하세요! 저는', '이용해 주셔서 진심으로 감사합니다:', '오늘 무엇을 도와드릴까요?', '이상 증상, 소음, 호환 부품, 분해 공구 등 무엇이든 편하게 물어보세요.', '보내기', '지우기', '최소화', '환영합니다', '온라인', '오프라인'],
+    'zh-CN': ['GPU 温度', '总线连接', '驱动版本', '容量', '通道模式', '频率速度', '健康度', '损耗率', '剩余空间', '当前 Hz', '最高 Hz', '面板类型', 'WHEA 错误', '网络状态', '循环次数', '共享核心', '双通道', '一键检查并自动更新', '打开官方 GitHub 下载页', '启动时自动检查更新', '发现新版本时自动安装并重启', '版本发布与更新日志', '通过邮件分享 Legion Pulse', '复制链接', '打开 GitHub', '保存链接', '何时需要维护', '非常简单', '简单', '中等', '分钟', '点击下方按钮开始 15 秒多核处理器运算基准测试。', '在所有逻辑线程上并行运行 15 秒高负载运算，测量总吞吐量与热负载下的频率稳定性。', '在显卡上运行 15 秒高负载 3D 体积着色器，实时追踪帧率与 99% 帧时间稳定性。', '请按下键盘按键、在测试区内快速移动/点击鼠标，或按下手柄按钮进行测试。', '您好！我是', '非常感谢您使用', '今天有什么可以帮您？', '您可以用日常大白话随时询问电脑故障、异响、兼容升级配件或拆机工具。', '发送', '清空', '最小化', '欢迎', '在线', '离线'],
+    'zh-TW': ['GPU 溫度', '匯流排連結', '驅動版本', '容量', '通道模式', '頻率速度', '健康度', '損耗率', '可用空間', '目前 Hz', '最高 Hz', '面板類型', 'WHEA 錯誤', '網路狀態', '循環次數', '共享核心', '雙通道', '一鍵檢查並自動更新', '開啟官方 GitHub 下載頁', '啟動時自動檢查更新', '發現更新時自動安裝並重新啟動', '版本發佈與更新紀錄', '透過郵件分享 Legion Pulse', '複製連結', '開啟 GitHub', '儲存連結', '何時需要保養', '非常簡單', '簡單', '中等', '分鐘', '點擊下方按鈕開始 15 秒多核心處理器運算基準測試。', '在所有邏輯執行緒上平行執行 15 秒運算，測量總吞吐量與高溫下的時脈穩定度。', '在顯示卡上執行 15 秒高負載 3D 體積著色器，即時追蹤 FPS 與 99% 影格穩定度。', '請按下鍵盤按鍵、在測試區內移動/點擊滑鼠，或按下手把按鈕進行測試。', '您好！我是', '非常感謝您使用', '今天有什麼可以幫您？', '您可以用日常白話隨時詢問電腦異常、異音、相容升級零件或拆機工具。', '傳送', '清除', '最小化', '歡迎', '線上', '離線'],
+    ru: ['Темп. GPU', 'Шина', 'Драйвер', 'Объём', 'Режим', 'Скорость', 'Здоровье', 'Износ', 'Свободно', 'Текущие Гц', 'Макс. Гц', 'Матрица', 'Ошибки WHEA', 'Сеть', 'Циклы', 'Общий чип', 'Двухканал', 'Проверить и обновить в 1 клик', 'Открыть официальный GitHub', 'Проверять обновления при запуске', 'Автоустановка и перезапуск при обновлении', 'Журнал версий и изменений', 'Поделиться Legion Pulse по почте', 'Копировать ссылку', 'Открыть GitHub', 'Сохранить', 'Когда требуется', 'Очень легко', 'Легко', 'Средне', 'мин', 'Нажмите ниже для запуска 15-секундного многоядерного теста процессора.', 'Запускает параллельные потоки на всех ядрах на 15 секунд, проверяя производительность и стабильность частот.', 'Запускает тяжёлый 3D-шейдер WebGL на 15 секунд с замером FPS и плавности кадров.', 'Нажимайте клавиши клавиатуры, двигайте мышь в поле или проверяйте кнопки геймпада.', 'Привет! Я', 'большое спасибо за использование', 'Чем могу помочь сегодня?', 'Спрашивайте своими словами о любой проблеме, шуме, совместимых деталях или инструментах.', 'Отправить', 'Очистить', 'Свернуть', 'Приветствие', 'Онлайн', 'Офлайн'],
+    ar: ['حرارة GPU', 'رابط الناقل', 'التعريف', 'السعة', 'الوضع', 'السرعة', 'الصحة', 'التآكل', 'المساحة الحرة', 'هرتز الحالي', 'أقصى هرتز', 'اللوحة', 'أخطاء WHEA', 'الشبكة', 'الدورات', 'شريحة مشتركة', 'ثنائي القناة', 'فحص وتحديث تلقائي بضغطة واحدة', 'فتح صفحة التحميل الرسمية على GitHub', 'التحقق التلقائي من التحديثات عند التشغيل', 'تثبيت التحديث وإعادة التشغيل تلقائياً', 'سجل الإصدارات والتغييرات', 'مشاركة Legion Pulse عبر البريد', 'نسخ الرابط', 'فتح GitHub', 'حفظ الرابط', 'متى تحتاج لذلك', 'سهل جداً', 'سهل', 'متوسط', 'دقائق', 'اضغط بالأسفل لبدء اختبار المعالج متعدد الأنوية لمدة 15 ثانية.', 'يشغّل خيوط معالجة متوازية عبر جميع الأنوية لمدة 15 ثانية لقياس الأداء وثبات السرعة.', 'يشغّل مظلل 3D كثيف لمدة 15 ثانية مع تتبع معدل الإطارات FPS واستقرار العرض.', 'اضغط مفاتيح لوحة المفاتيح أو حرّك الفأرة داخل المربع أو اختبر أزرار ذراع التحكم.', 'أهلاً بك! أنا', 'شكراً جزيلاً لاستخدامك', 'كيف يمكنني مساعدتك اليوم؟', 'اسأل بكلماتك العادية عن أي مشكلة أو صوت غريب أو قطعة ترقية متوافقة أو أداة صيانة.', 'إرسال', 'مسح', 'تصغير', 'ترحيب', 'متصل', 'غير متصل']
+  };
+
+  // Pre-build fast Exact Lookup Map + Single-Pass Sentinel Phrase Replacement List per language
   const compiledLangTranslators = {};
   function getCompiledTranslator(dk) {
     if (dk === 'en') return null;
@@ -18694,12 +19217,31 @@ window.LEGION_LOGO_DATA_URI = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAA
 
     const exactMap = new Map();
     const subPairs = [];
+    const seenSub = new Set();
+
     const addPair = (enStr, trStr) => {
       if (!enStr || !trStr || enStr === trStr) return;
-      const normEn = enStr.trim();
-      exactMap.set(normEn.toLowerCase(), trStr.trim());
-      if (normEn.length >= 4) {
-        subPairs.push([normEn, trStr.trim()]);
+      const normEn = String(enStr).replace(/\s+/g, ' ').trim();
+      const normTr = String(trStr).replace(/\s+/g, ' ').trim();
+      if (!normEn || !normTr || normEn === normTr) return;
+
+      const lowKey = normEn.toLowerCase();
+      exactMap.set(lowKey, normTr);
+      if (normEn.length >= 3 && !seenSub.has(lowKey)) {
+        seenSub.add(lowKey);
+        subPairs.push([normEn, normTr]);
+      }
+
+      // Also register unnumbered variant (e.g. "1. Internal Hardware" -> "Internal Hardware")
+      const unnumEn = normEn.replace(/^\d+\.\s*/, '');
+      const unnumTr = normTr.replace(/^\d+\.\s*/, '');
+      if (unnumEn && unnumEn !== normEn && unnumTr) {
+        const lowUn = unnumEn.toLowerCase();
+        if (!exactMap.has(lowUn)) exactMap.set(lowUn, unnumTr);
+        if (unnumEn.length >= 3 && !seenSub.has(lowUn)) {
+          seenSub.add(lowUn);
+          subPairs.push([unnumEn, unnumTr]);
+        }
       }
     };
 
@@ -18707,13 +19249,7 @@ window.LEGION_LOGO_DATA_URI = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAA
     const enCore = DICT.en || {};
     const trCore = DICT[dk] || {};
     for (const k of Object.keys(enCore)) {
-      if (trCore[k]) {
-        addPair(enCore[k], trCore[k]);
-        // Also add unnumbered version of tab/section titles
-        const unnumEn = enCore[k].replace(/^\d+\.\s*/, '');
-        const unnumTr = trCore[k].replace(/^\d+\.\s*/, '');
-        if (unnumEn !== enCore[k]) addPair(unnumEn, unnumTr);
-      }
+      if (trCore[k]) addPair(enCore[k], trCore[k]);
     }
 
     // 2. Add WHOLE_APP_PACKS pairs if present
@@ -18724,7 +19260,31 @@ window.LEGION_LOGO_DATA_URI = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAA
       });
     }
 
-    // 3. Add DYNAMIC_CLAUSES_PACKS & EXTRA_VOCAB pairs if present
+    // 3. Add V12_DEEP_PACKS pairs if present
+    const v12Arr = V12_DEEP_PACKS[dk];
+    if (Array.isArray(v12Arr)) {
+      V12_DEEP_EN.forEach((enP, i) => {
+        if (v12Arr[i]) addPair(enP, v12Arr[i]);
+      });
+    }
+
+    // 4. Add UNIV_VOCAB_PACKS (for the 20 additional languages & fallback terms)
+    const univArr = UNIV_VOCAB_PACKS[dk];
+    if (Array.isArray(univArr)) {
+      UNIV_VOCAB_EN.forEach((enU, i) => {
+        if (univArr[i]) addPair(enU, univArr[i]);
+      });
+    }
+
+    // 4B. Add SUBSYS_MODAL_PACKS
+    const subModArr = SUBSYS_MODAL_PACKS[dk];
+    if (Array.isArray(subModArr)) {
+      SUBSYS_MODAL_EN.forEach((enS, i) => {
+        if (subModArr[i]) addPair(enS, subModArr[i]);
+      });
+    }
+
+    // 5. Add DYNAMIC_CLAUSES_PACKS & EXTRA_VOCAB pairs if present
     const dynArr = DYNAMIC_CLAUSES_PACKS[dk];
     if (Array.isArray(dynArr)) {
       DYNAMIC_CLAUSES_EN.forEach((enC, idx) => {
@@ -18736,9 +19296,9 @@ window.LEGION_LOGO_DATA_URI = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAA
       for (const [e, tr] of extraArr) addPair(e, tr);
     }
 
-    // Sort longest English phrase first so longer phrases replace before shorter sub-phrases
+    // Sort longest English phrase first so full sentences/clauses match before shorter phrases
     subPairs.sort((a, b) => b[0].length - a[0].length);
-    const escapeRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const escapeRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\s+/g, '\\s+');
     const regexList = subPairs.map(([enP, trP]) => {
       const startsWord = /^[A-Za-z0-9]/.test(enP);
       const endsWord = /[A-Za-z0-9]$/.test(enP);
@@ -18756,33 +19316,43 @@ window.LEGION_LOGO_DATA_URI = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAA
     const comp = getCompiledTranslator(dk);
     if (!comp) return origStr;
 
-    // Preserve leading whitespace / icons / numbering and trailing arrows / whitespace
-    const matchWrap = origStr.match(/^(\s*(?:(?:[\u2600-\u27BF]|[\uD83C-\uDBFF][\uDC00-\uDFFF]|[✦✨⚡🍎🖥🔧📄💬🌐★⚙•⚠])\s*)*(?:\d+\.\s+)?)(.*?)(\s*(?:[→←↗▾✓]+|\.\.\.)?\s*)$/s);
+    const leadWs = (origStr.match(/^\s*/) || [''])[0];
+    const trailWs = (origStr.match(/\s*$/) || [''])[0];
+    const collapsed = origStr.replace(/\s+/g, ' ').trim();
+    if (!collapsed) return origStr;
+
+    const directHit = comp.exactMap.get(collapsed.toLowerCase());
+    if (directHit) {
+      return `${leadWs}${directHit}${trailWs}`;
+    }
+
+    // Preserve leading icons / bullets / numbering and trailing arrows / checkmarks
+    const matchWrap = collapsed.match(/^((?:(?:[\u2600-\u27BF]|[\uD83C-\uDBFF][\uDC00-\uDFFF]|[✦✨⚡🍎🖥🔧📄💬🌐★⚙•⚠○◀▶↻])\s*)*(?:\d+\.\s+)?)(.*?)(\s*(?:[→←↗▾✓]+|\.\.\.)?)$/);
     if (matchWrap) {
       const pre = matchWrap[1] || '';
-      const mid = matchWrap[2] || '';
+      const mid = (matchWrap[2] || '').trim();
       const suf = matchWrap[3] || '';
-      const hit = comp.exactMap.get(mid.trim().toLowerCase());
+      const hit = comp.exactMap.get(mid.toLowerCase());
       if (hit) {
-        return `${pre}${hit}${suf}`;
+        return `${leadWs}${pre}${hit}${suf}${trailWs}`;
       }
     }
 
-    const fullHit = comp.exactMap.get(origStr.trim().toLowerCase());
-    if (fullHit) {
-      const leadWs = (origStr.match(/^\s*/) || [''])[0];
-      const trailWs = (origStr.match(/\s*$/) || [''])[0];
-      return `${leadWs}${fullHit}${trailWs}`;
-    }
-
-    // Compositional phrase replacement (longest-first, preserving hardware names & numbers)
-    let out = origStr;
+    // Single-pass Private-Use sentinel replacement so translated target words are NEVER re-matched!
+    let out = collapsed;
+    const bucket = [];
     for (const [re, rep] of comp.regexList) {
-      if (re.test(out)) {
-        out = out.replace(re, rep);
-      }
+      out = out.replace(re, () => {
+        const token = `\uE000${bucket.length}\uE001`;
+        bucket.push(rep);
+        return token;
+      });
     }
-    return out;
+    if (bucket.length > 0) {
+      out = out.replace(/\uE000(\d+)\uE001/g, (_, idx) => bucket[Number(idx)] || '');
+      return `${leadWs}${out}${trailWs}`;
+    }
+    return origStr;
   }
 
   // Reversible DOM Text-Node & Attribute Snapshots (WeakMap avoids memory leaks!)
