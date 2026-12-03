@@ -17,16 +17,14 @@
 
 | Platform | Download Link | Notes |
 | :--- | :--- | :--- |
-| **Mac & Universal (Zero-Popup Offline `.html` — `v12.00`)** | [**Download Legion-Pulse-v12.00-Instant-Open-Mac-and-PC.html**](https://github.com/SilentHunter629/Legion-Pulse/releases/download/v12.00/Legion-Pulse-v12.00-Instant-Open-Mac-and-PC.html) | **Latest `v12.00`!** Double-click in Finder or Explorer — includes **Silent Hunter** chat, Audio/Display Studio & 32+ languages. |
+| **Mac & Universal (Zero-Popup Offline `.html` — `v12.00`)** | [**Download Legion-Pulse-v12.00-Instant-Open-Mac-and-PC.html**](https://github.com/SilentHunter629/Legion-Pulse/releases/download/v12.00/Legion-Pulse-v12.00-Instant-Open-Mac-and-PC.html) | **Easiest on macOS & Windows!** Double-click in Finder or Explorer — includes **Silent Hunter** chat, Audio/Display Studio & 32+ languages. |
 | **Simple Offline Edition (Zero-AI `.html` — `v12.00`)** | [**Download Legion-Pulse-v12.00-Simple-Offline-No-AI.html**](https://github.com/SilentHunter629/Legion-Pulse/releases/download/v12.00/Legion-Pulse-v12.00-Simple-Offline-No-AI.html) | Pure 100% offline `v12.00` diagnostics with AI Advisor disabled by default. |
 | **Mac & Any Browser (Live Web App — `v12.00`)** | [**Open https://silenthunter629.github.io/Legion-Pulse/**](https://silenthunter629.github.io/Legion-Pulse/) | Runs `v12.00` immediately from the link with zero downloads or tools! |
-| **Windows 10 / 11 (`.zip` — Native Desktop)** | [**Download Legion-Pulse-v10.00-Read-Only-Windows.zip**](https://github.com/SilentHunter629/Legion-Pulse/releases/download/v10.00/Legion-Pulse-v10.00-Read-Only-Windows.zip) | Full native WMI / SMART / WebView2 standalone desktop binary (`v10.00` host). |
-| **Windows 10 / 11 (Direct `.exe`)** | [**Download LegionPulse-Latest.exe**](https://github.com/SilentHunter629/Legion-Pulse/releases/download/v10.00/LegionPulse-Latest.exe) | Used automatically by in-app **1-Click Check & Auto-Update**. |
-| **macOS Bundle (Apple Silicon M1–M4)** | [**Download Legion-Pulse-v10.00-macOS-AppleSilicon.zip**](https://github.com/SilentHunter629/Legion-Pulse/releases/download/v10.00/Legion-Pulse-v10.00-macOS-AppleSilicon.zip) | Includes Instant-Open `.html` + `Legion Pulse.app`. |
-| **macOS Bundle (Intel x64)** | [**Download Legion-Pulse-v10.00-macOS-Intel.zip**](https://github.com/SilentHunter629/Legion-Pulse/releases/download/v10.00/Legion-Pulse-v10.00-macOS-Intel.zip) | Includes Instant-Open `.html` + `Legion Pulse.app`. |
+| **Windows 10 / 11 (`.zip` — `v12.00` Read-Only Bundle)** | [**Download Legion-Pulse-v12.00-Read-Only-Windows.zip**](https://github.com/SilentHunter629/Legion-Pulse/releases/download/v12.00/Legion-Pulse-v12.00-Read-Only-Windows.zip) | Includes `v12.00` Instant-Open Suite + Standalone Windows Native WMI/SMART Scanner Host. |
+| **macOS Bundle (Apple Silicon M1–M4 — `v12.00`)** | [**Download Legion-Pulse-v12.00-macOS-AppleSilicon.zip**](https://github.com/SilentHunter629/Legion-Pulse/releases/download/v12.00/Legion-Pulse-v12.00-macOS-AppleSilicon.zip) | Includes `v12.00` Instant-Open `.html` (zero popup) + `Legion Pulse.app`. |
+| **macOS Bundle (Intel x64 — `v12.00`)** | [**Download Legion-Pulse-v12.00-macOS-Intel.zip**](https://github.com/SilentHunter629/Legion-Pulse/releases/download/v12.00/Legion-Pulse-v12.00-macOS-Intel.zip) | Includes `v12.00` Instant-Open `.html` (zero popup) + `Legion Pulse.app`. |
 
 - **Official Releases Page:** [https://github.com/SilentHunter629/Legion-Pulse/releases/latest](https://github.com/SilentHunter629/Legion-Pulse/releases/latest)
-- **Windows Executable SHA-256:** `B0E1309A7CDAAF41C16B1751BDCCCAAB4648375FE320DDC5046AF3606A92B254`
 
 ---
 
@@ -40,7 +38,7 @@
 
 ## Automatic Cross-Device Updates (`v6.01+`)
 Once **Legion Pulse** is downloaded on any PC, Surface, or Mac:
-- Windows copies automatically check this repository on launch (or click **Menu &rarr; Check for Updates & GitHub Sync**).
+- Windows & Offline HTML copies automatically check this repository on launch (or click **Menu &rarr; Updates &bull; v12.00**).
 - Mac & Browser users can bookmark [**https://silenthunter629.github.io/Legion-Pulse/**](https://silenthunter629.github.io/Legion-Pulse/) to always open the latest build automatically in one click!
 - View the full version history in [CHANGELOG.md](./CHANGELOG.md).
 

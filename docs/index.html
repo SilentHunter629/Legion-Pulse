@@ -641,7 +641,7 @@
               <div id="bootChkModel" class="rounded-lg bg-[#111622] border border-slate-800 px-2.5 py-1.5 text-slate-400 truncate">&#9675; Model &amp; Type</div>
               <div id="bootChkCompute" class="rounded-lg bg-[#111622] border border-slate-800 px-2.5 py-1.5 text-slate-400 truncate">&#9675; CPU / GPU / RAM</div>
               <div id="bootChkPower" class="rounded-lg bg-[#111622] border border-slate-800 px-2.5 py-1.5 text-slate-400 truncate">&#9675; Storage &amp; Power</div>
-              <div id="bootChkTabs" class="rounded-lg bg-[#111622] border border-slate-800 px-2.5 py-1.5 text-slate-400 truncate">&#9675; All 7 Tabs</div>
+              <div id="bootChkTabs" class="rounded-lg bg-[#111622] border border-slate-800 px-2.5 py-1.5 text-slate-400 truncate">&#9675; All 8 Tabs</div>
             </div>
           </div>
         </div>
@@ -671,7 +671,7 @@
               ALL 8 TABS UNIFIED &bull; INCL. STRESS, GAMERS &amp; CAPABILITIES
             </span>
             <span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-[#00d2ff]/15 text-[#00d2ff] border border-[#00d2ff]/35">
-              v<span class="publish-ver-span">11.00</span> &bull; FILTERABLE
+              v<span class="publish-ver-span">12.00</span> &bull; FILTERABLE
             </span>
           </div>
           <h2 id="fhModalTitle" class="text-xl sm:text-2xl font-black text-white mt-1">
@@ -808,7 +808,7 @@
             Export Repository JSON
           </button>
           <button onclick="closeImprovementsModal(); openFullHealthReportModal()" class="px-4 py-2.5 rounded-xl bg-[#00d2ff] hover:bg-sky-300 text-slate-950 font-extrabold text-xs sm:text-sm transition shadow-lg shadow-[#00d2ff]/20">
-            Open Unified Full-Health Report (All 7 Tabs) &rarr;
+            Open Unified Full-Health Report (All 8 Tabs) &rarr;
           </button>
         </div>
       </div>
@@ -1296,7 +1296,7 @@
             <span id="headerDirectScanLabel">Scan Real Internal Sensors Now</span>
           </button>
 
-          <button id="headerFullReportBtn" onclick="openFullHealthReportModal()" title="Generate a single unified, filterable Full-Health Report across all 7 tabs (including Stress Tests, Input Lab &amp; Gamers Hub)" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-[#111622] hover:bg-slate-800 border border-[#10b981]/50 text-xs sm:text-sm font-extrabold text-[#10b981] transition shadow-md">
+          <button id="headerFullReportBtn" onclick="openFullHealthReportModal()" title="Generate a single unified, filterable Full-Health Report across all 8 tabs (including Stress Tests, Input Lab, Gamers Hub &amp; Capabilities)" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-[#111622] hover:bg-slate-800 border border-[#10b981]/50 text-xs sm:text-sm font-extrabold text-[#10b981] transition shadow-md">
             <span>&#128196;</span>
             <span id="headerFullReportBtnLabel">Full-Health Report</span>
           </button>
@@ -1424,7 +1424,7 @@
       <aside id="appSlideMenuDrawer" class="w-full max-w-md h-full bg-[#111622] border-l border-slate-800 shadow-2xl p-5 sm:p-6 overflow-y-auto space-y-5" onclick="event.stopPropagation()">
         <div class="flex items-center justify-between gap-3 pb-3.5 border-b border-slate-800">
           <div>
-            <span class="text-[10px] font-mono font-extrabold uppercase tracking-wider text-[#00d2ff]">LEGION PULSE v<span class="publish-ver-span">7.00</span></span>
+            <span class="text-[10px] font-mono font-extrabold uppercase tracking-wider text-[#00d2ff]">LEGION PULSE v<span class="publish-ver-span">12.00</span></span>
             <h2 class="text-lg sm:text-xl font-black text-white">Suite Menu &amp; Themes</h2>
           </div>
           <button onclick="closeAppSlideMenu()" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-bold text-white transition">
@@ -1448,7 +1448,7 @@
           <div class="grid grid-cols-2 gap-2 pt-0.5">
             <button id="headerBackendBtn" onclick="closeAppSlideMenu(); openBackendCenter()" class="py-2.5 px-3 rounded-xl bg-[#090c12] hover:bg-slate-800 border border-slate-700 text-xs font-bold text-slate-200 transition flex items-center justify-center gap-1.5">
               <span id="headerNetDot" class="w-2 h-2 rounded-full bg-slate-400 shrink-0"></span>
-              <span id="headerBackendLabel" class="truncate">Updates &bull; v9.00</span>
+              <span id="headerBackendLabel" class="truncate">Updates &bull; v12.00</span>
             </button>
 
             <button id="headerGithubBtn" onclick="closeAppSlideMenu(); openOfficialGithubDownload()" class="py-2.5 px-3 rounded-xl bg-[#090c12] hover:bg-slate-800 border border-[#00d2ff]/45 text-xs font-extrabold text-[#00d2ff] transition flex items-center justify-center gap-1.5">
@@ -1986,7 +1986,7 @@
 
           <div class="flex flex-wrap items-center gap-2 shrink-0">
             <button onclick="openFullHealthReportModal()" class="px-3.5 py-2 rounded-xl bg-[#10b981]/15 hover:bg-[#10b981]/25 border border-[#10b981]/45 text-xs font-extrabold text-[#10b981] transition">
-              &#128196; Full-Health Report (All 6 Tabs)
+              &#128196; Full-Health Report (All 8 Tabs)
             </button>
             <button onclick="exportFullHistoryJson()" class="px-3.5 py-2 rounded-xl bg-[#090c12] hover:bg-slate-800 border border-slate-700 text-xs font-bold text-slate-200 transition">
               Export JSON
@@ -2402,7 +2402,7 @@
   <footer class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-24 mt-8 border-t border-slate-800/80 text-xs text-slate-400 space-y-3">
     <div class="flex flex-col sm:flex-row items-center justify-between gap-3">
       <div id="footerBrandText">
-        <strong class="text-slate-300">Legion Pulse <span id="footerVersionSpan">v7.05</span> All-In-One Diagnostic Tool</strong> &mdash; Designed by <strong class="text-[#00d2ff]">Silent Hunter</strong> &bull; Powered by <strong class="text-[#ff3b5c]">Google Antigravity</strong>
+        <strong class="text-slate-300">Legion Pulse <span id="footerVersionSpan">v12.00</span> All-In-One Diagnostic Tool</strong> &mdash; Designed by <strong class="text-[#00d2ff]">Silent Hunter</strong> &bull; Powered by <strong class="text-[#ff3b5c]">Google Antigravity</strong>
       </div>
       <div class="flex flex-wrap items-center gap-3">
         <span>100% Offline-First Engine &bull; Windows, Linux &amp; macOS</span>
@@ -7822,7 +7822,7 @@ window.LEGION_LOGO_DATA_URI = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAA
         markPill('bootChkModel', ffLabel);
         markPill('bootChkCompute', `${d.ramTotalGB}GB • ${shortGpu.slice(0, 12)}`);
         markPill('bootChkPower', isDesk ? 'AC Mains ✓' : `${Math.round(d.batteryDesignWh)}Wh ✓`);
-        markPill('bootChkTabs', '6 Tabs Ready');
+        markPill('bootChkTabs', '8 Tabs Ready');
       }
 
       // Nav badge on Tab 2 ("2. OS, Drivers & BIOS")
@@ -9377,8 +9377,8 @@ window.LEGION_LOGO_DATA_URI = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAA
         pct.textContent = window.__LEGION_SPLASH_VERIFIED__ ? '94%' : '84%';
         const p = getActiveBrandProfile();
         txt.textContent = window.__LEGION_SPLASH_VERIFIED__
-          ? `✓ Verified: ${p.displayName} (${p.formFactor || 'System'}) — All 7 Tabs Adapted`
-          : 'Adapting All 7 Diagnostic Tabs to Detected Model & Type...';
+          ? `✓ Verified: ${p.displayName} (${p.formFactor || 'System'}) — All 8 Tabs Adapted`
+          : 'Adapting All 8 Diagnostic Tabs to Detected Model & Type...';
       }, 2500));
 
       // Poll gate so native macOS / Linux / WebView sessions verify hardware + all 6 tabs before closing splash!
@@ -9569,6 +9569,8 @@ window.LEGION_LOGO_DATA_URI = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAA
       if (shVer) shVer.textContent = `v${appVer}`;
       const ftrVer = document.getElementById('footerVersionSpan');
       if (ftrVer) ftrVer.textContent = `v${appVer}`;
+      const bkLbl = document.getElementById('headerBackendLabel');
+      if (bkLbl && !/Update v/i.test(bkLbl.textContent || '')) bkLbl.textContent = `Updates • v${appVer}`;
 
       const logBox = document.getElementById('versionChangelogList');
       const list = Array.isArray(window.LEGION_VERSION_CHANGELOG) ? window.LEGION_VERSION_CHANGELOG : [];
