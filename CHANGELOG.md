@@ -1,6 +1,6 @@
 # Legion Pulse — Official Version & Improvement Repository
 
-**Current Version:** `v10.00` (2026-11-30)  
+**Current Version:** `v12.00` (2026-12-03)  
 **Versioning Policy:** Major architectural/feature milestones increment X.00; Minor enhancements and fixes increment .XX and roll up under their parent Major Release.  
 **License:** Free-to-Use Product (**Not Open-Source** • All Rights Reserved by **Silent Hunter**)  
 **Credits:** Designed by **Silent Hunter** • Powered by **Google Antigravity**
@@ -8,6 +8,12 @@
 ---
 
 ## Release & Improvement History
+
+### v12.00 — *Major Release* (2026-12-03)
+- **v12.00 (Audio & Speaker Quality Studio, Display Quality Scale, Touch Screen Detector & 3-Tier Info Modes):** Added dedicated Audio & Speaker Quality Engine across Tab 1 & Tab 8 (rating built-in speaker quality on a 5-tier *Basic -> Standard -> Good Tuned -> Premium Loud -> Studio Reference* visual scale, identifying exact speaker configuration & firing direction such as Upward/Side-Keyboard Quad Smart-Amp, 360° Rotating Soundbar, Angled Chamfered Stereo, Downward-Firing Bottom Stereo, or External/Monitor Output, listing supported audio formats including **Dolby Atmos**, **Nahimic 3D**, **DTS:X**, **SoundWire Smart-Amp** & **Bluetooth LE Audio**, plus 4 built-in 100% offline Web Audio Left/Right/Bass-Sweep/Stereo-Chime test buttons); added a 6-tier **Display Quality Scale** (`720p HD` -> `1080p FHD` -> `2K QHD` -> `2.8K / 3K+` -> `4K UHD` -> `5K+ Studio`) alongside explicit **Touch Screen: Enabled / Not Enabled** multi-touch detection; added a suite-wide 3-tier **Information Detail Level** selector (**Essential Only** strictly-the-basics view, **Normal** balanced view, and **Advanced** deep enthusiast SMBIOS/Display/DSP/Bus telemetry); and added automatic live GitHub Release update banner detection for Web & Instant-Open HTML builds.
+
+### v11.00 — *Major Release* (2026-12-03)
+- **v11.00 (Special Edition & PC Capabilities Hub + Whole-App Multi-Language Engine):** Added dedicated Tab 8 Special Capabilities Hub plus Header & Tab 1 Spotlight badges auto-detecting OEM Special Editions and built-in hardware capabilities for any computer — including **Lenovo Aura Edition** (`83HM` / `15ILL9` / `14ILL10` / `ThinkPad X1 Gen 13` / `ThinkPad X9` co-engineered with Intel: Aura Smart Modes [Shield, Attention, Collaboration, Wellness, Power], Tap-to-Share Smart Share [`F11`], VIP Smart Care, 47+ TOPS Copilot+ NPU, Lunar Lake On-Package LPDDR5X-8533 & PureSight Pro + Wi-Fi 7), Lenovo Legion AI Engine+ (`Fn+Q` / `Fn+R` / MUX / Conservation Mode), Microsoft Copilot+ AI PCs, Apple Silicon & Continuity, Microsoft Surface Studio/Pen, Framework Modular, ASUS ROG/ProArt, and Custom Desktop Rigs — complete with unit-specific keyboard shortcuts, Silent Hunter chat support, and filterable Section 8 in the Unified Full-Health Report; and overhauled the 32+ language engine into a reversible Whole-App DOM & Dynamic Phrase Translator that translates the entire application (all 8 tabs, header, slide-over menu, modals, dynamic diagnostic cards, Silent Hunter UI, and exported reports) and restores original English cleanly anytime.
 
 ### v10.00 — *Major Release* (2026-11-30)
 - **v10.00 (Adaptive Gamers Hub, Hz/FPS Booster & Platform Compatibility Engine):** Added dedicated Tab 7 Gamers Hub tailored dynamically to the detected computer: interactive 60Hz -> 120Hz -> 240Hz display frame-latency explainer & 1-click refresh-rate booster, 6 live unit-specific hardware/OS game boosters (AC GPU wattage, Dual-Channel RAM & auto-start launcher diet, Game Mode/HAGS + DLSS/FSR/XeSS/MetalFX, NVMe DirectStorage shader headroom, and 5GHz/6GHz network jitter), filterable 9-platform Recommended Specs vs. Your Computer capability matrix (Steam, Xbox App / PC Game Pass, EA App & Epic Games, Battle.net/Riot/Ubisoft, Cloud Gaming, PSP PPSSPP & Handhelds, Classic Retro ROMs & PS1, PS2 PCSX2 & Dolphin, and PS3 RPCS3 & PCVR), genre graphics presets, Silent Hunter gaming chat support, and filterable Section 7 in the Unified Full-Health Report.

@@ -1,29 +1,29 @@
-# Legion Pulse v10.00 — Universal PC, Laptop & Mac Diagnostic Suite
+# Legion Pulse v12.00 — Universal PC, Laptop & Mac Diagnostic Suite
 
 **Designed by Silent Hunter • Powered by Google Antigravity**
 
-100% offline-first, Read-Only standalone hardware health, driver, OS, firmware, display refresh-rate, and home DIY diagnostic suite for **Apple MacBooks, Mac Desktops, Windows PCs, Laptops, Microsoft Surface 2-in-1s, and Linux**.
+100% offline-first, Read-Only standalone hardware health, driver, OS, firmware, display quality (`720p`–`5K+`) & refresh-rate, Touch Screen status, Audio & Speaker Quality Studio (Dolby / Spatial / Firing Direction + L/R/Bass Sound Test), Special Edition capabilities (Aura Edition / Copilot+ / Legion AI+ / Apple Silicon), 3-tier view modes (**Essential Only • Normal • Advanced**), and home DIY diagnostic suite for **Apple MacBooks, Mac Desktops, Windows PCs, Laptops, Microsoft Surface 2-in-1s, and Linux**.
 
 ---
 
 ## Instant Launch for Mac & Any Device (Zero Tools • Zero Apple Developer Popup!)
 
-- **1-Click Open in Safari / Chrome (No Download Required):** [**https://silenthunter629.github.io/Legion-Pulse/**](https://silenthunter629.github.io/Legion-Pulse/)
-- **Offline Single-File Mac & PC Download (Just Double-Click — Zero Gatekeeper Block):** [**Download Legion-Pulse-v10.00-Instant-Open-Mac-and-PC.html**](https://github.com/SilentHunter629/Legion-Pulse/releases/download/v10.00/Legion-Pulse-v10.00-Instant-Open-Mac-and-PC.html)
+- **1-Click Open in Safari / Chrome / Edge (No Download Required — `v12.00` Live):** [**https://silenthunter629.github.io/Legion-Pulse/**](https://silenthunter629.github.io/Legion-Pulse/)
+- **Offline Single-File Mac & PC Download (Just Double-Click — Zero Gatekeeper Block):** [**Download Legion-Pulse-v12.00-Instant-Open-Mac-and-PC.html**](https://github.com/SilentHunter629/Legion-Pulse/releases/download/v12.00/Legion-Pulse-v12.00-Instant-Open-Mac-and-PC.html)
 
 ---
 
-## All Official Downloads (Latest Release: `v10.00`)
+## All Official Downloads (Latest Release: `v12.00`)
 
 | Platform | Download Link | Notes |
 | :--- | :--- | :--- |
-| **Mac & Universal (Zero-Popup Offline `.html`)** | [**Download Legion-Pulse-v10.00-Instant-Open-Mac-and-PC.html**](https://github.com/SilentHunter629/Legion-Pulse/releases/download/v10.00/Legion-Pulse-v10.00-Instant-Open-Mac-and-PC.html) | **Easiest on macOS!** Double-click in Finder — includes **Silent Hunter** chat assistant (Offline + Online options). |
-| **Simple Offline Edition (Zero-AI `.html`)** | [**Download Legion-Pulse-v10.00-Simple-Offline-No-AI.html**](https://github.com/SilentHunter629/Legion-Pulse/releases/download/v10.00/Legion-Pulse-v10.00-Simple-Offline-No-AI.html) | Pure 100% offline diagnostics with AI Advisor disabled by default. |
-| **Mac & Any Browser (Live Web App)** | [**Open https://silenthunter629.github.io/Legion-Pulse/**](https://silenthunter629.github.io/Legion-Pulse/) | Runs immediately from the link with zero downloads or tools! |
-| **Windows 10 / 11 (`.zip` — Recommended on PC)** | [**Download Legion-Pulse-v10.00-Read-Only-Windows.zip**](https://github.com/SilentHunter629/Legion-Pulse/releases/download/v10.00/Legion-Pulse-v10.00-Read-Only-Windows.zip) | Full native WMI / SMART / WebView2 standalone desktop suite. |
+| **Mac & Universal (Zero-Popup Offline `.html` — `v12.00`)** | [**Download Legion-Pulse-v12.00-Instant-Open-Mac-and-PC.html**](https://github.com/SilentHunter629/Legion-Pulse/releases/download/v12.00/Legion-Pulse-v12.00-Instant-Open-Mac-and-PC.html) | **Latest `v12.00`!** Double-click in Finder or Explorer — includes **Silent Hunter** chat, Audio/Display Studio & 32+ languages. |
+| **Simple Offline Edition (Zero-AI `.html` — `v12.00`)** | [**Download Legion-Pulse-v12.00-Simple-Offline-No-AI.html**](https://github.com/SilentHunter629/Legion-Pulse/releases/download/v12.00/Legion-Pulse-v12.00-Simple-Offline-No-AI.html) | Pure 100% offline `v12.00` diagnostics with AI Advisor disabled by default. |
+| **Mac & Any Browser (Live Web App — `v12.00`)** | [**Open https://silenthunter629.github.io/Legion-Pulse/**](https://silenthunter629.github.io/Legion-Pulse/) | Runs `v12.00` immediately from the link with zero downloads or tools! |
+| **Windows 10 / 11 (`.zip` — Native Desktop)** | [**Download Legion-Pulse-v10.00-Read-Only-Windows.zip**](https://github.com/SilentHunter629/Legion-Pulse/releases/download/v10.00/Legion-Pulse-v10.00-Read-Only-Windows.zip) | Full native WMI / SMART / WebView2 standalone desktop binary (`v10.00` host). |
 | **Windows 10 / 11 (Direct `.exe`)** | [**Download LegionPulse-Latest.exe**](https://github.com/SilentHunter629/Legion-Pulse/releases/download/v10.00/LegionPulse-Latest.exe) | Used automatically by in-app **1-Click Check & Auto-Update**. |
-| **macOS Bundle (Apple Silicon M1–M4)** | [**Download Legion-Pulse-v10.00-macOS-AppleSilicon.zip**](https://github.com/SilentHunter629/Legion-Pulse/releases/download/v10.00/Legion-Pulse-v10.00-macOS-AppleSilicon.zip) | Includes both Instant-Open `.html` (zero popup) + `Legion Pulse.app`. |
-| **macOS Bundle (Intel x64)** | [**Download Legion-Pulse-v10.00-macOS-Intel.zip**](https://github.com/SilentHunter629/Legion-Pulse/releases/download/v10.00/Legion-Pulse-v10.00-macOS-Intel.zip) | Includes both Instant-Open `.html` (zero popup) + `Legion Pulse.app`. |
+| **macOS Bundle (Apple Silicon M1–M4)** | [**Download Legion-Pulse-v10.00-macOS-AppleSilicon.zip**](https://github.com/SilentHunter629/Legion-Pulse/releases/download/v10.00/Legion-Pulse-v10.00-macOS-AppleSilicon.zip) | Includes Instant-Open `.html` + `Legion Pulse.app`. |
+| **macOS Bundle (Intel x64)** | [**Download Legion-Pulse-v10.00-macOS-Intel.zip**](https://github.com/SilentHunter629/Legion-Pulse/releases/download/v10.00/Legion-Pulse-v10.00-macOS-Intel.zip) | Includes Instant-Open `.html` + `Legion Pulse.app`. |
 
 - **Official Releases Page:** [https://github.com/SilentHunter629/Legion-Pulse/releases/latest](https://github.com/SilentHunter629/Legion-Pulse/releases/latest)
 - **Windows Executable SHA-256:** `B0E1309A7CDAAF41C16B1751BDCCCAAB4648375FE320DDC5046AF3606A92B254`
