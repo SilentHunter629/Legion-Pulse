@@ -22269,6 +22269,11 @@ window.LEGION_LOGO_DATA_URI = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAA
     return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
   }
 
+  function isLegionPulseSelfText(str) {
+    if (!str) return false;
+    return /legion[\s\-_]*pulse|lp-(elevated|direct)-scan|lp-(host|manual)-bat/i.test(String(str));
+  }
+
   function loadBrainLocal() {
     try {
       const raw = localStorage.getItem(BRAIN_STORAGE_KEY);
@@ -22294,10 +22299,11 @@ window.LEGION_LOGO_DATA_URI = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAA
     if (Array.isArray(incoming.evolvedRules)) {
       const existingIds = new Set(sentinelState.brain.evolvedRules.map(r => r.id));
       incoming.evolvedRules.forEach(r => {
-        if (r && r.id && !existingIds.has(r.id)) {
-          sentinelState.brain.evolvedRules.push(r);
-          existingIds.add(r.id);
-        }
+        if (!r || !r.id || existingIds.has(r.id)) return;
+        // Auto-purge any legacy self-flagged rules for Legion Pulse or its helper scripts
+        if (isLegionPulseSelfText(`${r.id} ${r.target || ''} ${r.condition || ''}`)) return;
+        sentinelState.brain.evolvedRules.push(r);
+        existingIds.add(r.id);
       });
       if (sentinelState.brain.evolvedRules.length > 60) {
         sentinelState.brain.evolvedRules = sentinelState.brain.evolvedRules.slice(0, 60);
@@ -22693,6 +22699,7 @@ window.LEGION_LOGO_DATA_URI = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAA
     // 2. Synthesize behavioral rules for any unsigned or drop-folder external socket
     extConns.forEach(c => {
       const pname = String(c.processName || 'Unknown');
+      if (c.isTrustedSelf || isLegionPulseSelfText(`${pname} ${c.path || ''}`)) return;
       if (c.isKnownC2 || c.isLolBin || c.isDropPath || !c.isSigned) {
         const id = `RULE-NET-${pname.toUpperCase().replace(/[^A-Z0-9]/g, '')}-${c.remotePort || 0}`;
         if (addOrIncrementEvolvedRule({
@@ -22733,7 +22740,7 @@ window.LEGION_LOGO_DATA_URI = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAA
     // 4. Synthesize rules for Defender exclusions or suspicious startup hooks
     exclusions.forEach(ex => {
       const cleanEx = String(ex || '').trim();
-      if (!cleanEx) return;
+      if (!cleanEx || isLegionPulseSelfText(cleanEx)) return;
       const id = 'RULE-DEF-EXCL-' + cleanEx.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(-18);
       if (addOrIncrementEvolvedRule({
         id,
@@ -22745,7 +22752,7 @@ window.LEGION_LOGO_DATA_URI = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAA
       }, isSim)) added++;
     });
 
-    startups.filter(s => s.risk !== 'clean').forEach(s => {
+    startups.filter(s => s.risk !== 'clean' && !s.isTrustedSelf && !isLegionPulseSelfText(`${s.name || ''} ${s.command || ''} ${s.exePath || ''}`)).forEach(s => {
       const id = 'RULE-PERSIST-' + String(s.name || 'RUN').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 18);
       if (addOrIncrementEvolvedRule({
         id,
@@ -22790,7 +22797,7 @@ window.LEGION_LOGO_DATA_URI = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAA
     const livePriv = Array.isArray(p.livePrivacyStreams) ? p.livePrivacyStreams : [];
     const recentPriv = Array.isArray(p.recentPrivacyAccess24h) ? p.recentPrivacyAccess24h : [];
     const hosts = Array.isArray(p.customHostsEntries) ? p.customHostsEntries : [];
-    const exclusions = Array.isArray(av.exclusions) ? av.exclusions : [];
+    const exclusions = (Array.isArray(av.exclusions) ? av.exclusions : []).filter(e => !isLegionPulseSelfText(e));
 
     let score = 100;
     const findings = [];
@@ -23154,7 +23161,7 @@ window.LEGION_LOGO_DATA_URI = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAA
         badge: isBrowser ? 'Requires Desktop App' : (st === 'healthy' ? 'Integrity Verified ✓' : (st === 'critical' ? 'Imposter Binary!' : `${p.amsiScriptWarnings14d} AMSI Alert(s)`)),
         summary: isBrowser
           ? 'Verifies svchost/lsass/csrss/winlogon file paths and checks Windows PowerShell AMSI Event 4104 warnings in the Desktop App.'
-          : `Imposter System Processes: ${masq.length} • 14-Day PowerShell AMSI Warnings (Event 4104): ${p.amsiScriptWarnings14d || 0}`,
+          : `Imposter System Processes: ${masq.length} • 14-Day PowerShell AMSI Warnings (Event 4104): ${p.amsiScriptWarnings14d || 0}${(p.legionPulseFilteredScriptsCount || 0) > 0 ? ` • Self-Excluded Legion Pulse Scripts: ${p.legionPulseFilteredScriptsCount}` : ''}`,
         guidance: masq.length === 0 ? 'All core Windows system processes are executing from genuine C:\\Windows paths.' : 'Investigate imposter system executable paths immediately.',
         actionCode: 'windows_security',
         actionLabel: 'Open Windows Security'
@@ -23421,7 +23428,7 @@ window.LEGION_LOGO_DATA_URI = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAA
     "$procs = @(Get-Process | Select-Object Id, ProcessName, Path)",
     "$rmm = @($procs | Where-Object { $_.ProcessName -match $rmmRe } | ForEach-Object { @{ processName=$_.ProcessName; pid=$_.Id; toolLabel=$_.ProcessName; path=[string]$_.Path; isSigned=$true; signer='Local Audit' } })",
     "$tcp = @(Get-NetTCPConnection -State Established -ErrorAction SilentlyContinue | Where-Object { $_.RemoteAddress -notmatch '^(127\\.|::1|10\\.|192\\.168\\.|fe80:)' } | Select-Object -First 40)",
-    "$conns = @($tcp | ForEach-Object { $pr = $procs | Where-Object Id -eq $_.OwningProcess | Select-Object -First 1; $pn = if ($pr) { $pr.ProcessName } else { \"PID-$($_.OwningProcess)\" }; $pp = if ($pr) { [string]$pr.Path } else { '' }; $sig = if ($pp -and (Test-Path $pp)) { (Get-AuthenticodeSignature $pp).Status -eq 'Valid' } else { $true }; @{ pid=$_.OwningProcess; processName=$pn; path=$pp; isSigned=[bool]$sig; signer=if($sig){'Signed'}else{'Unsigned'}; localPort=$_.LocalPort; remoteIp=$_.RemoteAddress; remotePort=$_.RemotePort; risk=if(-not $sig){'warn'}else{'clean'}; reason=if(-not $sig){'Unsigned external socket'}else{'Verified socket'} } })",
+    "$conns = @($tcp | ForEach-Object { $pr = $procs | Where-Object Id -eq $_.OwningProcess | Select-Object -First 1; $pn = if ($pr) { $pr.ProcessName } else { \"PID-$($_.OwningProcess)\" }; $pp = if ($pr) { [string]$pr.Path } else { '' }; $isSelf = ($_.OwningProcess -eq $PID) -or ($pn -match 'Legion[\\s\\-_]*Pulse') -or ($pp -match 'Legion[\\s\\-_]*Pulse|lp-(elevated|direct)-scan|lp-(host|manual)-bat'); $sig = if ($isSelf) { $true } elseif ($pp -and (Test-Path $pp)) { (Get-AuthenticodeSignature $pp).Status -eq 'Valid' } else { $true }; @{ pid=$_.OwningProcess; processName=$pn; path=$pp; isSigned=[bool]$sig; signer=if($isSelf){'Trusted Host (Legion Pulse)'}elseif($sig){'Signed'}else{'Unsigned'}; isTrustedSelf=[bool]$isSelf; localPort=$_.LocalPort; remoteIp=$_.RemoteAddress; remotePort=$_.RemotePort; risk=if($isSelf){'clean'}elseif(-not $sig){'warn'}else{'clean'}; reason=if($isSelf){'Legion Pulse diagnostic suite (self-verified trusted helper)'}elseif(-not $sig){'Unsigned external socket'}else{'Verified socket'} } })",
     "$out = [ordered]@{ timestamp=(Get-Date -Format 'yyyy-MM-dd HH:mm:ss'); readOnlyMode=$true; antivirus=@{ avProducts=@('Microsoft Defender'); firewallProducts=@('Windows Firewall'); avEnabled=[bool]($mp.AntivirusEnabled -ne $false); realTimeProtection=[bool]($mp.RealTimeProtectionEnabled -ne $false); tamperProtected=[bool]($mp.IsTamperProtected -ne $false); signatureAgeDays=[int]$mp.AntivirusSignatureAge; signatureVersion=[string]$mp.AntivirusSignatureVersion; exclusions=@($excl); malwareDetections30d=0 }; remoteTools=$rmm; masqueradingProcesses=@(); sensitiveListeners=@(); externalConnections=$conns; startupItems=@(); livePrivacyStreams=@(); customHostsEntries=@() }",
     "$out | ConvertTo-Json -Depth 5 | Set-Clipboard",
     "Write-Host '[OK] Read-Only Security Audit JSON copied to clipboard! Paste into Legion Pulse Tab 9.' -ForegroundColor Green"
