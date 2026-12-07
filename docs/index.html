@@ -641,7 +641,7 @@
               <div id="bootChkModel" class="rounded-lg bg-[#111622] border border-slate-800 px-2.5 py-1.5 text-slate-400 truncate">&#9675; Model &amp; Type</div>
               <div id="bootChkCompute" class="rounded-lg bg-[#111622] border border-slate-800 px-2.5 py-1.5 text-slate-400 truncate">&#9675; CPU / GPU / RAM</div>
               <div id="bootChkPower" class="rounded-lg bg-[#111622] border border-slate-800 px-2.5 py-1.5 text-slate-400 truncate">&#9675; Storage &amp; Power</div>
-              <div id="bootChkTabs" class="rounded-lg bg-[#111622] border border-slate-800 px-2.5 py-1.5 text-slate-400 truncate">&#9675; All 8 Tabs</div>
+              <div id="bootChkTabs" class="rounded-lg bg-[#111622] border border-slate-800 px-2.5 py-1.5 text-slate-400 truncate">&#9675; All 9 Tabs</div>
             </div>
           </div>
         </div>
@@ -668,17 +668,17 @@
         <div>
           <div class="flex flex-wrap items-center gap-2">
             <span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-extrabold uppercase bg-[#10b981]/15 text-[#10b981] border border-[#10b981]/35">
-              ALL 8 TABS UNIFIED &bull; INCL. STRESS, GAMERS &amp; CAPABILITIES
+              ALL 9 TABS UNIFIED &bull; INCL. STRESS, GAMERS, CAPABILITIES &amp; SECURITY AI
             </span>
             <span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-[#00d2ff]/15 text-[#00d2ff] border border-[#00d2ff]/35">
-              v<span class="publish-ver-span">13.02</span> &bull; FILTERABLE
+              v<span class="publish-ver-span">14.00</span> &bull; FILTERABLE
             </span>
           </div>
           <h2 id="fhModalTitle" class="text-xl sm:text-2xl font-black text-white mt-1">
             Unified Full-Health Diagnostic Report
           </h2>
           <p id="fhModalSubtitle" class="text-xs text-slate-400 mt-0.5 leading-relaxed">
-            One comprehensive report across all 8 tabs — uncheck any section below to filter out clutter before saving or printing.
+            One comprehensive report across all 9 tabs — uncheck any section below to filter out clutter before saving or printing.
           </p>
         </div>
         <button onclick="closeFullHealthReportModal()" class="self-start sm:self-auto px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-bold text-white transition">
@@ -743,6 +743,10 @@
           <label class="flex items-start gap-2.5 p-2.5 rounded-xl bg-[#111622] border border-[#00d2ff]/40 cursor-pointer select-none">
             <input id="fhChk_secCapabilities" type="checkbox" checked onchange="toggleFullReportFilterCheckbox('sec6c_capabilities', this.checked)" class="mt-0.5 rounded border-slate-600" />
             <span id="fhLblSecCapabilities" class="font-extrabold text-white leading-snug">8. Special Edition &amp; Capabilities: Aura Edition / Copilot+ NPU / OEM Features &amp; Shortcuts (Tab 8)</span>
+          </label>
+          <label class="flex items-start gap-2.5 p-2.5 rounded-xl bg-[#111622] border border-[#10b981]/50 cursor-pointer select-none sm:col-span-2">
+            <input id="fhChk_secSecurity" type="checkbox" checked onchange="toggleFullReportFilterCheckbox('sec6d_security', this.checked)" class="mt-0.5 rounded border-slate-600" />
+            <span id="fhLblSecSecurity" class="font-extrabold text-[#10b981] leading-snug">9. Autonomous AI Security, Anti-Virus &amp; Anti-Monitoring Sentinel (Read-Only Threat &amp; Remote Access Audit — Tab 9)</span>
           </label>
         </div>
 
@@ -1368,8 +1372,8 @@
         </div>
       </div>
 
-      <!-- Row 3: 8-Tab Navigation -->
-      <nav class="grid grid-cols-2 sm:grid-cols-4 xl:grid-cols-8 gap-1.5 p-1.5 rounded-2xl bg-[#111622] border border-slate-800/90" aria-label="Primary Tabs">
+      <!-- Row 3: 9-Tab Navigation -->
+      <nav class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 xl:grid-cols-9 gap-1.5 p-1.5 rounded-2xl bg-[#111622] border border-slate-800/90" aria-label="Primary Tabs">
         <button id="tabBtn-health" onclick="switchTab('health')" class="flex items-center justify-center gap-1.5 px-2.5 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition bg-[#00d2ff] text-slate-950 shadow-md shadow-[#00d2ff]/20">
           <span>1. Health &amp; Delta</span>
         </button>
@@ -1407,6 +1411,11 @@
           <span>8. Capabilities</span>
           <span id="navCapabilitiesBadge" class="px-1.5 py-0.5 rounded-full text-[10px] font-mono font-extrabold bg-[#00d2ff]/20 text-[#00d2ff]">AURA / AI</span>
         </button>
+
+        <button id="tabBtn-security" onclick="switchTab('security')" class="flex items-center justify-center gap-1.5 px-2.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition text-slate-300 hover:text-white hover:bg-slate-800/70">
+          <span>9. Security AI</span>
+          <span id="navSecurityBadge" class="px-1.5 py-0.5 rounded-full text-[10px] font-mono font-extrabold bg-[#10b981]/20 text-[#10b981]">SHIELD</span>
+        </button>
       </nav>
 
     </div>
@@ -1424,7 +1433,7 @@
       <aside id="appSlideMenuDrawer" class="w-full max-w-md h-full bg-[#111622] border-l border-slate-800 shadow-2xl p-5 sm:p-6 overflow-y-auto space-y-5" onclick="event.stopPropagation()">
         <div class="flex items-center justify-between gap-3 pb-3.5 border-b border-slate-800">
           <div>
-            <span class="text-[10px] font-mono font-extrabold uppercase tracking-wider text-[#00d2ff]">LEGION PULSE v<span class="publish-ver-span">13.02</span></span>
+            <span class="text-[10px] font-mono font-extrabold uppercase tracking-wider text-[#00d2ff]">LEGION PULSE v<span class="publish-ver-span">14.00</span></span>
             <h2 class="text-lg sm:text-xl font-black text-white">Suite Menu &amp; Themes</h2>
           </div>
           <button onclick="closeAppSlideMenu()" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-bold text-white transition">
@@ -1436,7 +1445,7 @@
         <div class="space-y-2">
           <div class="text-[10px] font-mono font-extrabold uppercase tracking-wider text-slate-400">1. Unified Report &amp; Quick Actions</div>
           <button onclick="closeAppSlideMenu(); openFullHealthReportModal()" class="w-full py-3 px-3.5 rounded-2xl bg-[#10b981] hover:bg-emerald-400 text-slate-950 font-black text-xs sm:text-sm shadow-lg shadow-[#10b981]/15 transition flex items-center justify-between">
-            <span>&#128196; Full-Health Report (All 8 Tabs + Filter)</span>
+            <span>&#128196; Full-Health Report (All 9 Tabs + Filter)</span>
             <span class="font-mono text-[11px]">HTML / PDF &rarr;</span>
           </button>
 
@@ -1448,7 +1457,7 @@
           <div class="grid grid-cols-2 gap-2 pt-0.5">
             <button id="headerBackendBtn" onclick="closeAppSlideMenu(); openBackendCenter()" class="py-2.5 px-3 rounded-xl bg-[#090c12] hover:bg-slate-800 border border-slate-700 text-xs font-bold text-slate-200 transition flex items-center justify-center gap-1.5">
               <span id="headerNetDot" class="w-2 h-2 rounded-full bg-slate-400 shrink-0"></span>
-              <span id="headerBackendLabel" class="truncate">Updates &bull; v13.02</span>
+              <span id="headerBackendLabel" class="truncate">Updates &bull; v14.00</span>
             </button>
 
             <button id="headerGithubBtn" onclick="closeAppSlideMenu(); openOfficialGithubDownload()" class="py-2.5 px-3 rounded-xl bg-[#090c12] hover:bg-slate-800 border border-[#00d2ff]/45 text-xs font-extrabold text-[#00d2ff] transition flex items-center justify-center gap-1.5">
@@ -2402,12 +2411,20 @@
       <div id="specialCapabilitiesContainer" class="space-y-6"></div>
     </section>
 
+    <!-- =================================================================== -->
+    <!-- TAB 9: AUTONOMOUS AI ANTI-VIRUS, TROJAN & ANTI-MONITORING SENTINEL   -->
+    <!-- Strictly Read-Only Advisory ("Identify, Inform & Assist Only")       -->
+    <!-- =================================================================== -->
+    <section id="tabPanel-security" class="hidden space-y-6">
+      <div id="securitySentinelContainer" class="space-y-6"></div>
+    </section>
+
   </main>
 
   <footer class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-24 mt-8 border-t border-slate-800/80 text-xs text-slate-400 space-y-3">
     <div class="flex flex-col sm:flex-row items-center justify-between gap-3">
       <div id="footerBrandText">
-        <strong class="text-slate-300">Legion Pulse <span id="footerVersionSpan">v13.02</span> All-In-One Diagnostic Tool</strong> &mdash; Designed by <strong class="text-[#00d2ff]">Silent Hunter</strong> &bull; Powered by <strong class="text-[#ff3b5c]">Google Antigravity</strong>
+        <strong class="text-slate-300">Legion Pulse <span id="footerVersionSpan">v14.00</span> All-In-One Diagnostic Tool</strong> &mdash; Designed by <strong class="text-[#00d2ff]">Silent Hunter</strong> &bull; Powered by <strong class="text-[#ff3b5c]">Google Antigravity</strong>
       </div>
       <div class="flex flex-wrap items-center gap-3">
         <span>100% Offline-First Engine &bull; Windows, Linux &amp; macOS</span>
@@ -2484,10 +2501,17 @@
   <!-- ===================================================================== -->
   <script data-inlined="version-history.js">
 // Auto-generated from version.json
-window.LEGION_APP_VERSION = "13.02";
+window.LEGION_APP_VERSION = "14.00";
 window.LEGION_APP_UPDATED_AT = "2026-12-07";
 window.LEGION_DEFAULT_GITHUB_URL = "https://github.com/SilentHunter629/Legion-Pulse";
 window.LEGION_VERSION_CHANGELOG = [
+  {
+    "version": "14.00",
+    "type": "Major",
+    "date": "2026-12-07",
+    "title": "Tab 9 Autonomous AI Anti-Virus, Trojan & Remote-Monitoring Sentinel (100% Read-Only Advisory)",
+    "summary": "Added dedicated Tab 9 Autonomous AI Security & Anti-Monitoring Sentinel strictly locked to Read-Only Advisory Mode (identifies, informs & assists without ever altering files, processes, or settings): 8-vector native parallel scanner checking Microsoft Defender / Tamper Protection / Stealth Exclusions, active Remote Monitoring & RMM tools (AnyDesk, TeamViewer, RustDesk, ScreenConnect, VNC, RDP/SSH/WinRM), PID-mapped external TCP sockets with Authenticode digital signature & Abuse.ch Feodo C2 IP cross-checking, Startup/Winlogon/IFEO trojan persistence hooks, live Webcam & Microphone active stream spyware monitor, Hosts/Proxy/PAC MITM hijacks, process masquerading & AMSI script warnings, plus a self-learning Autonomous Sentinel Brain that continuously patrols, syncs threat feeds, and synthesizes new behavioral detection rules."
+  },
   {
     "version": "13.02",
     "type": "Minor",
@@ -2714,6 +2738,21 @@ window.LEGION_VERSION_CHANGELOG = [
   }
 ];
 window.LEGION_VERSION_GROUPS = [
+  {
+    "majorNum": 14,
+    "headerVersion": "14.00",
+    "sectionLabel": "Major Release",
+    "dateSpan": "2026-12-07",
+    "anchor": {
+      "version": "14.00",
+      "type": "Major",
+      "date": "2026-12-07",
+      "title": "Tab 9 Autonomous AI Anti-Virus, Trojan & Remote-Monitoring Sentinel (100% Read-Only Advisory)",
+      "summary": "Added dedicated Tab 9 Autonomous AI Security & Anti-Monitoring Sentinel strictly locked to Read-Only Advisory Mode (identifies, informs & assists without ever altering files, processes, or settings): 8-vector native parallel scanner checking Microsoft Defender / Tamper Protection / Stealth Exclusions, active Remote Monitoring & RMM tools (AnyDesk, TeamViewer, RustDesk, ScreenConnect, VNC, RDP/SSH/WinRM), PID-mapped external TCP sockets with Authenticode digital signature & Abuse.ch Feodo C2 IP cross-checking, Startup/Winlogon/IFEO trojan persistence hooks, live Webcam & Microphone active stream spyware monitor, Hosts/Proxy/PAC MITM hijacks, process masquerading & AMSI script warnings, plus a self-learning Autonomous Sentinel Brain that continuously patrols, syncs threat feeds, and synthesizes new behavioral detection rules."
+    },
+    "minorsAsc": [],
+    "minorRangeLabel": ""
+  },
   {
     "majorNum": 13,
     "headerVersion": "13.02",
@@ -7927,7 +7966,7 @@ window.LEGION_LOGO_DATA_URI = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAA
         markPill('bootChkModel', ffLabel);
         markPill('bootChkCompute', `${d.ramTotalGB}GB • ${shortGpu.slice(0, 12)}`);
         markPill('bootChkPower', isDesk ? 'AC Mains ✓' : `${Math.round(d.batteryDesignWh)}Wh ✓`);
-        markPill('bootChkTabs', '8 Tabs Ready');
+        markPill('bootChkTabs', '9 Tabs Ready');
       }
 
       // Nav badge on Tab 2 ("2. OS, Drivers & BIOS")
@@ -9545,7 +9584,7 @@ window.LEGION_LOGO_DATA_URI = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAA
 
     function switchTab(tabKey, scrollUp = false) {
       state.activeTab = tabKey;
-      const tabs = ['health', 'updates', 'bridge', 'history', 'diy', 'stress', 'gamers', 'capabilities'];
+      const tabs = ['health', 'updates', 'bridge', 'history', 'diy', 'stress', 'gamers', 'capabilities', 'security'];
       tabs.forEach(t => {
         const panel = document.getElementById(`tabPanel-${t}`);
         const btn = document.getElementById(`tabBtn-${t}`);
@@ -9598,6 +9637,9 @@ window.LEGION_LOGO_DATA_URI = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAA
       }
       if (window.LegionDeviceShowcase && typeof window.LegionDeviceShowcase.render === 'function') {
         window.LegionDeviceShowcase.render();
+      }
+      if (window.LegionSecuritySentinel && typeof window.LegionSecuritySentinel.render === 'function') {
+        window.LegionSecuritySentinel.render();
       }
       if (window.LegionI18nAndReport && typeof window.LegionI18nAndReport.refreshUi === 'function') {
         window.LegionI18nAndReport.refreshUi();
@@ -13204,7 +13246,8 @@ window.LEGION_LOGO_DATA_URI = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAA
     [/\b(biso|uef|firware|upadte|grafics driver|blue scren|crashing)\b/gi, 'bios driver error'],
     [/\b(keybord|mouse|controler|stick drft|double typing)\b/gi, 'keyboard mouse controller'],
     [/\b(gamming|gameing|emulater|emulaton|steem|fornite|valorent|geforce|framerates|frame rate)\b/gi, 'gaming fps steam emulator'],
-    [/\b(speker|spekers|soundbar|dolbi|atmos|nahmic|touchscren|touch screen|resolutions|4k|2k|1080p|720p)\b/gi, 'speaker audio dolby touchscreen resolution']
+    [/\b(speker|spekers|soundbar|dolbi|atmos|nahmic|touchscren|touch screen|resolutions|4k|2k|1080p|720p)\b/gi, 'speaker audio dolby touchscreen resolution'],
+    [/\b(antivrus|anti virus|viruse|viruses|trojen|trojans|malwear|spywair|montioring|monitored|haked|hacked|rat|keyloger)\b/gi, 'antivirus virus trojan malware spyware monitoring security']
   ];
 
   function normalizeNaturalInput(raw) {
@@ -13248,6 +13291,7 @@ window.LEGION_LOGO_DATA_URI = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAA
     /\b(game|games|gaming|gamer|fps|steam|xbox|game pass|ea app|epic|fortnite|valorant|warzone|cyberpunk|minecraft|psp|ppsspp|rom|roms|emulator|emulation|ps1|ps2|ps3|dolphin|pcsx2|rpcs3|retroarch|cloud gaming|geforce now|luna|dlss|fsr|xess|metalfx|pcvr|vr|can i run)\b/i,
     /\b(aura|aura edition|smart mode|smart modes|smart share|smart care|shield mode|attention mode|wellness mode|collaboration mode|copilot|copilot\+|npu|ai boost|special edition|special capabilit|capabilit|apple intelligence|mux|optimus|fn\+q|fn\+r)\b/i,
     /\b(audio|speaker|speakers|sound|dolby|atmos|nahimic|dts|thx|soundwire|downward|firing|loud|bass|touchscreen|touch|720p|1080p|1440p|2k|2\.8k|4k|5k|resolution|essential|advanced)\b/i,
+    /\b(security|antivirus|anti-virus|defender|firewall|virus|trojan|malware|spyware|ransomware|keylogger|rat|rmm|monitoring|remote access|anydesk|teamviewer|rustdesk|screenconnect|vnc|rdp|ssh|port|socket|c2|feodo|webcam|microphone|hosts|proxy|mitm|sentinel|hacked|spying|suspicious|unsigned)\b/i,
     /\b(pulse|scan|tab|certificate|report|spec sheet|daylight|theme)\b/i
   ];
 
@@ -13338,6 +13382,7 @@ window.LEGION_LOGO_DATA_URI = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAA
         thermals: `In simple terms: computers slow down and spin fans loud when hot air gets trapped. Lifting the back edge slightly on a hard desk, switching power mode to **Balanced**, and blowing dust out of the vents fixes ~85% of heat issues with zero disassembly!`,
         battery: `Think of laptop batteries like phone batteries — heat and staying at 100% on the charger 24/7 age them fastest. Turning on your brand's **80% Charge Limit** when plugged in at a desk keeps the battery healthy for years longer.`,
         gaming: `Short version: plug in AC wall power before launching 3D games, set your screen to its highest **Hz** (120Hz+ cuts frame lag in half vs 60Hz!), and turn on **DLSS / FSR / XeSS / MetalFX** in game settings for a free +30% FPS boost.`,
+        security: `In plain English: **Tab 9 (Security AI)** checks if anyone is remotely watching your screen/mic/camera, if any unsigned or Temp-folder app is secretly talking to the internet, or if a trojan turned off antivirus or added hidden exclusions — and tells **you** step-by-step how to shut it down safely without modifying anything automatically!`,
         overview: `No problem at all! Tell me in plain words what your **${ctx.cleanUnitName}** is doing — like *"feeling slow"*, *"getting hot"*, *"what games can I run"*, or *"want more storage"* — and I'll walk you through it step by step.`
       };
       return {
@@ -13365,6 +13410,7 @@ window.LEGION_LOGO_DATA_URI = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAA
     let detectedTopic = '';
     if (/\b(tool|tools|screwdriver|screw|phillips|torx|pentalobe|spudger|pry|esd|open|paste|ptm7950)\b/.test(norm)) detectedTopic = 'tools';
     else if (/\b(audio|speaker|speakers|dolby|atmos|nahimic|dts|thx|soundwire|downward|firing|bass|sound quality|touchscreen|touch screen|touch|720p|1080p|2k|2\.8k|4k|5k|display quality|resolution)\b/.test(norm)) detectedTopic = 'audio_display';
+    else if (/\b(security|antivirus|anti-virus|defender|firewall|virus|trojan|malware|spyware|ransomware|keylogger|rat|rmm|monitoring|remote access|anydesk|teamviewer|rustdesk|screenconnect|vnc|rdp|c2|feodo|webcam|microphone|hosts|proxy|mitm|sentinel|hacked|spying|suspicious|unsigned)\b/.test(norm)) detectedTopic = 'security';
     else if (/\b(aura|aura edition|smart mode|smart modes|smart share|smart care|shield mode|attention mode|wellness mode|collaboration mode|copilot|copilot\+|npu|ai boost|special edition|capabilit|apple intelligence|fn\+q|fn\+r)\b/.test(norm)) detectedTopic = 'capabilities';
     else if (/\b(game|games|gaming|gamer|fps|steam|xbox|game pass|ea app|epic|fortnite|valorant|warzone|cyberpunk|minecraft|psp|ppsspp|rom|roms|emulator|emulation|ps1|ps2|ps3|dolphin|pcsx2|rpcs3|retroarch|cloud gaming|geforce now|luna|dlss|fsr|xess|metalfx|pcvr|can i run)\b/.test(norm)) detectedTopic = 'gaming';
     else if (/\b(ram|memory|ddr4|ddr5|lpddr|dimm|dual-?channel|single-?channel)\b/.test(norm)) detectedTopic = 'ram';
@@ -13383,6 +13429,33 @@ window.LEGION_LOGO_DATA_URI = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAA
     }
 
     advisorState.lastTopic = detectedTopic;
+
+    // 0. Security, Anti-Virus, Trojans & Remote Monitoring (Tab 9 Read-Only Sentinel)
+    if (detectedTopic === 'security') {
+      const secSnap = (window.LegionSecuritySentinel && typeof window.LegionSecuritySentinel.getReportSnapshot === 'function')
+        ? window.LegionSecuritySentinel.getReportSnapshot()
+        : null;
+      const scoreTxt = secSnap ? `**${secSnap.score}/100 (${secSnap.verdictLabel})**` : 'ready on **Tab 9 (9. Security AI)**';
+      const flagSummary = (secSnap && secSnap.findings && secSnap.findings.length > 0)
+        ? `\n\nRight now Tab 9 flagged **${secSnap.findings.length} item(s)**: ${secSnap.findings.slice(0, 3).map(f => `**${f.title}** (${f.evidence})`).join(' • ')}.`
+        : (secSnap ? `\n\nYour latest 8-vector audit shows **0 unauthorized remote-monitoring tools**, **0 known Feodo C2 connections**, and **${secSnap.externalCount} inspected external connection(s)** across **${secSnap.totalRules} active AI + signature rules**.` : '');
+      return {
+        topic: 'security',
+        replyText: `**Silent Hunter Sentinel** runs in strict **100% Read-Only Advisory Mode** on your **${ctx.cleanUnitName}** — Security Posture is ${scoreTxt}.${flagSummary}\n\nSentinel never kills processes or deletes files behind your back; instead, here is the safe manual checklist if you ever suspect remote monitoring or a trojan:`,
+        steps: [
+          '1. Isolate Immediately if Unauthorized: Unplug Ethernet / turn off Wi-Fi first if you see an active remote-control tool (AnyDesk, TeamViewer, RustDesk, ScreenConnect, VNC) or unknown outbound connection you did not start.',
+          '2. Verify & Remove Remote Access Tools: Open Official Windows Settings -> Installed Apps (or Tab 9\'s 1-click button) and uninstall any remote support tool someone asked you to install.',
+          '3. Check Defender Exclusions & Run Offline Scan: Open Windows Security -> Virus & Threat Protection -> Scan Options -> Microsoft Defender Offline Scan (reboots outside Windows to remove stubborn rootkits/trojans), and remove any suspicious C:\\ or AppData exclusions.',
+          '4. Rotate Passwords from a Separate Clean Device: If an unsigned Temp/AppData process or rogue proxy was detected, change email & banking passwords from your phone on cellular data and enable 2FA.'
+        ],
+        partsAndTools: ['Open Tab 9 (9. Security AI) anytime to inspect every active external IP:Port, digital signature, live mic/webcam accessor, and auto-evolved AI behavioral rules.'],
+        officialSources: [
+          { label: 'Microsoft Defender Offline Scan Guide (Official)', url: 'https://support.microsoft.com/en-us/windows/help-protect-my-pc-with-microsoft-defender-offline-9306d528-64bf-4668-5b80-ff533f183d6c' },
+          ...vendorLinks
+        ],
+        unofficialOption: null
+      };
+    }
 
     // 1. Active Scan Errors / "Fix my issues"
     if (detectedTopic === 'errors') {
@@ -19954,6 +20027,7 @@ window.LEGION_LOGO_DATA_URI = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAA
       sec6_diy_parts: true,
       sec6b_gamers: true,
       sec6c_capabilities: true,
+      sec6d_security: true,
       sec7_app_changelog: false,
       onlyFlagged: false
     }
@@ -20217,6 +20291,28 @@ window.LEGION_LOGO_DATA_URI = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAA
     setTxt('fhLblSec6', t('sec6'));
     setTxt('fhLblSecGamers', t('secGamers'));
     setTxt('fhLblSecCapabilities', t('secCapabilities'));
+    const sec9Map = {
+      en: '9. Autonomous AI Security, Anti-Virus & Anti-Monitoring Sentinel (Read-Only Threat Audit — Tab 9)',
+      es: '9. Centinela IA Autónomo Antivirus, Antitroyanos y Antimonitoreo Remoto (Solo Lectura — Pestaña 9)',
+      fr: '9. Sentinelle IA Autonome Antivirus, Anti-Cheval de Troie et Anti-Surveillance (Onglet 9)',
+      de: '9. Autonomer KI-Antivirus-, Trojaner- & Fernüberwachungs-Wächter (Schreibgeschützt — Tab 9)',
+      pt: '9. Sentinela IA Autônomo Antivírus, Anti-Trojan e Anti-Monitoramento Remoto (Aba 9)',
+      it: '9. Sentinella IA Autonoma Antivirus, Anti-Trojan e Anti-Monitoraggio Remoto (Scheda 9)',
+      ja: '9. 自律型AIアンチウイルス・トロイの木馬・遠隔監視検知センチネル（読み取り専用 — タブ9）',
+      ko: '9. 자율 AI 안티바이러스, 트로이목마 및 원격 감시 탐지 센티넬 (읽기 전용 — 탭 9)',
+      zh: '9. 自主AI反病毒、木马与远程监控检测哨兵（只读咨询模式 — 标签9）'
+    };
+    const tab9Map = {
+      en: '9. Security AI', es: '9. Seguridad IA', fr: '9. Sécurité IA', de: '9. Sicherheits-KI',
+      pt: '9. Segurança IA', it: '9. Sicurezza IA', ja: '9. セキュリティAI', ko: '9. 보안 AI', zh: '9. 安全AI'
+    };
+    const curDk = mapTagToDictKey(getEffectiveLocaleTag());
+    setTxt('fhLblSecSecurity', sec9Map[curDk] || sec9Map.en);
+    const t9Btn = document.getElementById('tabBtn-security');
+    if (t9Btn) {
+      const t9Span = t9Btn.querySelector('span');
+      if (t9Span) t9Span.textContent = tab9Map[curDk] || tab9Map.en;
+    }
     setTxt('fhLblSecAppendix', t('secAppendix'));
     setTxt('fhLblOnlyFlagged', t('onlyFlaggedLbl'));
     setTxt('fhGenerateBtnLabel', t('generateReportBtn'));
@@ -20231,6 +20327,7 @@ window.LEGION_LOGO_DATA_URI = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAA
       ['fhChk_sec6', 'sec6_diy_parts'],
       ['fhChk_secGamers', 'sec6b_gamers'],
       ['fhChk_secCapabilities', 'sec6c_capabilities'],
+      ['fhChk_secSecurity', 'sec6d_security'],
       ['fhChk_sec7', 'sec7_app_changelog'],
       ['fhChk_onlyFlagged', 'onlyFlagged']
     ];
@@ -20277,6 +20374,7 @@ window.LEGION_LOGO_DATA_URI = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAA
       langState.filters.sec6_diy_parts = true;
       langState.filters.sec6b_gamers = true;
       langState.filters.sec6c_capabilities = true;
+      langState.filters.sec6d_security = true;
       langState.filters.sec7_app_changelog = false;
       langState.filters.onlyFlagged = false;
     } else if (presetKey === 'compact') {
@@ -20288,6 +20386,7 @@ window.LEGION_LOGO_DATA_URI = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAA
       langState.filters.sec6_diy_parts = false;
       langState.filters.sec6b_gamers = true;
       langState.filters.sec6c_capabilities = true;
+      langState.filters.sec6d_security = true;
       langState.filters.sec7_app_changelog = false;
       langState.filters.onlyFlagged = false;
     } else if (presetKey === 'issues') {
@@ -20299,6 +20398,7 @@ window.LEGION_LOGO_DATA_URI = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAA
       langState.filters.sec6_diy_parts = true;
       langState.filters.sec6b_gamers = false;
       langState.filters.sec6c_capabilities = false;
+      langState.filters.sec6d_security = true;
       langState.filters.sec7_app_changelog = false;
       langState.filters.onlyFlagged = true;
     }
@@ -20830,6 +20930,42 @@ window.LEGION_LOGO_DATA_URI = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAA
       </table>
     ` : `<div class="muted">Capabilities Hub ready on Tab 8.</div>`;
 
+    const secRep = (window.LegionSecuritySentinel && typeof window.LegionSecuritySentinel.getReportSnapshot === 'function')
+      ? window.LegionSecuritySentinel.getReportSnapshot()
+      : null;
+    const secSecurityHtml = secRep ? `
+      <div class="info-strip" style="margin-bottom:10px;">
+        <strong>Advisory-Only Lock:</strong> Read-Only Identification &amp; Guidance (Zero Automatic System Modification) &bull;
+        <strong>Security Score:</strong> <code>${esc(String(secRep.score))}/100 (${esc(secRep.verdictLabel)})</code> &bull;
+        <strong>Autonomous Rules:</strong> ${esc(String(secRep.totalRules))} (${esc(String(secRep.evolvedRulesCount))} Self-Learned) &bull;
+        <strong>Patrol Mode:</strong> ${esc(secRep.patrolLabel)}
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:28%;">Security / Anti-Spy Vector</th>
+            <th style="width:54%;">Read-Only Telemetry &amp; Advisory Guidance</th>
+            <th style="width:18%;text-align:right;">Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${(secRep.vectors || []).map(v => `
+            <tr data-healthy-row="${v.status === 'healthy' ? '1' : '0'}">
+              <td>
+                <div style="font-weight:800;color:#0f172a;">${esc(v.title)}</div>
+                <div class="muted">${esc(v.category)}</div>
+              </td>
+              <td>
+                <div class="mono">${esc(v.summary)}</div>
+                ${v.guidance ? `<div style="margin-top:4px;font-size:11px;color:#0369a1;"><strong>Assist:</strong> ${esc(v.guidance)}</div>` : ''}
+              </td>
+              <td style="text-align:right;white-space:nowrap;">${buildStatusBadgeHtml(v.status === 'critical' ? 'fail' : v.status, false)}</td>
+            </tr>
+          `).join('')}
+        </tbody>
+      </table>
+    ` : `<div class="muted">Security &amp; Anti-Monitoring Sentinel ready on Tab 9.</div>`;
+
     // ------------------------------------------------------------------------
     // OPTIONAL APPENDIX: APP RELEASE CHANGELOG (Off by Default!)
     // ------------------------------------------------------------------------
@@ -20918,6 +21054,7 @@ window.LEGION_LOGO_DATA_URI = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAA
       <label><input type="checkbox" ${flt.sec6_diy_parts ? 'checked' : ''} onchange="toggleSec('sec6', this.checked)" /> 6. DIY Parts &amp; Tools</label>
       <label><input type="checkbox" ${flt.sec6b_gamers ? 'checked' : ''} onchange="toggleSec('secGamers', this.checked)" /> 7. Gamers Hub &amp; Platforms</label>
       <label><input type="checkbox" ${flt.sec6c_capabilities !== false ? 'checked' : ''} onchange="toggleSec('secCapabilities', this.checked)" /> 8. Special Edition &amp; Capabilities</label>
+      <label><input type="checkbox" ${flt.sec6d_security !== false ? 'checked' : ''} onchange="toggleSec('secSecurity', this.checked)" /> 9. Security &amp; Anti-Monitoring AI</label>
       <label><input type="checkbox" ${flt.sec7_app_changelog ? 'checked' : ''} onchange="toggleSec('sec7', this.checked)" /> App Changelog</label>
       <label style="color:#fcd34d;font-weight:700;"><input type="checkbox" ${flt.onlyFlagged ? 'checked' : ''} onchange="document.body.classList.toggle('only-flagged', this.checked)" /> Warnings / Issues Only</label>
     </div>
@@ -21008,6 +21145,11 @@ window.LEGION_LOGO_DATA_URI = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAA
     <section id="secCapabilities" class="sec-block ${flt.sec6c_capabilities !== false ? '' : 'hidden-sec'}">
       <div class="sec-head">${esc(t('secCapabilities'))}</div>
       ${secCapabilitiesHtml}
+    </section>
+
+    <section id="secSecurity" class="sec-block ${flt.sec6d_security !== false ? '' : 'hidden-sec'}">
+      <div class="sec-head">9. Autonomous AI Security, Anti-Virus &amp; Remote-Monitoring Audit (Read-Only Advisory &mdash; Tab 9)</div>
+      ${secSecurityHtml}
     </section>
 
     <section id="sec7" class="sec-block ${flt.sec7_app_changelog ? '' : 'hidden-sec'}">
@@ -21431,8 +21573,10 @@ window.LEGION_LOGO_DATA_URI = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAA
     if (postHost({ type: 'openSystemAction', action: actionCode, param: param || '' })) {
       return;
     }
-    if (actionCode === 'startup_apps' || actionCode === 'power_settings' || actionCode === 'network_settings') {
-      showToast('Launching OS System Settings requires the standalone desktop application.', 'info');
+    if (actionCode === 'startup_apps' || actionCode === 'power_settings' || actionCode === 'network_settings' ||
+        actionCode === 'windows_security' || actionCode === 'firewall_settings' || actionCode === 'installed_apps' ||
+        actionCode === 'privacy_mic' || actionCode === 'privacy_webcam' || actionCode === 'proxy_settings' || actionCode === 'remote_desktop_settings') {
+      showToast('Opening OS Security & Privacy Settings requires the standalone desktop application.', 'info');
       return;
     }
     // Browser preview fallback
@@ -21873,6 +22017,9 @@ window.LEGION_LOGO_DATA_URI = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAA
       if (window.LegionMenuAndThemes && typeof window.LegionMenuAndThemes.hydrateFromHost === 'function') {
         window.LegionMenuAndThemes.hydrateFromHost(msg.uiPreferences || null);
       }
+      if (window.LegionSecuritySentinel && typeof window.LegionSecuritySentinel.hydrateBrainFromHost === 'function') {
+        window.LegionSecuritySentinel.hydrateBrainFromHost(msg.securityBrain || null);
+      }
       syncHistoryDropdowns();
       renderEverything(false);
 
@@ -22007,6 +22154,10 @@ window.LEGION_LOGO_DATA_URI = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAA
             : 'text-[11px] font-mono font-semibold text-amber-300';
         }
       }
+    } else if (msg.type === 'securityAuditResult') {
+      if (window.LegionSecuritySentinel && typeof window.LegionSecuritySentinel.onNativeSecurityResult === 'function') {
+        window.LegionSecuritySentinel.onNativeSecurityResult(msg);
+      }
     } else if (window.LegionSuiteV5 && typeof window.LegionSuiteV5.onHostMessage === 'function' && window.LegionSuiteV5.onHostMessage(msg)) {
       // Handled by v5.00 Suite Extension Module
     } else if (msg.type === 'toast') {
@@ -22052,10 +22203,1731 @@ window.LEGION_LOGO_DATA_URI = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAA
     },
     onBrowserConnectivityChanged: function (online) {
       postHost({ type: 'browserOnlineHint', online: Boolean(online) });
+    },
+    runSecurityAuditScan: function (reason, syncThreatFeed) {
+      return postHost({ type: 'runSecurityAuditScan', reason: reason || 'manual', syncThreatFeed: Boolean(syncThreatFeed) });
+    },
+    saveSecurityBrain: function (brainObj) {
+      return postHost({ type: 'saveSecurityBrain', brain: brainObj });
     }
   };
 })();
 
+</script>
+  <script data-inlined="security-sentinel-ai.js">
+// ============================================================================
+// LEGION PULSE v14.00 — TAB 9: AUTONOMOUS AI ANTI-VIRUS, TROJAN &
+// REMOTE-MONITORING SENTINEL (STRICTLY 100% READ-ONLY ADVISORY MODE)
+// "IDENTIFY, INFORM & ASSIST ONLY — NEVER TAKES AUTOMATIC DESTRUCTIVE ACTION"
+// ============================================================================
+(function () {
+  const BRAIN_STORAGE_KEY = 'legion_pulse_v14_security_sentinel_brain';
+  const BUILTIN_SIGNATURE_COUNT = 134;
+  const BUILTIN_RULE_VERSION = '2026.12.07-v14.00';
+
+  const sentinelState = {
+    scanning: false,
+    synthesizingAi: false,
+    simulationMode: 'live_real', // 'live_real' | 'sim_remote_spy' | 'sim_trojan_c2'
+    connFilter: 'all', // 'all' | 'flagged'
+    lastAuditPayload: null,
+    lastEvaluated: null,
+    nextPatrolAtMs: 0,
+    patrolTimerId: null,
+    countdownTimerId: null,
+    brain: {
+      ruleEngineVersion: BUILTIN_RULE_VERSION,
+      patrolIntervalSec: 300, // 300s (5 min) autonomous continuous watch by default; 0 = paused
+      autoEvolveEnabled: true,
+      autoSyncFeedEnabled: true,
+      patrolCount: 0,
+      lastPatrolAt: '',
+      lastFeedSyncAt: '',
+      c2FeedIpCount: 0,
+      baseline: null, // Learned clean baseline { capturedAt, signedProcesses:[], startupNames:[], openPorts:[] }
+      evolvedRules: [], // Self-generated behavioral detection rules [{ id, createdAt, source, severity, target, condition, explanation, hits }]
+      aiBriefing: '',
+      aiEngineUsed: 'Built-In Autonomous Behavioral AI'
+    }
+  };
+
+  function escHtml(s) {
+    return String(s ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function escAttr(s) {
+    return String(s ?? '').replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/"/g, '&quot;');
+  }
+
+  function nowIsoStamp() {
+    const d = new Date();
+    const pad = n => String(n).padStart(2, '0');
+    return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+  }
+
+  function loadBrainLocal() {
+    try {
+      const raw = localStorage.getItem(BRAIN_STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === 'object') {
+          mergeBrainObject(parsed);
+        }
+      }
+    } catch (_) {}
+  }
+
+  function mergeBrainObject(incoming) {
+    if (!incoming || typeof incoming !== 'object') return;
+    if (typeof incoming.patrolIntervalSec === 'number') sentinelState.brain.patrolIntervalSec = incoming.patrolIntervalSec;
+    if (typeof incoming.autoEvolveEnabled === 'boolean') sentinelState.brain.autoEvolveEnabled = incoming.autoEvolveEnabled;
+    if (typeof incoming.autoSyncFeedEnabled === 'boolean') sentinelState.brain.autoSyncFeedEnabled = incoming.autoSyncFeedEnabled;
+    if (typeof incoming.patrolCount === 'number') sentinelState.brain.patrolCount = Math.max(sentinelState.brain.patrolCount, incoming.patrolCount);
+    if (incoming.lastPatrolAt) sentinelState.brain.lastPatrolAt = String(incoming.lastPatrolAt);
+    if (incoming.lastFeedSyncAt) sentinelState.brain.lastFeedSyncAt = String(incoming.lastFeedSyncAt);
+    if (typeof incoming.c2FeedIpCount === 'number') sentinelState.brain.c2FeedIpCount = Math.max(sentinelState.brain.c2FeedIpCount, incoming.c2FeedIpCount);
+    if (incoming.baseline && typeof incoming.baseline === 'object') sentinelState.brain.baseline = incoming.baseline;
+    if (Array.isArray(incoming.evolvedRules)) {
+      const existingIds = new Set(sentinelState.brain.evolvedRules.map(r => r.id));
+      incoming.evolvedRules.forEach(r => {
+        if (r && r.id && !existingIds.has(r.id)) {
+          sentinelState.brain.evolvedRules.push(r);
+          existingIds.add(r.id);
+        }
+      });
+      if (sentinelState.brain.evolvedRules.length > 60) {
+        sentinelState.brain.evolvedRules = sentinelState.brain.evolvedRules.slice(0, 60);
+      }
+    }
+    if (incoming.aiBriefing) sentinelState.brain.aiBriefing = String(incoming.aiBriefing);
+    if (incoming.aiEngineUsed) sentinelState.brain.aiEngineUsed = String(incoming.aiEngineUsed);
+  }
+
+  function persistBrain() {
+    sentinelState.brain.ruleEngineVersion = BUILTIN_RULE_VERSION;
+    try {
+      localStorage.setItem(BRAIN_STORAGE_KEY, JSON.stringify(sentinelState.brain));
+    } catch (_) {}
+    if (window.LegionDesktop && typeof window.LegionDesktop.saveSecurityBrain === 'function' && window.LegionDesktop.isNative) {
+      window.LegionDesktop.saveSecurityBrain(sentinelState.brain);
+    }
+  }
+
+  // ==========================================================================
+  // 1. SIMULATED THREAT PAYLOADS (Safe Read-Only Demonstrations + Browser Fallback)
+  // ==========================================================================
+  function buildBrowserFallbackPayload() {
+    const isNative = Boolean(window.LegionDesktop && window.LegionDesktop.isNative);
+    return {
+      timestamp: nowIsoStamp(),
+      scanDurationMs: 18,
+      reason: isNative ? 'awaiting_native' : 'browser_sandbox',
+      isBrowserSandbox: !isNative,
+      readOnlyMode: true,
+      c2FeedIpCount: sentinelState.brain.c2FeedIpCount || 0,
+      c2FeedSyncedAt: sentinelState.brain.lastFeedSyncAt || '',
+      antivirus: {
+        avProducts: isNative ? ['Scanning Windows Security Center...'] : ['OS-Sandboxed in Browser (Use Standalone App or Read-Only Script Below)'],
+        firewallProducts: isNative ? ['Windows Firewall'] : ['Browser Sandbox'],
+        avEnabled: true,
+        realTimeProtection: true,
+        behaviorMonitor: true,
+        tamperProtected: true,
+        signatureAgeDays: 0,
+        signatureVersion: isNative ? 'Checking...' : 'Browser Session',
+        exclusions: [],
+        malwareDetections30d: 0,
+        rtpDisabledEvents30d: 0,
+        configChangeEvents30d: 0
+      },
+      remoteTools: [],
+      masqueradingProcesses: [],
+      sensitiveListeners: [],
+      externalConnections: [],
+      rdpInboundEnabled: false,
+      recentRdpAuthAttempts7d: 0,
+      startupItems: [],
+      winlogonTamper: '',
+      ifeoHijacks: [],
+      livePrivacyStreams: [],
+      recentPrivacyAccess24h: [],
+      customHostsEntries: [],
+      suspiciousHostsHijack: false,
+      proxyEnabled: false,
+      proxyServer: '',
+      autoConfigUrl: '',
+      amsiScriptWarnings14d: 0
+    };
+  }
+
+  function buildSimulatedPayload(simKey) {
+    if (simKey === 'sim_remote_spy') {
+      return {
+        timestamp: nowIsoStamp(),
+        scanDurationMs: 42,
+        reason: 'simulation',
+        isSimulation: true,
+        simulationTitle: 'Simulation: Unauthorized Remote Monitoring + Open Direct Listener + Live Microphone',
+        readOnlyMode: true,
+        c2FeedIpCount: Math.max(412, sentinelState.brain.c2FeedIpCount || 412),
+        c2FeedSyncedAt: nowIsoStamp(),
+        antivirus: {
+          avProducts: ['Microsoft Defender Antivirus (Active)'],
+          firewallProducts: ['Windows Defender Firewall'],
+          avEnabled: true,
+          realTimeProtection: true,
+          behaviorMonitor: true,
+          tamperProtected: true,
+          signatureAgeDays: 1,
+          signatureVersion: '1.421.890.0',
+          exclusions: [],
+          malwareDetections30d: 0,
+          rtpDisabledEvents30d: 0,
+          configChangeEvents30d: 0
+        },
+        remoteTools: [
+          {
+            processName: 'AnyDesk',
+            pid: 9412,
+            toolLabel: 'AnyDesk Remote Desktop',
+            path: 'C:\\Users\\Public\\Downloads\\AnyDesk.exe',
+            isSigned: true,
+            signer: 'philandro Software GmbH'
+          },
+          {
+            processName: 'ScreenConnect.ClientService',
+            pid: 5180,
+            toolLabel: 'ConnectWise ScreenConnect RMM',
+            path: 'C:\\ProgramData\\ScreenConnect Client\\ScreenConnect.ClientService.exe',
+            isSigned: true,
+            signer: 'ConnectWise, LLC'
+          }
+        ],
+        masqueradingProcesses: [],
+        sensitiveListeners: [
+          {
+            port: 7070,
+            label: 'AnyDesk Direct Listener (7070)',
+            bindAddress: '0.0.0.0',
+            pid: 9412,
+            processName: 'AnyDesk',
+            path: 'C:\\Users\\Public\\Downloads\\AnyDesk.exe',
+            isSigned: true,
+            signer: 'philandro Software GmbH',
+            isHighRiskRatPort: false
+          },
+          {
+            port: 3389,
+            label: 'Windows Remote Desktop RDP (3389)',
+            bindAddress: '0.0.0.0',
+            pid: 1488,
+            processName: 'svchost',
+            path: 'C:\\Windows\\System32\\svchost.exe',
+            isSigned: true,
+            signer: 'Windows OS Catalog',
+            isHighRiskRatPort: false
+          }
+        ],
+        externalConnections: [
+          {
+            pid: 9412,
+            processName: 'AnyDesk',
+            path: 'C:\\Users\\Public\\Downloads\\AnyDesk.exe',
+            isSigned: true,
+            signer: 'philandro Software GmbH',
+            localPort: 54219,
+            remoteIp: '185.189.114.22',
+            remotePort: 443,
+            isLanRemote: false,
+            isLolBin: false,
+            isDropPath: true,
+            isKnownC2: false,
+            risk: 'warn',
+            reason: 'Executable in user-writable Public folder holding active remote relay connection'
+          },
+          {
+            pid: 5180,
+            processName: 'ScreenConnect.ClientService',
+            path: 'C:\\ProgramData\\ScreenConnect Client\\ScreenConnect.ClientService.exe',
+            isSigned: true,
+            signer: 'ConnectWise, LLC',
+            localPort: 54288,
+            remoteIp: '198.51.100.74',
+            remotePort: 8041,
+            isLanRemote: false,
+            isLolBin: false,
+            isDropPath: false,
+            isKnownC2: false,
+            risk: 'warn',
+            reason: 'Persistent background RMM remote-control tunnel active on port 8041'
+          }
+        ],
+        rdpInboundEnabled: true,
+        recentRdpAuthAttempts7d: 4,
+        startupItems: [
+          {
+            name: 'ScreenConnectAutoJoin',
+            location: 'HKCU Run',
+            command: '"C:\\ProgramData\\ScreenConnect Client\\ScreenConnect.ClientService.exe" --silent',
+            exePath: 'C:\\ProgramData\\ScreenConnect Client\\ScreenConnect.ClientService.exe',
+            isSigned: true,
+            signer: 'ConnectWise, LLC',
+            risk: 'warn',
+            note: 'Remote management agent configured to launch silently at login'
+          }
+        ],
+        winlogonTamper: '',
+        ifeoHijacks: [],
+        livePrivacyStreams: [
+          {
+            device: 'Microphone',
+            appName: 'AnyDesk.exe',
+            fullPath: 'C:\\Users\\Public\\Downloads\\AnyDesk.exe',
+            startedAt: nowIsoStamp()
+          }
+        ],
+        recentPrivacyAccess24h: [],
+        customHostsEntries: [],
+        suspiciousHostsHijack: false,
+        proxyEnabled: false,
+        proxyServer: '',
+        autoConfigUrl: '',
+        amsiScriptWarnings14d: 0
+      };
+    }
+
+    // sim_trojan_c2
+    return {
+      timestamp: nowIsoStamp(),
+      scanDurationMs: 49,
+      reason: 'simulation',
+      isSimulation: true,
+      simulationTitle: 'Simulation: Active Trojan C2 Implant + Defender Stealth Exclusion + Masquerading svchost + MITM Proxy',
+      readOnlyMode: true,
+      c2FeedIpCount: Math.max(412, sentinelState.brain.c2FeedIpCount || 412),
+      c2FeedSyncedAt: nowIsoStamp(),
+      antivirus: {
+        avProducts: ['Microsoft Defender Antivirus (Disabled)'],
+        firewallProducts: ['Windows Defender Firewall'],
+        avEnabled: false,
+        realTimeProtection: false,
+        behaviorMonitor: false,
+        tamperProtected: false,
+        signatureAgeDays: 19,
+        signatureVersion: '1.419.102.0',
+        exclusions: ['C:\\Users\\Public', 'C:\\Users\\AppData\\Local\\Temp', 'svchost_updater.exe'],
+        malwareDetections30d: 2,
+        rtpDisabledEvents30d: 1,
+        configChangeEvents30d: 3
+      },
+      remoteTools: [],
+      masqueradingProcesses: [
+        {
+          processName: 'svchost',
+          pid: 11204,
+          path: 'C:\\Users\\Public\\Music\\svchost.exe',
+          isSigned: false,
+          signer: 'Unsigned'
+        }
+      ],
+      sensitiveListeners: [
+        {
+          port: 4444,
+          label: 'Metasploit / Reverse Shell Port (4444)',
+          bindAddress: '0.0.0.0',
+          pid: 11204,
+          processName: 'svchost',
+          path: 'C:\\Users\\Public\\Music\\svchost.exe',
+          isSigned: false,
+          signer: 'Unsigned',
+          isHighRiskRatPort: true
+        }
+      ],
+      externalConnections: [
+        {
+          pid: 11204,
+          processName: 'svchost',
+          path: 'C:\\Users\\Public\\Music\\svchost.exe',
+          isSigned: false,
+          signer: 'Unsigned',
+          localPort: 61302,
+          remoteIp: '203.0.113.199',
+          remotePort: 4444,
+          isLanRemote: false,
+          isLolBin: false,
+          isDropPath: true,
+          isKnownC2: true,
+          risk: 'critical',
+          reason: 'Remote IP matches Abuse.ch Feodo active Botnet / Trojan C2 blocklist!'
+        },
+        {
+          pid: 8820,
+          processName: 'powershell',
+          path: 'C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe',
+          isSigned: true,
+          signer: 'Windows OS Catalog',
+          localPort: 61345,
+          remoteIp: '198.51.100.221',
+          remotePort: 8443,
+          isLanRemote: false,
+          isLolBin: true,
+          isDropPath: false,
+          isKnownC2: false,
+          risk: 'critical',
+          reason: 'System scripting/LOLBin tool (powershell) holding live outbound connection!'
+        }
+      ],
+      rdpInboundEnabled: false,
+      recentRdpAuthAttempts7d: 0,
+      startupItems: [
+        {
+          name: 'WindowsAudioHelper',
+          location: 'HKCU Run',
+          command: 'powershell.exe -NoP -W Hidden -EncodedCommand SQBFAFgAIAAoAE4AZQB3AC0ATwBiAGoAZQBjAHQA...',
+          exePath: 'powershell.exe',
+          isSigned: false,
+          signer: 'Unsigned',
+          risk: 'critical',
+          note: 'Obfuscated / script-runner command in auto-start registry!'
+        }
+      ],
+      winlogonTamper: '',
+      ifeoHijacks: [
+        { targetExe: 'taskmgr.exe', debugger: 'C:\\Users\\Public\\Music\\svchost.exe' }
+      ],
+      livePrivacyStreams: [
+        {
+          device: 'Webcam',
+          appName: 'svchost.exe',
+          fullPath: 'C:\\Users\\Public\\Music\\svchost.exe',
+          startedAt: nowIsoStamp()
+        }
+      ],
+      recentPrivacyAccess24h: [],
+      customHostsEntries: [
+        { ip: '0.0.0.0', domain: 'virustotal.com', suspicious: true },
+        { ip: '0.0.0.0', domain: 'windowsupdate.microsoft.com', suspicious: true }
+      ],
+      suspiciousHostsHijack: true,
+      proxyEnabled: true,
+      proxyServer: '127.0.0.1:8888',
+      autoConfigUrl: 'http://198.51.100.221/wpad.dat',
+      amsiScriptWarnings14d: 3
+    };
+  }
+
+  // ==========================================================================
+  // 2. AUTONOMOUS SELF-LEARNING BASELINE & HEURISTIC RULE SYNTHESIZER
+  // ==========================================================================
+  function addOrIncrementEvolvedRule(ruleSpec, isSimulation) {
+    if (isSimulation) return false; // Never pollute real PC brain with demo simulations!
+    const existing = sentinelState.brain.evolvedRules.find(r => r.id === ruleSpec.id);
+    if (existing) {
+      existing.hits = (existing.hits || 1) + 1;
+      existing.lastTriggeredAt = nowIsoStamp();
+      return false;
+    }
+    sentinelState.brain.evolvedRules.unshift({
+      id: ruleSpec.id,
+      createdAt: nowIsoStamp(),
+      lastTriggeredAt: nowIsoStamp(),
+      source: ruleSpec.source || 'Autonomous Behavioral AI',
+      severity: ruleSpec.severity || 'warn',
+      target: ruleSpec.target || 'System Telemetry',
+      condition: ruleSpec.condition || '',
+      explanation: ruleSpec.explanation || '',
+      hits: 1
+    });
+    if (sentinelState.brain.evolvedRules.length > 60) {
+      sentinelState.brain.evolvedRules = sentinelState.brain.evolvedRules.slice(0, 60);
+    }
+    return true;
+  }
+
+  function runAutonomousRuleEvolution(p) {
+    if (!p || p.isBrowserSandbox || !sentinelState.brain.autoEvolveEnabled) return 0;
+    const isSim = Boolean(p.isSimulation);
+    let added = 0;
+
+    const extConns = Array.isArray(p.externalConnections) ? p.externalConnections : [];
+    const remoteTools = Array.isArray(p.remoteTools) ? p.remoteTools : [];
+    const listeners = Array.isArray(p.sensitiveListeners) ? p.sensitiveListeners : [];
+    const startups = Array.isArray(p.startupItems) ? p.startupItems : [];
+    const exclusions = (p.antivirus && Array.isArray(p.antivirus.exclusions)) ? p.antivirus.exclusions : [];
+    const livePriv = Array.isArray(p.livePrivacyStreams) ? p.livePrivacyStreams : [];
+
+    // 1. Establish Clean Baseline automatically on first real native scan if none exists yet
+    if (!isSim && !sentinelState.brain.baseline && p.reason !== 'awaiting_native') {
+      const signedProcs = Array.from(new Set(
+        extConns.filter(c => c.isSigned && c.risk === 'clean').map(c => String(c.processName || '').toLowerCase()).filter(Boolean)
+      ));
+      const cleanStartups = Array.from(new Set(
+        startups.filter(s => s.risk === 'clean').map(s => String(s.name || '').toLowerCase()).filter(Boolean)
+      ));
+      const basePorts = Array.from(new Set(
+        listeners.filter(l => !l.isHighRiskRatPort).map(l => Number(l.port)).filter(Boolean)
+      ));
+      sentinelState.brain.baseline = {
+        capturedAt: nowIsoStamp(),
+        signedProcesses: signedProcs,
+        startupNames: cleanStartups,
+        openPorts: basePorts,
+        exclusionCount: exclusions.length
+      };
+      if (addOrIncrementEvolvedRule({
+        id: 'RULE-BASELINE-ANCHOR',
+        source: 'Autonomous Baseline Profiler',
+        severity: 'info',
+        target: `${signedProcs.length} Signed Net Apps • ${cleanStartups.length} Startup Entries`,
+        condition: 'Monitor drift against learned clean machine fingerprint',
+        explanation: 'Autonomously fingerprinted your computer\'s normal signed processes, ports, and startup hooks to spot future zero-day implants or unauthorized remote tools.'
+      }, false)) added++;
+    }
+
+    const base = sentinelState.brain.baseline;
+
+    // 2. Synthesize behavioral rules for any unsigned or drop-folder external socket
+    extConns.forEach(c => {
+      const pname = String(c.processName || 'Unknown');
+      if (c.isKnownC2 || c.isLolBin || c.isDropPath || !c.isSigned) {
+        const id = `RULE-NET-${pname.toUpperCase().replace(/[^A-Z0-9]/g, '')}-${c.remotePort || 0}`;
+        if (addOrIncrementEvolvedRule({
+          id,
+          source: 'Autonomous Network Anomaly AI',
+          severity: c.risk === 'critical' ? 'critical' : 'warn',
+          target: `${pname} -> ${c.remoteIp}:${c.remotePort}`,
+          condition: `Flag outbound socket when process=${pname} (Signed=${Boolean(c.isSigned)}, DropPath=${Boolean(c.isDropPath)}, LOLBin=${Boolean(c.isLolBin)})`,
+          explanation: c.reason || 'Unverified or scripting process maintaining active external network connection.'
+        }, isSim)) added++;
+      } else if (base && Array.isArray(base.signedProcesses) && !base.signedProcesses.includes(pname.toLowerCase())) {
+        const id = `RULE-DRIFT-NET-${pname.toUpperCase().replace(/[^A-Z0-9]/g, '')}`;
+        if (addOrIncrementEvolvedRule({
+          id,
+          source: 'Autonomous Drift Watchdog',
+          severity: 'info',
+          target: `${pname} (New External Network App)`,
+          condition: `Watch new post-baseline network binary ${pname} (${c.signer || 'Signed'})`,
+          explanation: `Detected ${pname} making external connections for the first time since your baseline was learned.`
+        }, isSim)) added++;
+      }
+    });
+
+    // 3. Synthesize rules for active Remote Monitoring / RMM agents
+    remoteTools.forEach(rt => {
+      const pname = String(rt.processName || 'RemoteTool');
+      const id = `RULE-RMM-${pname.toUpperCase().replace(/[^A-Z0-9]/g, '')}`;
+      if (addOrIncrementEvolvedRule({
+        id,
+        source: 'Anti-Monitoring Sentinel AI',
+        severity: 'warn',
+        target: `${rt.toolLabel || pname} (PID ${rt.pid})`,
+        condition: `Alert whenever remote-access engine ${pname} is running in memory`,
+        explanation: 'Tracks active remote screen-sharing / RMM administration agents so nobody maintains persistent remote access without your knowledge.'
+      }, isSim)) added++;
+    });
+
+    // 4. Synthesize rules for Defender exclusions or suspicious startup hooks
+    exclusions.forEach(ex => {
+      const cleanEx = String(ex || '').trim();
+      if (!cleanEx) return;
+      const id = 'RULE-DEF-EXCL-' + cleanEx.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(-18);
+      if (addOrIncrementEvolvedRule({
+        id,
+        source: 'Anti-Tamper Heuristic AI',
+        severity: /temp|public|appdata|^[a-z]:\\?$/i.test(cleanEx) ? 'critical' : 'warn',
+        target: `Defender Exclusion: ${cleanEx}`,
+        condition: `Audit blind-spot exclusion "${cleanEx}" on every patrol`,
+        explanation: 'Trojans commonly register Windows Defender folder/process exclusions to hide payloads from real-time scanning.'
+      }, isSim)) added++;
+    });
+
+    startups.filter(s => s.risk !== 'clean').forEach(s => {
+      const id = 'RULE-PERSIST-' + String(s.name || 'RUN').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 18);
+      if (addOrIncrementEvolvedRule({
+        id,
+        source: 'Persistence Implant Hunter AI',
+        severity: s.risk === 'critical' ? 'critical' : 'warn',
+        target: `${s.location}: ${s.name}`,
+        condition: `Flag auto-run key "${s.name}" (${s.note})`,
+        explanation: 'Monitors unsigned or script-based startup persistence entries that survive reboots.'
+      }, isSim)) added++;
+    });
+
+    // 5. Synthesize rules for live Webcam / Microphone streams
+    livePriv.forEach(lp => {
+      const id = `RULE-PRIV-${String(lp.device).toUpperCase()}-${String(lp.appName).toUpperCase().replace(/[^A-Z0-9]/g, '')}`;
+      if (addOrIncrementEvolvedRule({
+        id,
+        source: 'Anti-Spyware Sensor Guard AI',
+        severity: 'warn',
+        target: `Live ${lp.device}: ${lp.appName}`,
+        condition: `Verify authorization while ${lp.appName} streams ${lp.device}`,
+        explanation: `Logged active ${lp.device.toLowerCase()} capture stream so covert audio/video eavesdropping is immediately visible.`
+      }, isSim)) added++;
+    });
+
+    if (!isSim) persistBrain();
+    return added;
+  }
+
+  // ==========================================================================
+  // 3. MULTI-VECTOR SECURITY SCORING & READ-ONLY REMEDIATION PLAYBOOK ENGINE
+  // ==========================================================================
+  function evaluateSecurityAudit(rawPayload) {
+    const p = rawPayload || buildBrowserFallbackPayload();
+    const isBrowser = Boolean(p.isBrowserSandbox);
+    const av = p.antivirus || {};
+    const remoteTools = Array.isArray(p.remoteTools) ? p.remoteTools : [];
+    const masq = Array.isArray(p.masqueradingProcesses) ? p.masqueradingProcesses : [];
+    const listeners = Array.isArray(p.sensitiveListeners) ? p.sensitiveListeners : [];
+    const extConns = Array.isArray(p.externalConnections) ? p.externalConnections : [];
+    const startups = Array.isArray(p.startupItems) ? p.startupItems : [];
+    const ifeo = Array.isArray(p.ifeoHijacks) ? p.ifeoHijacks : [];
+    const livePriv = Array.isArray(p.livePrivacyStreams) ? p.livePrivacyStreams : [];
+    const recentPriv = Array.isArray(p.recentPrivacyAccess24h) ? p.recentPrivacyAccess24h : [];
+    const hosts = Array.isArray(p.customHostsEntries) ? p.customHostsEntries : [];
+    const exclusions = Array.isArray(av.exclusions) ? av.exclusions : [];
+
+    let score = 100;
+    const findings = [];
+    const vectors = [];
+
+    // VECTOR 1: Antivirus, Real-Time Shield, Tamper Protection & Stealth Exclusions
+    {
+      let st = 'healthy';
+      const riskyExcl = exclusions.filter(e => /temp|public|appdata|downloads|^[a-z]:\\?$/i.test(String(e)));
+      if (!isBrowser && (!av.avEnabled || !av.realTimeProtection)) {
+        st = 'critical';
+        score -= 32;
+        findings.push({
+          severity: 'critical',
+          vector: 'Antivirus & Real-Time Shield',
+          title: 'Real-Time Antivirus Protection is Turned OFF!',
+          evidence: `AV Enabled: ${Boolean(av.avEnabled)} • Real-Time Shield: ${Boolean(av.realTimeProtection)} • Tamper Protected: ${Boolean(av.tamperProtected)}`,
+          whyFlagged: 'Trojans and remote attackers frequently disable real-time antivirus protection first so payloads can execute unhindered.',
+          assistSteps: [
+            'Click "Open Windows Security" below and turn Real-Time Protection and Tamper Protection back ON immediately.',
+            'If Real-Time Protection refuses to turn on or says "Managed by your organization" on a personal PC, run a Microsoft Defender Offline Scan right away.'
+          ],
+          actionCode: 'windows_security',
+          actionLabel: 'Open Windows Security (Read-Only View)'
+        });
+      } else if (!isBrowser && (riskyExcl.length > 0 || av.malwareDetections30d > 0)) {
+        st = riskyExcl.length > 0 ? 'critical' : 'warn';
+        score -= riskyExcl.length > 0 ? 24 : 10;
+        findings.push({
+          severity: st,
+          vector: 'Defender Exclusions & Threat Log',
+          title: riskyExcl.length > 0
+            ? `High-Risk Antivirus Blind-Spot Exclusion(s) Detected (${riskyExcl.length})!`
+            : `${av.malwareDetections30d} Recent Defender Malware Detection Event(s) Logged`,
+          evidence: riskyExcl.length > 0
+            ? `Excluded Paths/Processes: ${riskyExcl.join(', ')}`
+            : `Defender Event ID 1116 count (30d): ${av.malwareDetections30d} • Config changes (5007): ${av.configChangeEvents30d || 0}`,
+          whyFlagged: riskyExcl.length > 0
+            ? 'Modern trojans silently add broad folders like C:\\Users\\Public, Temp, or AppData to Windows Defender Exclusions so antivirus ignores their files.'
+            : 'Windows Defender logged recent threat detections in the last 30 days — verify all threats were quarantined or removed.',
+          assistSteps: [
+            'Open Windows Security -> Virus & threat protection -> Manage settings -> Exclusions (Add or remove exclusions).',
+            'Manually remove any folder or .exe exclusion you did not personally create for a trusted developer tool, then run a Full or Offline Scan.'
+          ],
+          actionCode: 'windows_security',
+          actionLabel: 'Review Exclusions in Windows Security'
+        });
+      } else if (!isBrowser && (!av.tamperProtected || (av.signatureAgeDays || 0) > 7 || exclusions.length > 0)) {
+        st = 'warn';
+        score -= 6;
+      }
+
+      const avListStr = (Array.isArray(av.avProducts) && av.avProducts.length > 0) ? av.avProducts.join(' + ') : 'Microsoft Defender';
+      vectors.push({
+        key: 'av_shield',
+        category: '1. ANTIVIRUS & TAMPER SHIELD',
+        title: avListStr,
+        status: st,
+        badge: isBrowser ? 'Requires Desktop App' : (st === 'healthy' ? 'Shield Active ✓' : (st === 'critical' ? 'Shield Compromised!' : 'Review Exclusions')),
+        summary: isBrowser
+          ? 'Browsers cannot query Windows Security Center or Defender exclusions directly. Run the Desktop EXE or copy the Read-Only Audit Script below.'
+          : `Real-Time: ${av.realTimeProtection ? 'ON' : 'OFF!'} • Tamper Guard: ${av.tamperProtected ? 'ON' : 'OFF'} • Definitions: ${av.signatureVersion || 'Current'} (${av.signatureAgeDays || 0}d old) • Exclusions: ${exclusions.length} • 30d Threat Alerts: ${av.malwareDetections30d || 0}`,
+        guidance: st !== 'healthy' ? 'Inspect Windows Security Real-Time Protection, Tamper Protection, and Exclusions.' : 'Real-time kernel antivirus & tamper protection verified active.',
+        actionCode: 'windows_security',
+        actionLabel: 'Open Windows Security'
+      });
+    }
+
+    // VECTOR 2: Remote Monitoring, RMM Screen-Control & Inbound Remote Ports
+    {
+      let st = 'healthy';
+      const ratListeners = listeners.filter(l => l.isHighRiskRatPort);
+      const remoteListeners = listeners.filter(l => !l.isHighRiskRatPort && [22, 3389, 5900, 5901, 5938, 5985, 5986, 7070, 8040, 21118].includes(Number(l.port)));
+
+      if (ratListeners.length > 0) {
+        st = 'critical';
+        score -= 35;
+        findings.push({
+          severity: 'critical',
+          vector: 'Backdoor / RAT Port Listener',
+          title: `High-Risk Backdoor / RAT Listener Port Open (${ratListeners.map(l => l.label).join(', ')})!`,
+          evidence: ratListeners.map(l => `Port ${l.port} owned by ${l.processName} (PID ${l.pid}, ${l.signer}) at ${l.path || 'System'}`).join(' • '),
+          whyFlagged: 'Ports such as 4444, 1337, 5555, or 31337 are signature reverse-shell / Remote Access Trojan (RAT) control ports and should never be open on a normal PC.',
+          assistSteps: [
+            'Disconnect from Wi-Fi / unplug Ethernet immediately so no remote operator can send commands.',
+            'Note the exact file path shown above, open Task Manager -> Details to verify the PID, and run a Microsoft Defender Offline Scan before reconnecting.'
+          ],
+          actionCode: 'firewall_settings',
+          actionLabel: 'Open Windows Firewall Settings'
+        });
+      }
+
+      if (remoteTools.length > 0) {
+        if (st !== 'critical') st = 'warn';
+        score -= Math.min(20, remoteTools.length * 10);
+        findings.push({
+          severity: remoteTools.some(r => /public|temp|downloads/i.test(r.path || '')) ? 'critical' : 'warn',
+          vector: 'Remote Monitoring / RMM Software Active',
+          title: `${remoteTools.length} Active Remote-Access / Screen-Monitoring Tool(s) Running: ${remoteTools.map(r => r.toolLabel).join(', ')}`,
+          evidence: remoteTools.map(r => `${r.processName} (PID ${r.pid}) • Path: ${r.path || 'Protected'} • Signer: ${r.signer}`).join(' | '),
+          whyFlagged: 'Commercial remote-support and RMM agents allow a remote person to view your screen, transfer files, and control your mouse/keyboard — attackers and tech-support scammers frequently install signed RMM tools so antivirus will not block them.',
+          assistSteps: [
+            'Ask yourself: Did YOU intentionally install and authorize this remote tool (e.g., your company IT helpdesk)?',
+            'If NO (or if a caller/website asked you to run it): disconnect Wi-Fi/Ethernet immediately, open Installed Apps below to uninstall it, and delete any leftover binary in Downloads or Public folders.'
+          ],
+          actionCode: 'installed_apps',
+          actionLabel: 'Open Installed Apps to Review / Uninstall'
+        });
+      } else if (p.rdpInboundEnabled || remoteListeners.length > 0) {
+        if (st === 'healthy') st = 'warn';
+        score -= 7;
+        findings.push({
+          severity: 'warn',
+          vector: 'Inbound Remote Login Surface',
+          title: `Inbound Remote Access Port(s) Listening (${remoteListeners.map(l => l.label).join(', ') || 'RDP Enabled'})`,
+          evidence: `RDP Inbound Enabled: ${Boolean(p.rdpInboundEnabled)} • 7-Day RDP Auth Events: ${p.recentRdpAuthAttempts7d || 0} • Listeners: ${remoteListeners.map(l => `${l.port}/${l.processName}`).join(', ') || '3389'}`,
+          whyFlagged: 'Leaving RDP (3389), VNC (5900), SSH (22), or WinRM (5985) open exposes your computer to remote password-guessing and lateral intrusion if you do not actively use remote login.',
+          assistSteps: [
+            'If you do not remotely log into this PC, open Remote Desktop Settings below and toggle Remote Desktop OFF.'
+          ],
+          actionCode: 'remote_desktop_settings',
+          actionLabel: 'Open Remote Desktop Settings'
+        });
+      }
+
+      vectors.push({
+        key: 'remote_monitoring',
+        category: '2. REMOTE MONITORING & RMM DETECTOR',
+        title: remoteTools.length > 0 ? `${remoteTools.length} Remote Access Agent(s) Active` : 'No Remote-Monitoring Agents Running',
+        status: st,
+        badge: isBrowser ? 'Requires Desktop App' : (st === 'healthy' ? '0 Spy / RMM Tools ✓' : (st === 'critical' ? 'Unauthorized RAT / Port!' : 'Verify Authorization')),
+        summary: isBrowser
+          ? 'Checks 32+ RMM/screen-control agents (AnyDesk, TeamViewer, RustDesk, ScreenConnect, VNC) and RDP/SSH/WinRM inbound ports in the Desktop App.'
+          : `Active RMM/Screen Tools: ${remoteTools.length} • Inbound Remote/RAT Listeners: ${ratListeners.length + remoteListeners.length} • RDP Inbound: ${p.rdpInboundEnabled ? 'ENABLED' : 'Disabled'} (${p.recentRdpAuthAttempts7d || 0} 7d logins)`,
+        guidance: remoteTools.length > 0 ? 'Verify you personally authorized every running remote-control tool listed above.' : 'No commercial RMM, VNC, or RAT remote-monitoring servers detected.',
+        actionCode: remoteTools.length > 0 ? 'installed_apps' : 'remote_desktop_settings',
+        actionLabel: remoteTools.length > 0 ? 'Review Installed Apps' : 'Check Remote Desktop'
+      });
+    }
+
+    // VECTOR 3: Live Outbound Network Connections, Authenticode & Feodo C2 Check
+    {
+      const critConns = extConns.filter(c => c.risk === 'critical');
+      const warnConns = extConns.filter(c => c.risk === 'warn');
+      let st = critConns.length > 0 ? 'critical' : (warnConns.length > 0 ? 'warn' : 'healthy');
+
+      if (critConns.length > 0) {
+        score -= Math.min(38, critConns.length * 20);
+        findings.push({
+          severity: 'critical',
+          vector: 'Outbound C2 / Suspicious Socket',
+          title: `${critConns.length} High-Risk External Network Connection(s) Detected!`,
+          evidence: critConns.slice(0, 4).map(c => `${c.processName} (PID ${c.pid}) -> ${c.remoteIp}:${c.remotePort} [${c.reason}]`).join(' | '),
+          whyFlagged: 'A process matched known Abuse.ch Feodo botnet C2 infrastructure, a command-line scripting LOLBin holding a live remote socket, or an unsigned Temp/Public binary beaconing out.',
+          assistSteps: [
+            'Unplug Ethernet / disable Wi-Fi immediately to sever the live outbound command channel.',
+            'Inspect the exact executable path in the Live Connections table below, upload suspicious unknown files to VirusTotal.com (read-only check), and run a Microsoft Defender Offline Scan.'
+          ],
+          actionCode: 'windows_security',
+          actionLabel: 'Open Windows Security Scan Options'
+        });
+      } else if (warnConns.length > 0) {
+        score -= Math.min(14, warnConns.length * 5);
+        findings.push({
+          severity: 'warn',
+          vector: 'Unverified Outbound Connection',
+          title: `${warnConns.length} Unsigned or User-Folder App Connection(s) Active`,
+          evidence: warnConns.slice(0, 4).map(c => `${c.processName} (PID ${c.pid}, ${c.signer}) -> ${c.remoteIp}:${c.remotePort}`).join(' | '),
+          whyFlagged: 'Most legitimate mainstream software is digitally signed with an Authenticode certificate. Unsigned or user-folder apps connecting externally deserve a quick glance to confirm you recognize them.',
+          assistSteps: [
+            'Check the Live External Connections table below and confirm you recognize the app name and folder path.'
+          ],
+          actionCode: 'network_settings',
+          actionLabel: 'Open Network Status'
+        });
+      }
+
+      vectors.push({
+        key: 'outbound_c2',
+        category: '3. LIVE OUTBOUND SOCKETS & C2 INTEL',
+        title: isBrowser ? 'External Socket Table Requires App' : `${extConns.length} Active External Connection(s) Audited`,
+        status: st,
+        badge: isBrowser ? 'Requires Desktop App' : (st === 'healthy' ? 'All Signed & Clean ✓' : (st === 'critical' ? `${critConns.length} C2 / Threat Socket!` : `${warnConns.length} Unsigned / Review`)),
+        summary: isBrowser
+          ? 'Maps every live ESTABLISHED internet IP:Port to its exact process PID, file path, Authenticode certificate & Abuse.ch Feodo C2 blocklist in the Desktop App.'
+          : `External Sockets: ${extConns.length} • Critical C2/LOLBin: ${critConns.length} • Unsigned/User-Path: ${warnConns.length} • Feodo C2 Feed IPs Cached: ${p.c2FeedIpCount || 0}`,
+        guidance: critConns.length > 0 ? 'Sever network access and investigate the critical process(es) listed below.' : 'Every active outbound connection was cross-checked against Authenticode signatures and C2 rules.',
+        actionCode: 'network_settings',
+        actionLabel: 'Open Network Settings'
+      });
+    }
+
+    // VECTOR 4: Trojan Persistence, Startup Hooks, Winlogon & IFEO Debugger Hijacks
+    {
+      const critStart = startups.filter(s => s.risk === 'critical');
+      const warnStart = startups.filter(s => s.risk === 'warn');
+      let st = (critStart.length > 0 || p.winlogonTamper || ifeo.length > 0)
+        ? 'critical'
+        : (warnStart.length > 0 ? 'warn' : 'healthy');
+
+      if (st === 'critical') {
+        score -= 28;
+        const evParts = [];
+        if (p.winlogonTamper) evParts.push(p.winlogonTamper);
+        if (ifeo.length > 0) evParts.push(`IFEO Hijacks: ${ifeo.map(x => `${x.targetExe} -> ${x.debugger}`).join(', ')}`);
+        critStart.forEach(s => evParts.push(`${s.location} [${s.name}]: ${s.command}`));
+        findings.push({
+          severity: 'critical',
+          vector: 'Trojan Persistence / Boot Hijack',
+          title: 'High-Risk Auto-Start Trojan Persistence or Debugger Hijack Found!',
+          evidence: evParts.join(' | '),
+          whyFlagged: 'Obfuscated PowerShell/script startup commands, modified Winlogon shells, or Image File Execution Options (IFEO) debuggers (especially on taskmgr.exe or security tools) are classic persistent malware implants.',
+          assistSteps: [
+            'Open Windows Startup Apps below (or Microsoft Sysinternals Autoruns from learn.microsoft.com) to disable unrecognized startup entries.',
+            'Run a full Microsoft Defender Offline Scan before deleting files so any linked loader is cleanly quarantined.'
+          ],
+          actionCode: 'startup_apps',
+          actionLabel: 'Open Windows Startup Apps'
+        });
+      } else if (warnStart.length > 0) {
+        score -= 6;
+      }
+
+      vectors.push({
+        key: 'persistence',
+        category: '4. TROJAN PERSISTENCE & AUTO-START',
+        title: isBrowser ? 'Registry Run / Winlogon Sandboxed' : `${startups.length} Auto-Run Entries & Boot Hooks Checked`,
+        status: st,
+        badge: isBrowser ? 'Requires Desktop App' : (st === 'healthy' ? 'Boot Hooks Clean ✓' : (st === 'critical' ? 'Implant Detected!' : `${warnStart.length} Unsigned Startup`)),
+        summary: isBrowser
+          ? 'Audits HKCU/HKLM Run & RunOnce keys, Winlogon Shell integrity, and IFEO Debugger hijacks in the Desktop App.'
+          : `Run/RunOnce Keys: ${startups.length} (Critical: ${critStart.length}, Unsigned: ${warnStart.length}) • Winlogon Shell: ${p.winlogonTamper ? 'MODIFIED!' : 'explorer.exe ✓'} • IFEO Hijacks: ${ifeo.length}`,
+        guidance: st === 'healthy' ? 'No encoded script persistence, Winlogon tampering, or IFEO hijacks detected.' : 'Review unrecognized or unsigned auto-start entries in Startup Apps.',
+        actionCode: 'startup_apps',
+        actionLabel: 'Open Startup Apps'
+      });
+    }
+
+    // VECTOR 5: Live Webcam & Microphone Spyware / Eavesdropping Monitor
+    {
+      let st = livePriv.length > 0 ? 'warn' : 'healthy';
+      const suspiciousPriv = livePriv.filter(lp => /public|temp|downloads|svchost|powershell|cmd|anydesk|screenconnect|vnc/i.test(lp.fullPath || lp.appName || ''));
+      if (suspiciousPriv.length > 0) {
+        st = 'critical';
+        score -= 25;
+      } else if (livePriv.length > 0) {
+        score -= 5;
+      }
+
+      if (livePriv.length > 0) {
+        findings.push({
+          severity: st,
+          vector: 'Live Camera / Microphone Stream',
+          title: `LIVE ${livePriv.map(l => l.device).join(' & ')} Recording Active Right Now (${livePriv.map(l => l.appName).join(', ')})!`,
+          evidence: livePriv.map(l => `${l.device} currently open by ${l.appName} (${l.fullPath}) since ${l.startedAt}`).join(' | '),
+          whyFlagged: st === 'critical'
+            ? 'A remote-access or suspicious system/user-folder binary is actively capturing live microphone or webcam input right now!'
+            : 'An application is actively using your microphone or camera right now — normal if you are on a call or voice meeting, critical if you are not!',
+          assistSteps: [
+            'If you are NOT currently in a voice/video call or recording: open Windows Microphone / Camera Privacy Settings below to revoke permission and close the app immediately.'
+          ],
+          actionCode: livePriv.some(l => l.device === 'Webcam') ? 'privacy_webcam' : 'privacy_mic',
+          actionLabel: 'Open Windows Camera / Mic Privacy Settings'
+        });
+      }
+
+      vectors.push({
+        key: 'privacy_sensors',
+        category: '5. WEBCAM & MICROPHONE ANTI-SPY',
+        title: livePriv.length > 0 ? `${livePriv.length} Live Mic/Cam Stream(s) Active Now` : '0 Active Mic or Webcam Streams',
+        status: st,
+        badge: isBrowser ? 'Requires Desktop App' : (livePriv.length === 0 ? 'Mic & Cam Idle ✓' : (st === 'critical' ? 'Covert Stream Alert!' : 'In Use Now — Verify')),
+        summary: isBrowser
+          ? 'Reads Windows CapabilityAccessManager ConsentStore in real time to detect any process actively streaming your camera or microphone.'
+          : `Live Active Streams Now: ${livePriv.length}${livePriv.length > 0 ? ' (' + livePriv.map(l => l.device + ': ' + l.appName).join(', ') + ')' : ''} • Recent 24h Accessors: ${recentPriv.length}`,
+        guidance: livePriv.length > 0 ? 'Confirm you are intentionally on a call or using voice/video in the listed app.' : 'Neither your webcam nor your microphone is currently being captured by any process.',
+        actionCode: 'privacy_mic',
+        actionLabel: 'Check Mic & Camera Privacy'
+      });
+    }
+
+    // VECTOR 6: DNS, Hosts File & System Proxy / PAC Traffic Interception (MITM)
+    {
+      let st = 'healthy';
+      if (p.suspiciousHostsHijack || p.autoConfigUrl) {
+        st = 'critical';
+        score -= 22;
+        findings.push({
+          severity: 'critical',
+          vector: 'Traffic Interception / MITM Hijack',
+          title: p.suspiciousHostsHijack
+            ? 'Suspicious Hosts-File Domain Redirect / Security Block Detected!'
+            : `System Auto-Proxy PAC Script Configured (${p.autoConfigUrl})!`,
+          evidence: `Suspicious Hosts Entries: ${hosts.filter(h => h.suspicious).map(h => `${h.ip} -> ${h.domain}`).join(', ') || 'None'} • ProxyEnabled: ${Boolean(p.proxyEnabled)} (${p.proxyServer || 'None'}) • PAC URL: ${p.autoConfigUrl || 'None'}`,
+          whyFlagged: 'Malware modifies the Windows hosts file to block antivirus/Microsoft Update servers or sets a rogue Proxy/PAC URL to intercept and monitor your encrypted web traffic.',
+          assistSteps: [
+            'Open Windows Proxy Settings below and turn OFF any proxy server or script setup URL you did not configure for a corporate VPN.',
+            'Inspect C:\\Windows\\System32\\drivers\\etc\\hosts in Notepad if unexpected domain blocks are listed.'
+          ],
+          actionCode: 'proxy_settings',
+          actionLabel: 'Open Windows Proxy Settings'
+        });
+      } else if (p.proxyEnabled || hosts.length > 0) {
+        st = 'warn';
+        score -= 4;
+      }
+
+      vectors.push({
+        key: 'mitm_proxy',
+        category: '6. HOSTS, DNS & PROXY MITM AUDIT',
+        title: (p.proxyEnabled || p.autoConfigUrl) ? 'Custom System Proxy / PAC Active' : 'Direct Unintercepted Network Path',
+        status: st,
+        badge: isBrowser ? 'Requires Desktop App' : (st === 'healthy' ? 'No MITM Proxy ✓' : (st === 'critical' ? 'Traffic Hijack!' : 'Custom Proxy / Hosts')),
+        summary: isBrowser
+          ? 'Checks Windows etc\\hosts domain overrides and WinINET Proxy / WPAD PAC interception settings in the Desktop App.'
+          : `System Proxy: ${p.proxyEnabled ? 'ON (' + p.proxyServer + ')' : 'OFF ✓'} • Auto-PAC URL: ${p.autoConfigUrl || 'None ✓'} • Custom Hosts Overrides: ${hosts.length}`,
+        guidance: st === 'healthy' ? 'No traffic-intercepting system proxy or malicious hosts redirects found.' : 'Verify any custom proxy or hosts-file domain entries belong to your VPN or dev tools.',
+        actionCode: 'proxy_settings',
+        actionLabel: 'Open Proxy Settings'
+      });
+    }
+
+    // VECTOR 7: Process Masquerading & PowerShell AMSI Script-Block Alerts
+    {
+      let st = masq.length > 0 ? 'critical' : ((p.amsiScriptWarnings14d || 0) > 0 ? 'warn' : 'healthy');
+      if (masq.length > 0) {
+        score -= 35;
+        findings.push({
+          severity: 'critical',
+          vector: 'Fake Windows System Process (Masquerading)',
+          title: `Fake Windows System Binary Running Outside C:\\Windows (${masq.map(m => m.processName).join(', ')})!`,
+          evidence: masq.map(m => `${m.processName}.exe (PID ${m.pid}, ${m.signer}) running from ${m.path}`).join(' | '),
+          whyFlagged: 'Core Windows binaries like svchost.exe, lsass.exe, csrss.exe, and winlogon.exe ONLY legitimately live inside C:\\Windows\\System32. A copy running from Users, Public, Temp, or AppData is almost certainly a trojan impersonating Windows!',
+          assistSteps: [
+            'Disconnect from the internet immediately, do NOT enter sensitive passwords, and run a Microsoft Defender Offline Scan from Windows Security.'
+          ],
+          actionCode: 'windows_security',
+          actionLabel: 'Launch Windows Security'
+        });
+      } else if ((p.amsiScriptWarnings14d || 0) > 0) {
+        score -= 8;
+        findings.push({
+          severity: 'warn',
+          vector: 'PowerShell AMSI Script Warning',
+          title: `${p.amsiScriptWarnings14d} Suspicious PowerShell Script-Block Event(s) Logged (Last 14 Days)`,
+          evidence: `Event Log Microsoft-Windows-PowerShell/Operational Event ID 4104 (Warning Level 3): ${p.amsiScriptWarnings14d} event(s)`,
+          whyFlagged: 'Windows Antimalware Scan Interface (AMSI) logs Level-3 Event 4104 warnings whenever obfuscated or sensitive PowerShell commands run.',
+          assistSteps: [
+            'If you did not run administrative/diagnostic PowerShell scripts recently, run a Quick or Full Defender scan to verify system cleanliness.'
+          ],
+          actionCode: 'windows_security',
+          actionLabel: 'Open Windows Security'
+        });
+      }
+
+      vectors.push({
+        key: 'masquerade_amsi',
+        category: '7. PROCESS INTEGRITY & AMSI SCRIPTS',
+        title: masq.length > 0 ? `${masq.length} Masquerading System Process(es)!` : 'Core Windows Process Paths Verified',
+        status: st,
+        badge: isBrowser ? 'Requires Desktop App' : (st === 'healthy' ? 'Integrity Verified ✓' : (st === 'critical' ? 'Imposter Binary!' : `${p.amsiScriptWarnings14d} AMSI Alert(s)`)),
+        summary: isBrowser
+          ? 'Verifies svchost/lsass/csrss/winlogon file paths and checks Windows PowerShell AMSI Event 4104 warnings in the Desktop App.'
+          : `Imposter System Processes: ${masq.length} • 14-Day PowerShell AMSI Warnings (Event 4104): ${p.amsiScriptWarnings14d || 0}`,
+        guidance: masq.length === 0 ? 'All core Windows system processes are executing from genuine C:\\Windows paths.' : 'Investigate imposter system executable paths immediately.',
+        actionCode: 'windows_security',
+        actionLabel: 'Open Windows Security'
+      });
+    }
+
+    score = Math.max(5, Math.min(100, score));
+    const critCount = findings.filter(f => f.severity === 'critical').length;
+    const warnCount = findings.filter(f => f.severity !== 'critical').length;
+
+    let verdictLabel = 'Protected & Clean — No Remote Monitoring or Trojans Detected';
+    let verdictTone = 'emerald';
+    if (isBrowser) {
+      verdictLabel = 'Browser Sandbox Mode — Run Standalone EXE or Read-Only Audit Script Below';
+      verdictTone = 'cyan';
+    } else if (critCount > 0) {
+      verdictLabel = `${critCount} High-Risk Trojan / Monitoring Indicator(s) — Follow Read-Only Defense Steps Below`;
+      verdictTone = 'crimson';
+    } else if (warnCount > 0) {
+      verdictLabel = `${warnCount} Item(s) to Verify Authorization (Remote Tool / Unsigned App / Sensor In Use)`;
+      verdictTone = 'amber';
+    }
+
+    return {
+      score,
+      critCount,
+      warnCount,
+      verdictLabel,
+      verdictTone,
+      findings,
+      vectors,
+      externalConnections: extConns,
+      remoteTools,
+      livePrivacyStreams: livePriv,
+      recentPrivacyAccess24h: recentPriv,
+      isBrowser,
+      isSimulation: Boolean(p.isSimulation),
+      simulationTitle: p.simulationTitle || '',
+      timestamp: p.timestamp || nowIsoStamp(),
+      scanDurationMs: p.scanDurationMs || 0,
+      c2FeedIpCount: p.c2FeedIpCount || sentinelState.brain.c2FeedIpCount || 0
+    };
+  }
+
+  // ==========================================================================
+  // 4. AUTONOMOUS CONTINUOUS PATROL TIMER & AI LLM / HEURISTIC SYNTHESIS
+  // ==========================================================================
+  function formatCountdown(msRemaining) {
+    if (sentinelState.brain.patrolIntervalSec <= 0) return 'Paused (Manual Mode)';
+    const sec = Math.max(0, Math.ceil(msRemaining / 1000));
+    const m = Math.floor(sec / 60);
+    const s = sec % 60;
+    return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+  }
+
+  function scheduleNextAutonomousPatrol() {
+    if (sentinelState.patrolTimerId) {
+      clearInterval(sentinelState.patrolTimerId);
+      sentinelState.patrolTimerId = null;
+    }
+    const sec = Number(sentinelState.brain.patrolIntervalSec) || 0;
+    if (sec <= 0) {
+      sentinelState.nextPatrolAtMs = 0;
+      updateCountdownDomOnly();
+      return;
+    }
+    sentinelState.nextPatrolAtMs = Date.now() + sec * 1000;
+    sentinelState.patrolTimerId = setInterval(() => {
+      sentinelState.nextPatrolAtMs = Date.now() + sec * 1000;
+      if (sentinelState.simulationMode === 'live_real' && !sentinelState.scanning) {
+        triggerSecurityScan('auto_patrol', sentinelState.brain.autoSyncFeedEnabled);
+      }
+    }, sec * 1000);
+
+    if (!sentinelState.countdownTimerId) {
+      sentinelState.countdownTimerId = setInterval(updateCountdownDomOnly, 1000);
+    }
+  }
+
+  function updateCountdownDomOnly() {
+    const el = document.getElementById('sentinelNextPatrolCountdown');
+    if (!el) return;
+    if (sentinelState.brain.patrolIntervalSec <= 0) {
+      el.textContent = 'Manual Patrol Only';
+      return;
+    }
+    el.textContent = `Next Auto-Patrol in ${formatCountdown(sentinelState.nextPatrolAtMs - Date.now())}`;
+  }
+
+  function triggerSecurityScan(reason, syncFeed) {
+    if (sentinelState.simulationMode !== 'live_real') {
+      const simPayload = buildSimulatedPayload(sentinelState.simulationMode);
+      sentinelState.lastAuditPayload = simPayload;
+      sentinelState.lastEvaluated = evaluateSecurityAudit(simPayload);
+      syncHeaderSecurityBadge();
+      renderSecuritySentinelTab();
+      return;
+    }
+
+    if (window.LegionDesktop && window.LegionDesktop.isNative && typeof window.LegionDesktop.runSecurityAuditScan === 'function') {
+      sentinelState.scanning = true;
+      renderSecuritySentinelTab();
+      window.LegionDesktop.runSecurityAuditScan(reason || 'manual', Boolean(syncFeed));
+      return;
+    }
+
+    // Browser session refresh
+    const snap = buildBrowserFallbackPayload();
+    sentinelState.lastAuditPayload = snap;
+    sentinelState.lastEvaluated = evaluateSecurityAudit(snap);
+    syncHeaderSecurityBadge();
+    renderSecuritySentinelTab();
+    if (reason === 'manual' && typeof showToast === 'function') {
+      showToast('Browser mode cannot inspect OS processes/sockets directly — copy the Read-Only Security Script below or run the Windows EXE!', 'info');
+    }
+  }
+
+  async function synthesizeAiThreatRulesNow() {
+    if (sentinelState.synthesizingAi) return;
+    sentinelState.synthesizingAi = true;
+    renderSecuritySentinelTab();
+
+    const p = sentinelState.lastAuditPayload || buildBrowserFallbackPayload();
+    const ev = sentinelState.lastEvaluated || evaluateSecurityAudit(p);
+    const addedLocal = runAutonomousRuleEvolution(p);
+
+    // Check if user enabled Online Gemini or Local Ollama in Silent Hunter prefs
+    let advPrefs = {};
+    try { advPrefs = JSON.parse(localStorage.getItem('legion_pulse_v8_advisor_prefs') || '{}') || {}; } catch (_) {}
+
+    const digest = {
+      score: ev.score,
+      verdict: ev.verdictLabel,
+      remoteTools: (p.remoteTools || []).map(r => ({ name: r.processName, path: r.path, signer: r.signer })),
+      flaggedSockets: (p.externalConnections || []).filter(c => c.risk !== 'clean').map(c => ({ proc: c.processName, ip: c.remoteIp, port: c.remotePort, reason: c.reason })),
+      listeners: (p.sensitiveListeners || []).map(l => ({ port: l.port, proc: l.processName })),
+      liveMicCam: p.livePrivacyStreams || [],
+      exclusions: (p.antivirus && p.antivirus.exclusions) || [],
+      flaggedStartup: (p.startupItems || []).filter(s => s.risk !== 'clean').map(s => ({ name: s.name, note: s.note }))
+    };
+
+    const prompt = `You are Silent Hunter Sentinel, a strictly READ-ONLY defensive cybersecurity analyst. Never suggest automatic script execution that modifies the system; only identify threats and explain safe manual user verification steps. Analyze this telemetry JSON: ${JSON.stringify(digest)}. Return strict JSON: {"engineSummary":"2 concise sentences summarizing remote-monitoring & trojan posture and what to watch","newRule":{"target":"short target name","severity":"info|warn|critical","condition":"1-line behavioral detection condition","explanation":"1-sentence plain-English reason"}}`;
+
+    let aiApplied = false;
+    if (advPrefs.mode === 'online_gemini' && advPrefs.geminiKey && navigator.onLine) {
+      try {
+        const model = advPrefs.geminiModel || 'gemini-2.5-flash';
+        const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(advPrefs.geminiKey)}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            contents: [{ role: 'user', parts: [{ text: prompt }] }],
+            generationConfig: { responseMimeType: 'application/json', temperature: 0.2 }
+          })
+        });
+        if (resp.ok) {
+          const data = await resp.json();
+          const txt = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+          const parsed = JSON.parse(txt);
+          if (parsed && parsed.engineSummary) {
+            sentinelState.brain.aiBriefing = String(parsed.engineSummary);
+            sentinelState.brain.aiEngineUsed = `Online Gemini AI (${model})`;
+            if (parsed.newRule && parsed.newRule.target && !ev.isSimulation) {
+              addOrIncrementEvolvedRule({
+                id: 'RULE-GEMINI-' + String(parsed.newRule.target).toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 18),
+                source: `Gemini AI (${model})`,
+                severity: parsed.newRule.severity || 'info',
+                target: parsed.newRule.target,
+                condition: parsed.newRule.condition || 'AI-synthesized behavioral anomaly check',
+                explanation: parsed.newRule.explanation || 'Synthesized from live endpoint telemetry.'
+              }, false);
+            }
+            aiApplied = true;
+          }
+        }
+      } catch (_) {}
+    } else if (advPrefs.mode === 'offline_local' && advPrefs.localEndpoint) {
+      try {
+        const ep = String(advPrefs.localEndpoint).replace(/\/+$/, '') + '/api/generate';
+        const resp = await fetch(ep, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            model: advPrefs.localModel || 'llama3.2',
+            prompt,
+            format: 'json',
+            stream: false
+          })
+        });
+        if (resp.ok) {
+          const data = await resp.json();
+          const parsed = JSON.parse(data.response || '{}');
+          if (parsed && parsed.engineSummary) {
+            sentinelState.brain.aiBriefing = String(parsed.engineSummary);
+            sentinelState.brain.aiEngineUsed = `Local Ollama AI (${advPrefs.localModel || 'llama3.2'})`;
+            if (parsed.newRule && parsed.newRule.target && !ev.isSimulation) {
+              addOrIncrementEvolvedRule({
+                id: 'RULE-LOCALAI-' + String(parsed.newRule.target).toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 18),
+                source: 'Local Ollama AI',
+                severity: parsed.newRule.severity || 'info',
+                target: parsed.newRule.target,
+                condition: parsed.newRule.condition || 'Local AI behavioral rule',
+                explanation: parsed.newRule.explanation || 'Synthesized locally via Ollama.'
+              }, false);
+            }
+            aiApplied = true;
+          }
+        }
+      } catch (_) {}
+    }
+
+    if (!aiApplied) {
+      // Built-In Offline Autonomous Heuristic AI Briefing Generator (works 100% offline with zero keys!)
+      sentinelState.brain.aiEngineUsed = 'Built-In Autonomous Behavioral AI';
+      if (ev.critCount > 0) {
+        sentinelState.brain.aiBriefing = `Autonomous Heuristic Analysis detected ${ev.critCount} critical threat indicator(s) (${ev.findings.filter(f => f.severity === 'critical').map(f => f.vector).join(', ')}). Sentinel remains strictly Read-Only: isolate network connectivity first and follow the manual self-defense playbooks below to remove unauthorized access safely.`;
+      } else if (ev.warnCount > 0) {
+        sentinelState.brain.aiBriefing = `Autonomous Behavioral AI audited ${ev.externalConnections.length} live external connection(s) and flagged ${ev.warnCount} authorization check(s) (${ev.findings.map(f => f.vector).join(', ')}). Verify that every listed remote tool, startup entry, or active mic/camera stream was initiated by you.`;
+      } else if (ev.isBrowser) {
+        sentinelState.brain.aiBriefing = `Autonomous Sentinel Brain (${BUILTIN_SIGNATURE_COUNT + sentinelState.brain.evolvedRules.length} active rules) is ready. Because web browsers sandbox OS process tables and raw TCP sockets, run the Standalone Windows EXE (or paste the Read-Only Security Audit Script below) to unlock live process, C2, RMM, and webcam/mic threat hunting.`;
+      } else {
+        sentinelState.brain.aiBriefing = `Autonomous Behavioral AI verified ${ev.externalConnections.length} external TCP connection(s), 0 unauthorized remote-monitoring tools, 0 Feodo botnet C2 matches, and intact Windows Defender + boot persistence hooks (${addedLocal > 0 ? addedLocal + ' new baseline/drift rule(s) learned' : '0 anomalous drift from learned baseline'}).`;
+      }
+    }
+
+    if (!ev.isSimulation) persistBrain();
+    sentinelState.synthesizingAi = false;
+    renderSecuritySentinelTab();
+    if (typeof showToast === 'function') {
+      showToast(`Autonomous Sentinel updated (${BUILTIN_SIGNATURE_COUNT + sentinelState.brain.evolvedRules.length} active rules • Read-Only Advisory Mode)!`, 'success');
+    }
+  }
+
+  function syncHeaderSecurityBadge() {
+    const badge = document.getElementById('navSecurityBadge');
+    if (!badge) return;
+    const ev = sentinelState.lastEvaluated;
+    if (!ev || ev.isBrowser) {
+      badge.className = 'px-1.5 py-0.5 rounded-full text-[10px] font-mono font-extrabold bg-[#00d2ff]/20 text-[#00d2ff]';
+      badge.textContent = 'AI SHIELD';
+      return;
+    }
+    if (ev.critCount > 0) {
+      badge.className = 'px-1.5 py-0.5 rounded-full text-[10px] font-mono font-extrabold bg-[#ff3b5c] text-white';
+      badge.textContent = `${ev.critCount} ALERT!`;
+    } else if (ev.warnCount > 0) {
+      badge.className = 'px-1.5 py-0.5 rounded-full text-[10px] font-mono font-extrabold bg-[#f59e0b] text-slate-950';
+      badge.textContent = `${ev.warnCount} VERIFY`;
+    } else {
+      badge.className = 'px-1.5 py-0.5 rounded-full text-[10px] font-mono font-extrabold bg-[#10b981]/20 text-[#10b981]';
+      badge.textContent = 'CLEAN ✓';
+    }
+  }
+
+  // ==========================================================================
+  // 5. READ-ONLY POWERSHELL / MACOS SECURITY SCRIPT FOR BROWSER / MAC FALLBACK
+  // ==========================================================================
+  const READONLY_WIN_SECURITY_PS = [
+    "$ErrorActionPreference = 'SilentlyContinue'",
+    "$mp = Get-MpComputerStatus",
+    "$pref = Get-MpPreference",
+    "$excl = @($pref.ExclusionPath) + @($pref.ExclusionProcess) | Where-Object { $_ }",
+    "$rmmRe = 'anydesk|teamviewer|rustdesk|screenconnect|connectwise|logmein|gotoassist|splashtop|vnc|meshagent|ninjarmm|atera|simplehelp|supremo|ammyy|aeroadmin|dwagent|remoting_host|quickassist|parsec'",
+    "$procs = @(Get-Process | Select-Object Id, ProcessName, Path)",
+    "$rmm = @($procs | Where-Object { $_.ProcessName -match $rmmRe } | ForEach-Object { @{ processName=$_.ProcessName; pid=$_.Id; toolLabel=$_.ProcessName; path=[string]$_.Path; isSigned=$true; signer='Local Audit' } })",
+    "$tcp = @(Get-NetTCPConnection -State Established -ErrorAction SilentlyContinue | Where-Object { $_.RemoteAddress -notmatch '^(127\\.|::1|10\\.|192\\.168\\.|fe80:)' } | Select-Object -First 40)",
+    "$conns = @($tcp | ForEach-Object { $pr = $procs | Where-Object Id -eq $_.OwningProcess | Select-Object -First 1; $pn = if ($pr) { $pr.ProcessName } else { \"PID-$($_.OwningProcess)\" }; $pp = if ($pr) { [string]$pr.Path } else { '' }; $sig = if ($pp -and (Test-Path $pp)) { (Get-AuthenticodeSignature $pp).Status -eq 'Valid' } else { $true }; @{ pid=$_.OwningProcess; processName=$pn; path=$pp; isSigned=[bool]$sig; signer=if($sig){'Signed'}else{'Unsigned'}; localPort=$_.LocalPort; remoteIp=$_.RemoteAddress; remotePort=$_.RemotePort; risk=if(-not $sig){'warn'}else{'clean'}; reason=if(-not $sig){'Unsigned external socket'}else{'Verified socket'} } })",
+    "$out = [ordered]@{ timestamp=(Get-Date -Format 'yyyy-MM-dd HH:mm:ss'); readOnlyMode=$true; antivirus=@{ avProducts=@('Microsoft Defender'); firewallProducts=@('Windows Firewall'); avEnabled=[bool]($mp.AntivirusEnabled -ne $false); realTimeProtection=[bool]($mp.RealTimeProtectionEnabled -ne $false); tamperProtected=[bool]($mp.IsTamperProtected -ne $false); signatureAgeDays=[int]$mp.AntivirusSignatureAge; signatureVersion=[string]$mp.AntivirusSignatureVersion; exclusions=@($excl); malwareDetections30d=0 }; remoteTools=$rmm; masqueradingProcesses=@(); sensitiveListeners=@(); externalConnections=$conns; startupItems=@(); livePrivacyStreams=@(); customHostsEntries=@() }",
+    "$out | ConvertTo-Json -Depth 5 | Set-Clipboard",
+    "Write-Host '[OK] Read-Only Security Audit JSON copied to clipboard! Paste into Legion Pulse Tab 9.' -ForegroundColor Green"
+  ].join('\r\n');
+
+  window.copyTab9ReadOnlySecurityScript = function () {
+    navigator.clipboard.writeText(READONLY_WIN_SECURITY_PS).then(() => {
+      if (typeof showToast === 'function') showToast('Copied 100% Read-Only Security Audit PowerShell script to clipboard!', 'success');
+    }).catch(() => {});
+  };
+
+  window.importTab9SecurityJsonFromTextarea = function () {
+    const ta = document.getElementById('tab9ManualSecurityJsonInput');
+    const raw = (ta && ta.value ? ta.value : '').trim();
+    if (!raw) {
+      if (typeof showToast === 'function') showToast('Paste the Read-Only Security Audit JSON output first.', 'warn');
+      return;
+    }
+    try {
+      const first = raw.indexOf('{');
+      const last = raw.lastIndexOf('}');
+      const parsed = JSON.parse(first >= 0 && last > first ? raw.slice(first, last + 1) : raw);
+      sentinelState.simulationMode = 'live_real';
+      sentinelState.lastAuditPayload = parsed;
+      sentinelState.brain.patrolCount++;
+      sentinelState.brain.lastPatrolAt = parsed.timestamp || nowIsoStamp();
+      runAutonomousRuleEvolution(parsed);
+      sentinelState.lastEvaluated = evaluateSecurityAudit(parsed);
+      syncHeaderSecurityBadge();
+      renderSecuritySentinelTab();
+      if (typeof showToast === 'function') showToast('Imported Read-Only Security Audit & updated Autonomous AI Rules!', 'success');
+    } catch (e) {
+      if (typeof showToast === 'function') showToast('Invalid Security JSON: ' + e.message, 'error');
+    }
+  };
+
+  // ==========================================================================
+  // 6. TAB 9 UI RENDERER (ADAPTS TO ESSENTIAL / NORMAL / ADVANCED + THEMES)
+  // ==========================================================================
+  function renderSecuritySentinelTab() {
+    const box = document.getElementById('securitySentinelContainer');
+    if (!box) return;
+
+    if (!sentinelState.lastEvaluated) {
+      const initPayload = sentinelState.lastAuditPayload || buildBrowserFallbackPayload();
+      sentinelState.lastAuditPayload = initPayload;
+      sentinelState.lastEvaluated = evaluateSecurityAudit(initPayload);
+      if (!sentinelState.brain.aiBriefing) {
+        sentinelState.brain.aiBriefing = 'Autonomous Sentinel Brain initialized in 100% Read-Only Advisory Mode. Continuously watching for unauthorized remote monitoring, trojan C2 connections, persistence hooks, Defender blind-spot exclusions, and covert webcam/microphone streams.';
+      }
+      syncHeaderSecurityBadge();
+    }
+
+    const ev = sentinelState.lastEvaluated;
+    const br = sentinelState.brain;
+    const totalRules = BUILTIN_SIGNATURE_COUNT + br.evolvedRules.length + (ev.c2FeedIpCount > 0 ? 1 : 0);
+
+    const scoreBorder = ev.verdictTone === 'crimson'
+      ? 'border-[#ff3b5c]/65'
+      : (ev.verdictTone === 'amber' ? 'border-[#f59e0b]/60' : (ev.verdictTone === 'cyan' ? 'border-[#00d2ff]/45' : 'border-[#10b981]/45'));
+    const scoreTextCls = ev.verdictTone === 'crimson'
+      ? 'text-[#ff3b5c]'
+      : (ev.verdictTone === 'amber' ? 'text-[#f59e0b]' : (ev.verdictTone === 'cyan' ? 'text-[#00d2ff]' : 'text-[#10b981]'));
+
+    const filteredConns = sentinelState.connFilter === 'flagged'
+      ? ev.externalConnections.filter(c => c.risk !== 'clean')
+      : ev.externalConnections;
+
+    // 1. Flagged Findings & Step-by-Step Self-Defense Playbooks
+    const findingsHtml = ev.findings.length > 0 ? `
+      <div class="rounded-3xl bg-[#111622] border ${ev.critCount > 0 ? 'border-[#ff3b5c]/65' : 'border-[#f59e0b]/55'} p-5 sm:p-7 shadow-2xl space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-800">
+          <div>
+            <span class="px-2.5 py-1 rounded-full text-[10px] font-mono font-extrabold uppercase ${ev.critCount > 0 ? 'bg-[#ff3b5c]/20 text-[#ff3b5c] border border-[#ff3b5c]/45' : 'bg-[#f59e0b]/20 text-[#f59e0b] border border-[#f59e0b]/45'}">
+              READ-ONLY ADVISORY PLAYBOOK &bull; YOU STAY IN 100% CONTROL
+            </span>
+            <h3 class="text-lg sm:text-xl font-black text-white mt-1.5">
+              ${ev.findings.length} Flagged Security / Remote-Monitoring Finding(s) &amp; How to Combat Them Safely
+            </h3>
+          </div>
+          <span class="text-xs font-mono text-slate-400">Zero automatic modifications made</span>
+        </div>
+
+        <div class="space-y-4">
+          ${ev.findings.map(f => {
+            const isCrit = f.severity === 'critical';
+            const askPrompt = `Analyze this Tab 9 Security Sentinel finding on my PC and guide me step-by-step (read-only advisory): ${f.title} — Evidence: ${f.evidence}`;
+            return `
+              <div class="legion-card status-${isCrit ? 'fail' : 'warn'} rounded-2xl p-4 sm:p-5 space-y-3">
+                <div class="flex flex-wrap items-start justify-between gap-2">
+                  <div>
+                    <div class="text-[10px] font-mono font-bold uppercase tracking-wider ${isCrit ? 'text-[#ff3b5c]' : 'text-[#f59e0b]'}">${escHtml(f.vector)}</div>
+                    <h4 class="text-sm sm:text-base font-black text-white mt-0.5">${escHtml(f.title)}</h4>
+                  </div>
+                  <span class="px-2.5 py-1 rounded-full text-[10px] font-mono font-extrabold uppercase ${isCrit ? 'bg-[#ff3b5c]/20 text-[#ff3b5c] border border-[#ff3b5c]/45' : 'bg-[#f59e0b]/20 text-[#f59e0b] border border-[#f59e0b]/45'}">
+                    ${isCrit ? 'High-Risk Threat / Spy Indicator' : 'Verify Authorization'}
+                  </span>
+                </div>
+
+                <div class="rounded-xl bg-[#090c12] border border-slate-800 px-3.5 py-2.5 text-xs font-mono text-slate-200 break-words">
+                  <strong class="text-[#00d2ff]">Observed Evidence:</strong> ${escHtml(f.evidence)}
+                </div>
+
+                <p class="text-xs text-slate-300 leading-relaxed">
+                  <strong class="text-white">Why Sentinel Flagged This:</strong> ${escHtml(f.whyFlagged)}
+                </p>
+
+                <div class="rounded-xl bg-[#090c12] border border-slate-800 p-3.5 space-y-1.5 text-xs">
+                  <div class="text-[10px] font-mono font-extrabold uppercase text-[#10b981]">Recommended Manual Steps (Advisory Only — No Auto-Action Taken):</div>
+                  <ul class="list-disc list-inside text-slate-200 space-y-1 leading-relaxed">
+                    ${(f.assistSteps || []).map(st => `<li>${escHtml(st)}</li>`).join('')}
+                  </ul>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2 pt-1">
+                  ${f.actionCode ? `
+                    <button onclick="triggerSystemUpdateAction('${escAttr(f.actionCode)}', '')" class="py-2 px-3.5 rounded-xl bg-[#090c12] hover:bg-slate-800 border border-[#00d2ff]/45 text-xs font-extrabold text-[#00d2ff] transition">
+                      ${escHtml(f.actionLabel || 'Open Official Windows Settings')} &rarr;
+                    </button>
+                  ` : ''}
+                  <button onclick="openUnitAdvisorModal('${escAttr(askPrompt)}')" class="py-2 px-3.5 rounded-xl bg-[#10b981]/15 hover:bg-[#10b981]/25 border border-[#10b981]/45 text-xs font-extrabold text-[#10b981] transition">
+                    &#128172; Ask Silent Hunter AI to Analyze This &rarr;
+                  </button>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      </div>
+    ` : `
+      <div class="rounded-3xl bg-[#111622] border border-[#10b981]/40 p-5 sm:p-6 shadow-xl flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="space-y-1">
+          <div class="text-[11px] font-mono font-extrabold uppercase text-[#10b981]">
+            ${ev.isBrowser ? 'BROWSER PREVIEW READY • ZERO SYSTEM CHANGES' : 'ALL 7 LIVE DEFENSE VECTORS PASSED • ZERO UNAUTHORIZED REMOTE MONITORING'}
+          </div>
+          <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">
+            ${ev.isBrowser
+              ? 'Open Legion Pulse in the Standalone Windows Desktop App (or run the Read-Only PowerShell Security Script below) to scan live network sockets, Authenticode certificates, RMM spy tools, Defender exclusions, and webcam/mic streams.'
+              : 'No unauthorized remote-access tools (AnyDesk/TeamViewer/RustDesk/ScreenConnect/VNC), no known Abuse.ch Feodo botnet C2 connections, no masquerading Windows processes, and no covert webcam/microphone streams were detected.'}
+          </p>
+        </div>
+        <button onclick="openUnitAdvisorModal('Give me a quick read-only security hardening checklist for my computer')" class="shrink-0 py-2.5 px-4 rounded-xl bg-[#090c12] hover:bg-slate-800 border border-[#10b981]/45 text-xs font-extrabold text-[#10b981] transition">
+          &#128172; Ask Silent Hunter Security Tips &rarr;
+        </button>
+      </div>
+    `;
+
+    // 2. 7-Vector Cards Grid
+    const vectorsGridHtml = ev.vectors.map(v => {
+      const cardTone = v.status === 'critical' ? 'fail' : (v.status === 'warn' ? 'warn' : 'healthy');
+      const badgeCls = v.status === 'critical'
+        ? 'bg-[#ff3b5c]/20 text-[#ff3b5c] border-[#ff3b5c]/45'
+        : (v.status === 'warn' ? 'bg-[#f59e0b]/20 text-[#f59e0b] border-[#f59e0b]/45' : 'bg-[#10b981]/15 text-[#10b981] border-[#10b981]/35');
+      return `
+        <article class="legion-card status-${cardTone} rounded-2xl p-5 flex flex-col justify-between space-y-3">
+          <div class="space-y-2.5">
+            <div class="flex items-start justify-between gap-2">
+              <div class="min-w-0">
+                <div class="text-[10px] font-mono font-bold uppercase tracking-widest text-[#00d2ff]">${escHtml(v.category)}</div>
+                <h4 class="text-sm sm:text-base font-black text-white mt-0.5 break-words">${escHtml(v.title)}</h4>
+              </div>
+              <span class="px-2.5 py-1 rounded-full text-[10px] font-mono font-extrabold uppercase border shrink-0 ${badgeCls}">${escHtml(v.badge)}</span>
+            </div>
+            <div class="rounded-xl bg-[#090c12] border border-slate-800 p-3 text-xs font-mono text-slate-300 leading-relaxed break-words">
+              ${escHtml(v.summary)}
+            </div>
+            <p class="text-xs text-slate-300 leading-relaxed">${escHtml(v.guidance)}</p>
+          </div>
+          <div class="pt-1">
+            <button onclick="triggerSystemUpdateAction('${escAttr(v.actionCode)}', '')" class="w-full py-2 px-3 rounded-xl bg-[#090c12] hover:bg-slate-800 border border-slate-700 text-xs font-bold text-[#00d2ff] transition">
+              ${escHtml(v.actionLabel)} (Inspect Only) &rarr;
+            </button>
+          </div>
+        </article>
+      `;
+    }).join('');
+
+    // 3. Autonomous Self-Evolving Sentinel Brain & Learned Heuristic Rules Vault
+    const rulesListHtml = br.evolvedRules.length > 0
+      ? br.evolvedRules.slice(0, 12).map(r => {
+          const sevCls = r.severity === 'critical'
+            ? 'bg-[#ff3b5c]/20 text-[#ff3b5c] border-[#ff3b5c]/40'
+            : (r.severity === 'warn' ? 'bg-[#f59e0b]/20 text-[#f59e0b] border-[#f59e0b]/40' : 'bg-[#00d2ff]/15 text-[#00d2ff] border-[#00d2ff]/35');
+          return `
+            <div class="rounded-xl bg-[#090c12] border border-slate-800 p-3 space-y-1 text-xs">
+              <div class="flex flex-wrap items-center justify-between gap-1.5">
+                <span class="font-mono font-extrabold text-white">${escHtml(r.id)} &bull; ${escHtml(r.target)}</span>
+                <div class="flex items-center gap-1.5">
+                  <span class="px-2 py-0.5 rounded-md text-[10px] font-mono font-bold border ${sevCls}">${escHtml(r.source)}</span>
+                  <span class="text-[10px] font-mono text-slate-400">Hits: ${r.hits || 1}</span>
+                </div>
+              </div>
+              <div class="font-mono text-[11px] text-[#00d2ff]">${escHtml(r.condition)}</div>
+              <div class="text-slate-300">${escHtml(r.explanation)}</div>
+            </div>
+          `;
+        }).join('')
+      : `<div class="rounded-xl bg-[#090c12] border border-slate-800 p-4 text-xs text-slate-400">Autonomous Sentinel Brain is ready to fingerprint your clean baseline and synthesize machine-specific behavioral rules on your first native scan (or click <strong>AI Evolve &amp; Synthesize Rules Now</strong>).</div>`;
+
+    // 4. Live Active External TCP Connections Inspector Table
+    const connRowsHtml = filteredConns.length > 0
+      ? filteredConns.slice(0, 35).map(c => {
+          const rCls = c.risk === 'critical'
+            ? 'text-[#ff3b5c] font-extrabold'
+            : (c.risk === 'warn' ? 'text-[#f59e0b] font-bold' : 'text-[#10b981]');
+          return `
+            <tr class="border-b border-slate-800/80 hover:bg-slate-900/50">
+              <td class="py-2.5 px-3 font-mono text-xs text-white font-bold">${escHtml(c.processName)} <span class="text-slate-400 font-normal">(PID ${c.pid})</span></td>
+              <td class="py-2.5 px-3 font-mono text-xs ${c.isSigned ? 'text-[#10b981]' : 'text-[#f59e0b]'}">${c.isSigned ? '&#10003; ' : '&#9888; '}${escHtml(c.signer || (c.isSigned ? 'Signed' : 'Unsigned'))}</td>
+              <td class="py-2.5 px-3 font-mono text-xs text-[#00d2ff]">${escHtml(c.remoteIp)}:${c.remotePort}</td>
+              <td class="py-2.5 px-3 text-xs ${rCls}">${escHtml(c.reason)}</td>
+            </tr>
+          `;
+        }).join('')
+      : `<tr><td colspan="4" class="py-4 px-3 text-xs text-slate-400 text-center">${ev.isBrowser ? 'Live process-to-IP socket mapping runs automatically inside the Standalone Windows EXE.' : '0 matching external connections active right now.'}</td></tr>`;
+
+    box.innerHTML = `
+      <!-- Strict Read-Only Advisory Safety Lock Banner -->
+      <div class="rounded-2xl bg-[#10b981]/10 border border-[#10b981]/45 px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+        <div class="flex items-center gap-2.5">
+          <span class="px-2.5 py-0.5 rounded-full bg-[#10b981] text-slate-950 font-mono font-black text-[10px] uppercase shrink-0">READ-ONLY LOCK</span>
+          <span class="text-slate-100 font-semibold">
+            <strong>Identify, Inform &amp; Assist Only (“Zero Auto-Action”):</strong> Sentinel autonomously hunts remote monitoring, trojans, viruses &amp; persistence and explains how to stop them—it <strong>never</strong> deletes files, kills processes, blocks network traffic, or changes settings without you.
+          </span>
+        </div>
+        <span id="sentinelNextPatrolCountdown" class="font-mono text-[11px] font-extrabold text-[#00d2ff] shrink-0">
+          ${br.patrolIntervalSec > 0 ? `Next Auto-Patrol in ${formatCountdown(sentinelState.nextPatrolAtMs - Date.now())}` : 'Manual Patrol Only'}
+        </span>
+      </div>
+
+      <!-- Hero Score, Controls & Threat Scenario Simulator -->
+      <div class="rounded-3xl bg-[#111622] border ${scoreBorder} p-5 sm:p-7 shadow-2xl space-y-5">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+          <div class="space-y-2 max-w-3xl">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-[#00d2ff]/15 text-[#00d2ff] border border-[#00d2ff]/40">
+                AUTONOMOUS AI ANTI-VIRUS &bull; ANTI-TROJAN &bull; ANTI-MONITORING SENTINEL
+              </span>
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold bg-[#090c12] border border-slate-700 text-slate-300">
+                ${totalRules} Active Rules (${BUILTIN_SIGNATURE_COUNT} Signatures + ${br.evolvedRules.length} Self-Learned${ev.c2FeedIpCount ? ` + ${ev.c2FeedIpCount} Live Feodo C2 IPs` : ''})
+              </span>
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-black text-white tracking-tight">
+              Security, Trojan &amp; Remote-Monitoring Intelligence
+            </h2>
+            <p class="text-sm font-bold ${scoreTextCls}">
+              ${escHtml(ev.isSimulation ? ev.simulationTitle : ev.verdictLabel)}
+            </p>
+            <p class="text-xs text-slate-400 font-mono">
+              Last Audit: ${escHtml(ev.timestamp)}${ev.scanDurationMs ? ` (${(ev.scanDurationMs / 1000).toFixed(2)}s)` : ''} &bull; Patrols Completed: ${br.patrolCount} &bull; Engine: ${escHtml(br.aiEngineUsed)}
+            </p>
+          </div>
+
+          <div class="flex items-center gap-4 shrink-0">
+            <div class="rounded-2xl bg-[#090c12] border ${scoreBorder} px-5 py-3.5 text-center">
+              <div class="text-[10px] font-mono font-bold uppercase text-slate-400">Security Posture</div>
+              <div class="text-3xl sm:text-4xl font-black ${scoreTextCls}">${ev.isBrowser ? 'WEB' : `${ev.score}<span class="text-base text-slate-400">/100</span>`}</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Primary Action Bar + Autonomous Patrol Cadence + Safe Threat Simulation Picker -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 pt-2 border-t border-slate-800/90 items-end">
+          <div class="lg:col-span-5 flex flex-wrap items-center gap-2">
+            <button onclick="LegionSecuritySentinel.scanNow(false)" ${sentinelState.scanning ? 'disabled' : ''} class="px-4 py-3 rounded-xl bg-[#10b981] hover:bg-emerald-400 text-slate-950 font-extrabold text-xs sm:text-sm shadow-lg shadow-[#10b981]/20 transition">
+              ${sentinelState.scanning ? 'Scanning 8 Security Vectors...' : 'Run Deep Security & Anti-Spy Scan'}
+            </button>
+            <button onclick="LegionSecuritySentinel.evolveAndSyncNow()" ${sentinelState.synthesizingAi ? 'disabled' : ''} class="px-3.5 py-3 rounded-xl bg-[#090c12] hover:bg-slate-800 border border-[#00d2ff]/50 text-xs sm:text-sm font-bold text-[#00d2ff] transition">
+              ${sentinelState.synthesizingAi ? 'Synthesizing AI Rules...' : 'Sync C2 Intel & Evolve AI Rules'}
+            </button>
+          </div>
+
+          <div class="lg:col-span-3">
+            <label class="block text-[10px] font-mono font-bold uppercase tracking-wider text-slate-400 mb-1">Autonomous AI Patrol Schedule</label>
+            <select onchange="LegionSecuritySentinel.setPatrolInterval(Number(this.value))" class="w-full bg-[#090c12] border border-slate-700 rounded-xl px-3 py-2.5 text-xs font-bold text-white focus:outline-none focus:border-[#00d2ff]">
+              <option value="120" ${br.patrolIntervalSec === 120 ? 'selected' : ''}>Autonomous Watch: Every 2 Minutes</option>
+              <option value="300" ${br.patrolIntervalSec === 300 ? 'selected' : ''}>Autonomous Watch: Every 5 Minutes</option>
+              <option value="900" ${br.patrolIntervalSec === 900 ? 'selected' : ''}>Autonomous Watch: Every 15 Minutes</option>
+              <option value="0" ${br.patrolIntervalSec === 0 ? 'selected' : ''}>Paused (Manual Scan Only)</option>
+            </select>
+          </div>
+
+          <div class="lg:col-span-4">
+            <label class="block text-[10px] font-mono font-bold uppercase tracking-wider text-[#00d2ff] mb-1">Live Audit vs. Threat Detection Demo (Safe)</label>
+            <select onchange="LegionSecuritySentinel.setSimulationMode(this.value)" class="w-full bg-[#090c12] border border-slate-700 rounded-xl px-3 py-2.5 text-xs font-bold text-white focus:outline-none focus:border-[#00d2ff]">
+              <option value="live_real" ${sentinelState.simulationMode === 'live_real' ? 'selected' : ''}>Live Real System Security Audit</option>
+              <option value="sim_remote_spy" ${sentinelState.simulationMode === 'sim_remote_spy' ? 'selected' : ''}>Test Demo: Unauthorized Remote Monitoring (AnyDesk + Live Mic)</option>
+              <option value="sim_trojan_c2" ${sentinelState.simulationMode === 'sim_trojan_c2' ? 'selected' : ''}>Test Demo: Trojan C2 Beaconing + Defender Exclusion + Fake svchost</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Advisory Findings & Step-by-Step Manual Self-Defense Playbooks -->
+      ${findingsHtml}
+
+      <!-- Autonomous AI Sentinel Brain Briefing & Self-Evolving Rule Vault -->
+      <div class="lp-hide-in-essential rounded-3xl bg-[#111622] border border-[#00d2ff]/35 p-5 sm:p-7 shadow-2xl space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-800">
+          <div>
+            <div class="text-[10px] font-mono font-extrabold uppercase tracking-wider text-[#00d2ff]">
+              SELF-AUTONOMOUS THREAT INTELLIGENCE &amp; HEURISTIC RULE BUILDER
+            </div>
+            <h3 class="text-lg sm:text-xl font-black text-white mt-0.5">
+              Autonomous Sentinel AI Briefing &amp; Self-Evolved Behavioral Rules (${br.evolvedRules.length} Learned)
+            </h3>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="LegionSecuritySentinel.resetBaseline()" class="px-3 py-1.5 rounded-xl bg-[#090c12] hover:bg-slate-800 border border-slate-700 text-[11px] font-bold text-slate-300 transition">
+              Re-Learn Clean Baseline
+            </button>
+          </div>
+        </div>
+
+        <div class="rounded-2xl bg-[#090c12] border border-[#00d2ff]/30 p-4 space-y-1.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-[10px] font-mono font-extrabold uppercase text-[#10b981]">Latest Autonomous AI Assessment (${escHtml(br.aiEngineUsed)}):</span>
+            <span class="text-[10px] font-mono text-slate-400">Baseline: ${br.baseline ? `Learned ${escHtml(br.baseline.capturedAt)}` : 'Awaiting First Native Audit'}</span>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">${escHtml(br.aiBriefing)}</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          ${rulesListHtml}
+        </div>
+      </div>
+
+      <!-- 7-Vector Deep Security & Anti-Monitoring Cards Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        ${vectorsGridHtml}
+      </div>
+
+      <!-- Vector 8: Live External Network Connections & Authenticode Signature Table -->
+      <div class="lp-hide-in-essential rounded-3xl bg-[#111622] border border-slate-800/90 p-5 sm:p-7 shadow-2xl space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-800">
+          <div>
+            <div class="text-[10px] font-mono font-extrabold uppercase tracking-wider text-[#00d2ff]">8. LIVE NETWORK &amp; C2 SOCKET INSPECTOR</div>
+            <h3 class="text-lg font-black text-white mt-0.5">Active External Internet Connections Mapped to Process &amp; Digital Signature (${ev.externalConnections.length})</h3>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="LegionSecuritySentinel.setConnFilter('all')" class="px-3 py-1.5 rounded-xl text-xs font-bold transition ${sentinelState.connFilter === 'all' ? 'bg-[#00d2ff] text-slate-950 font-extrabold' : 'bg-[#090c12] border border-slate-700 text-slate-300'}">
+              All External (${ev.externalConnections.length})
+            </button>
+            <button onclick="LegionSecuritySentinel.setConnFilter('flagged')" class="px-3 py-1.5 rounded-xl text-xs font-bold transition ${sentinelState.connFilter === 'flagged' ? 'bg-[#f59e0b] text-slate-950 font-extrabold' : 'bg-[#090c12] border border-slate-700 text-slate-300'}">
+              Unsigned / Flagged Only (${ev.externalConnections.filter(c => c.risk !== 'clean').length})
+            </button>
+          </div>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-slate-800 text-[10px] font-mono uppercase text-slate-400">
+                <th class="py-2 px-3">Process &amp; PID</th>
+                <th class="py-2 px-3">Authenticode Signature</th>
+                <th class="py-2 px-3">Remote IP : Port</th>
+                <th class="py-2 px-3">AI &amp; C2 Assessment</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${connRowsHtml}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Browser / Manual Read-Only Security Audit PowerShell Fallback Drawer -->
+      <details class="lp-hide-in-essential rounded-2xl bg-[#111622] border border-slate-800 p-4 text-xs group">
+        <summary class="cursor-pointer font-extrabold text-slate-200 hover:text-[#00d2ff] flex items-center justify-between">
+          <span>Browser / Portable Mode: 1-Click Read-Only Windows Security Audit Script (Copy &amp; Paste JSON)</span>
+          <span class="group-open:rotate-180 transition-transform font-mono">&#9662;</span>
+        </summary>
+        <div class="mt-3 pt-3 border-t border-slate-800 space-y-3">
+          <p class="text-slate-300 leading-relaxed">
+            Running the Instant-Open HTML in a web browser? Click below to copy a 100% read-only PowerShell command that inspects Defender status, exclusions, RMM remote-monitoring processes, and Authenticode-checked external TCP connections, copies the JSON to your clipboard, and lets Sentinel analyze it offline:
+          </p>
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="copyTab9ReadOnlySecurityScript()" class="px-3.5 py-2 rounded-xl bg-[#00d2ff] text-slate-950 font-extrabold transition">
+              1. Copy Read-Only Security PowerShell Script
+            </button>
+            <button onclick="importTab9SecurityJsonFromTextarea()" class="px-3.5 py-2 rounded-xl bg-[#10b981] text-slate-950 font-extrabold transition">
+              2. Analyze Pasted Security JSON
+            </button>
+          </div>
+          <textarea id="tab9ManualSecurityJsonInput" rows="3" placeholder="Paste Read-Only Security Audit JSON here (Ctrl+V)..." class="w-full rounded-xl bg-[#090c12] border border-slate-700 p-3 font-mono text-xs text-slate-200 focus:outline-none focus:border-[#00d2ff]"></textarea>
+        </div>
+      </details>
+    `;
+  }
+
+  // ==========================================================================
+  // 7. PUBLIC MODULE API & AUTOMATIC INITIALIZATION
+  // ==========================================================================
+  window.LegionSecuritySentinel = {
+    render: renderSecuritySentinelTab,
+    hydrateBrainFromHost: function (hostBrain) {
+      loadBrainLocal();
+      if (hostBrain) mergeBrainObject(hostBrain);
+      scheduleNextAutonomousPatrol();
+      renderSecuritySentinelTab();
+    },
+    onNativeSecurityResult: function (msg) {
+      sentinelState.scanning = false;
+      if (msg && msg.ok && msg.payload) {
+        const p = msg.payload;
+        sentinelState.lastAuditPayload = p;
+        sentinelState.brain.patrolCount++;
+        sentinelState.brain.lastPatrolAt = p.timestamp || nowIsoStamp();
+        if (typeof p.c2FeedIpCount === 'number' && p.c2FeedIpCount > 0) {
+          sentinelState.brain.c2FeedIpCount = p.c2FeedIpCount;
+          sentinelState.brain.lastFeedSyncAt = p.c2FeedSyncedAt || nowIsoStamp();
+        }
+        const addedRules = runAutonomousRuleEvolution(p);
+        sentinelState.lastEvaluated = evaluateSecurityAudit(p);
+        const ev = sentinelState.lastEvaluated;
+        sentinelState.brain.aiBriefing = ev.critCount > 0
+          ? `ALERT: Autonomous Patrol #${sentinelState.brain.patrolCount} detected ${ev.critCount} critical threat/monitoring indicator(s)! Sentinel took zero automatic action — open Tab 9 to follow the step-by-step defensive playbook.`
+          : (ev.warnCount > 0
+              ? `Autonomous Patrol #${sentinelState.brain.patrolCount} inspected ${ev.externalConnections.length} external connection(s) and highlighted ${ev.warnCount} item(s) to verify authorization.${addedRules ? ` Learned ${addedRules} new behavioral rule(s).` : ''}`
+              : `Autonomous Patrol #${sentinelState.brain.patrolCount} verified ${ev.externalConnections.length} external TCP connection(s), 0 unauthorized remote-monitoring tools, 0 Feodo C2 matches, and active Defender shields.${addedRules ? ` Learned ${addedRules} new baseline/drift rule(s).` : ''}`);
+        persistBrain();
+        syncHeaderSecurityBadge();
+        renderSecuritySentinelTab();
+        if (msg.reason === 'manual' && typeof showToast === 'function') {
+          showToast(`Security & Anti-Monitoring Audit finished in ${((p.scanDurationMs || 0) / 1000).toFixed(2)}s (${ev.score}/100)!`, ev.critCount > 0 ? 'error' : (ev.warnCount > 0 ? 'warn' : 'success'));
+        }
+      } else {
+        renderSecuritySentinelTab();
+      }
+    },
+    scanNow: function (syncFeed) {
+      sentinelState.simulationMode = 'live_real';
+      triggerSecurityScan('manual', Boolean(syncFeed));
+    },
+    evolveAndSyncNow: function () {
+      if (sentinelState.simulationMode === 'live_real' && window.LegionDesktop && window.LegionDesktop.isNative) {
+        window.LegionDesktop.runSecurityAuditScan('feed_sync', true);
+      }
+      synthesizeAiThreatRulesNow();
+    },
+    setPatrolInterval: function (sec) {
+      sentinelState.brain.patrolIntervalSec = Number(sec) || 0;
+      persistBrain();
+      scheduleNextAutonomousPatrol();
+      renderSecuritySentinelTab();
+      if (typeof showToast === 'function') {
+        showToast(sentinelState.brain.patrolIntervalSec > 0
+          ? `Autonomous Read-Only Patrol set to every ${Math.round(sentinelState.brain.patrolIntervalSec / 60)} min.`
+          : 'Autonomous background patrol paused (manual scan mode).', 'info');
+      }
+    },
+    setSimulationMode: function (mode) {
+      sentinelState.simulationMode = mode || 'live_real';
+      if (sentinelState.simulationMode === 'live_real') {
+        triggerSecurityScan('manual', false);
+      } else {
+        const sim = buildSimulatedPayload(sentinelState.simulationMode);
+        sentinelState.lastAuditPayload = sim;
+        sentinelState.lastEvaluated = evaluateSecurityAudit(sim);
+        syncHeaderSecurityBadge();
+        renderSecuritySentinelTab();
+        if (typeof showToast === 'function') {
+          showToast('Loaded safe Read-Only Threat Simulation (your real PC baseline was not modified)!', 'warn');
+        }
+      }
+    },
+    setConnFilter: function (flt) {
+      sentinelState.connFilter = flt === 'flagged' ? 'flagged' : 'all';
+      renderSecuritySentinelTab();
+    },
+    resetBaseline: function () {
+      sentinelState.brain.baseline = null;
+      persistBrain();
+      triggerSecurityScan('manual', false);
+      if (typeof showToast === 'function') {
+        showToast('Cleared baseline — re-learning clean baseline from live system scan!', 'info');
+      }
+    },
+    getReportSnapshot: function () {
+      if (!sentinelState.lastEvaluated) {
+        const initP = sentinelState.lastAuditPayload || buildBrowserFallbackPayload();
+        sentinelState.lastEvaluated = evaluateSecurityAudit(initP);
+      }
+      const ev = sentinelState.lastEvaluated;
+      const br = sentinelState.brain;
+      return {
+        score: ev.score,
+        verdictLabel: ev.verdictLabel,
+        findings: ev.findings,
+        vectors: ev.vectors,
+        externalCount: ev.externalConnections.length,
+        evolvedRulesCount: br.evolvedRules.length,
+        totalRules: BUILTIN_SIGNATURE_COUNT + br.evolvedRules.length,
+        patrolLabel: br.patrolIntervalSec > 0 ? `Auto-Watch Every ${Math.round(br.patrolIntervalSec / 60)}m (Read-Only)` : 'Manual Patrol (Read-Only)'
+      };
+    }
+  };
+
+  // Boot initialize
+  loadBrainLocal();
+  scheduleNextAutonomousPatrol();
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => { renderSecuritySentinelTab(); });
+  } else {
+    renderSecuritySentinelTab();
+  }
+})();
 </script>
 </body>
 </html>

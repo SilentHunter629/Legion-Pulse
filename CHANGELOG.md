@@ -1,6 +1,6 @@
 # Legion Pulse — Official Version & Improvement Repository
 
-**Current Version:** `v13.02` (2026-12-07)  
+**Current Version:** `v14.00` (2026-12-07)  
 **Versioning Policy:** Major architectural/feature milestones increment X.00; Minor enhancements and fixes increment .XX and roll up under their parent Major Release.  
 **License:** Free-to-Use Product (**Not Open-Source** • All Rights Reserved by **Silent Hunter**)  
 **Credits:** Designed by **Silent Hunter** • Powered by **Google Antigravity**
@@ -8,6 +8,9 @@
 ---
 
 ## Release & Improvement History
+
+### v14.00 — *Major Release* (2026-12-07)
+- **v14.00 (Tab 9 Autonomous AI Anti-Virus, Trojan & Remote-Monitoring Sentinel — Strictly 100% Read-Only Advisory Mode):** Added dedicated **Tab 9 (`9. Security AI`)** strictly locked to **Identify, Inform & Assist Only ("Zero Auto-Action")** — never deletes files, kills processes, blocks network traffic, or changes settings without the user. Includes a fast parallel 8-vector native C# audit scanning: (1) Microsoft Defender real-time/tamper protection, 30-day threat alerts & stealth folder/process exclusions; (2) 32+ active Remote Monitoring / RMM / screen-sharing agents (`AnyDesk`, `TeamViewer`, `RustDesk`, `ScreenConnect`, `VNC`, `Splashtop`, `LogMeIn`, `MeshAgent`, etc.) plus open `RDP`/`VNC`/`SSH`/`WinRM`/RAT ports; (3) every `ESTABLISHED` external TCP connection mapped to its owning PID, executable path, **Authenticode Digital Signature**, LOLBin/drop-folder risk & live **Abuse.ch Feodo Botnet/Trojan C2 IP blocklist**; (4) `Run`/`RunOnce`, `Winlogon` & `IFEO` debugger persistence hijacks; (5) live Webcam & Microphone active stream spyware/eavesdropping detection (`CapabilityAccessManager`); (6) `hosts` file & WinINET Proxy/PAC MITM traffic hijacks; and (7) masquerading system processes (`svchost`/`lsass`/`csrss` outside `C:\Windows`) & PowerShell AMSI warnings (`Event 4104`) — paired with a **Self-Autonomous AI Sentinel Brain** that continuously patrols on a configurable schedule, syncs live C2 threat feeds, learns your PC's clean baseline, synthesizes persistent behavioral detection rules (offline or via Gemini/Ollama AI), integrates with **Silent Hunter Chat**, and exports as filterable **Section 9** in the Unified Full-Health Report.
 
 ### v13.00 — *Major Release* (2026-12-03)
 - **v13.00 (Detected Computer Visual Showcase — Studio Match, Web Model Finder & Custom Photo Upload):** Added a hybrid Detected Computer Visual Showcase card across Tab 1 (visible in Essential, Normal & Advanced modes), Tab 8 Capabilities Studio, and Unified Full-Health Report headers — automatically matching and displaying a crisp studio hardware photo for the detected computer archetype (Slim Ultrabook / Aura Edition, Gaming Laptop, Unibody Pro Laptop, 2-in-1 Detachable, Mini Desktop, or Tempered-Glass Desktop Tower) completely offline, plus 1-click **Find Web Model Photo** (Wikimedia Commons search with local caching) and 1-click **Upload My PC Photo**.
