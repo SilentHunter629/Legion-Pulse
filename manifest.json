@@ -1,13 +1,13 @@
 {
-    "version":  "14.00",
-    "publishedAt":  "2026-12-07 11:40:45",
-    "fileName":  "Legion Pulse v14.00 - All-In-One Hardware Health, Driver, OS \u0026 DIY Diagnostic Suite.exe",
-    "downloadUrl":  "https://github.com/SilentHunter629/Legion-Pulse/releases/download/v14.00/LegionPulse-Latest.exe",
-    "zipDownloadUrl":  "https://github.com/SilentHunter629/Legion-Pulse/releases/download/v14.00/Legion-Pulse-v14.00-Read-Only-Windows.zip",
-    "instantHtmlUrl":  "https://github.com/SilentHunter629/Legion-Pulse/releases/download/v14.00/Legion-Pulse-v14.00-Instant-Open-Mac-and-PC.html",
+    "version":  "15.00",
+    "publishedAt":  "2026-12-07 12:35:00",
+    "fileName":  "Legion Pulse v15.00 - All-In-One Hardware Health, Driver, OS \u0026 DIY Diagnostic Suite.exe",
+    "downloadUrl":  "https://github.com/SilentHunter629/Legion-Pulse/releases/download/v15.00/LegionPulse-Latest.exe",
+    "zipDownloadUrl":  "https://github.com/SilentHunter629/Legion-Pulse/releases/download/v15.00/Legion-Pulse-v15.00-Read-Only-Windows.zip",
+    "instantHtmlUrl":  "https://github.com/SilentHunter629/Legion-Pulse/releases/download/v15.00/Legion-Pulse-v15.00-Instant-Open-Mac-and-PC.html",
     "webAppUrl":  "https://silenthunter629.github.io/Legion-Pulse/",
-    "sha256":  "2836A22E02BD20791634DC495B4E94DC4C457F71DA259B0DF1FA6BC0259AF8FD",
+    "sha256":  "C3D7A0FE5EABAF48AD6A83C8681F1986EE159F973D280D45380547D862413FCA",
     "githubUrl":  "https://github.com/SilentHunter629/Legion-Pulse",
     "credits":  "Designed by Silent Hunter • Powered by Google Antigravity",
-    "notes":  "v14.00 Major Release: Added Tab 9 Autonomous AI Anti-Virus, Trojan \u0026 Remote-Monitoring Sentinel strictly locked to 100% Read-Only Advisory Mode (identifies, informs \u0026 guides without ever altering files, processes, or settings) — 8-vector parallel native C# security audit (Defender + Tamper + Stealth Exclusions, 32+ RMM/Remote-Control agents \u0026 RDP/VNC/SSH/RAT ports, Authenticode + Abuse.ch Feodo C2 IP socket inspector, Run/Winlogon/IFEO persistence, live Webcam/Microphone stream detector, Hosts/Proxy/PAC MITM audit, and Masquerading/AMSI checks) with a self-learning Autonomous Sentinel Brain that continuously patrols and evolves behavioral rules."
+    "notes":  "v15.00 Major Release: Upgraded Tab 9 Security Sentinel into a 14-Vector Autonomous Self-Learning, Self-Patching \u0026 Self-Protecting Defense Engine (100% Read-Only Host Lock) — MITRE ATT\u0026CK Multi-Stage Kill-Chain Correlator, 6-Feed Live Threat Auto-Patcher (~7,600+ C2 IPs + ~950+ URLhaus/OpenPhish Domains) + Team Cymru 30-Engine Malware Hash Registry (MHR) DNS Verifier, PE Shannon Byte Entropy Crypter Scanner, Process Command-Line \u0026 Parent-Child Tree Hunter, Scheduled Tasks XML \u0026 Windows Services Implant Auditors, Fileless WMI Subscription Guard, Browser Spyware Extension Auditor, Live DNS Cache Threat Hunter, and SHA-256 Dual-Vault + In-Process Anti-DLL-Injection Self-Protection."
 }
