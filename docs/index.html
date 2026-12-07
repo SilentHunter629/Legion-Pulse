@@ -671,7 +671,7 @@
               ALL 8 TABS UNIFIED &bull; INCL. STRESS, GAMERS &amp; CAPABILITIES
             </span>
             <span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-[#00d2ff]/15 text-[#00d2ff] border border-[#00d2ff]/35">
-              v<span class="publish-ver-span">13.00</span> &bull; FILTERABLE
+              v<span class="publish-ver-span">13.01</span> &bull; FILTERABLE
             </span>
           </div>
           <h2 id="fhModalTitle" class="text-xl sm:text-2xl font-black text-white mt-1">
@@ -1424,7 +1424,7 @@
       <aside id="appSlideMenuDrawer" class="w-full max-w-md h-full bg-[#111622] border-l border-slate-800 shadow-2xl p-5 sm:p-6 overflow-y-auto space-y-5" onclick="event.stopPropagation()">
         <div class="flex items-center justify-between gap-3 pb-3.5 border-b border-slate-800">
           <div>
-            <span class="text-[10px] font-mono font-extrabold uppercase tracking-wider text-[#00d2ff]">LEGION PULSE v<span class="publish-ver-span">13.00</span></span>
+            <span class="text-[10px] font-mono font-extrabold uppercase tracking-wider text-[#00d2ff]">LEGION PULSE v<span class="publish-ver-span">13.01</span></span>
             <h2 class="text-lg sm:text-xl font-black text-white">Suite Menu &amp; Themes</h2>
           </div>
           <button onclick="closeAppSlideMenu()" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-bold text-white transition">
@@ -1448,7 +1448,7 @@
           <div class="grid grid-cols-2 gap-2 pt-0.5">
             <button id="headerBackendBtn" onclick="closeAppSlideMenu(); openBackendCenter()" class="py-2.5 px-3 rounded-xl bg-[#090c12] hover:bg-slate-800 border border-slate-700 text-xs font-bold text-slate-200 transition flex items-center justify-center gap-1.5">
               <span id="headerNetDot" class="w-2 h-2 rounded-full bg-slate-400 shrink-0"></span>
-              <span id="headerBackendLabel" class="truncate">Updates &bull; v13.00</span>
+              <span id="headerBackendLabel" class="truncate">Updates &bull; v13.01</span>
             </button>
 
             <button id="headerGithubBtn" onclick="closeAppSlideMenu(); openOfficialGithubDownload()" class="py-2.5 px-3 rounded-xl bg-[#090c12] hover:bg-slate-800 border border-[#00d2ff]/45 text-xs font-extrabold text-[#00d2ff] transition flex items-center justify-center gap-1.5">
@@ -2407,7 +2407,7 @@
   <footer class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-24 mt-8 border-t border-slate-800/80 text-xs text-slate-400 space-y-3">
     <div class="flex flex-col sm:flex-row items-center justify-between gap-3">
       <div id="footerBrandText">
-        <strong class="text-slate-300">Legion Pulse <span id="footerVersionSpan">v13.00</span> All-In-One Diagnostic Tool</strong> &mdash; Designed by <strong class="text-[#00d2ff]">Silent Hunter</strong> &bull; Powered by <strong class="text-[#ff3b5c]">Google Antigravity</strong>
+        <strong class="text-slate-300">Legion Pulse <span id="footerVersionSpan">v13.01</span> All-In-One Diagnostic Tool</strong> &mdash; Designed by <strong class="text-[#00d2ff]">Silent Hunter</strong> &bull; Powered by <strong class="text-[#ff3b5c]">Google Antigravity</strong>
       </div>
       <div class="flex flex-wrap items-center gap-3">
         <span>100% Offline-First Engine &bull; Windows, Linux &amp; macOS</span>
@@ -2484,10 +2484,17 @@
   <!-- ===================================================================== -->
   <script data-inlined="version-history.js">
 // Auto-generated from version.json
-window.LEGION_APP_VERSION = "13.00";
-window.LEGION_APP_UPDATED_AT = "2026-12-03";
+window.LEGION_APP_VERSION = "13.01";
+window.LEGION_APP_UPDATED_AT = "2026-12-07";
 window.LEGION_DEFAULT_GITHUB_URL = "https://github.com/SilentHunter629/Legion-Pulse";
 window.LEGION_VERSION_CHANGELOG = [
+  {
+    "version": "13.01",
+    "type": "Minor",
+    "date": "2026-12-07",
+    "title": "Tab 2 Smart Intel/OEM Driver Verification, Dual-GPU iGPU Refresh & Real Online Update Scan",
+    "summary": "Fixed false Intel driver warnings on Tab 2 caused by strict offline INF age cutoffs on OEM-validated drivers, wired Deep Online OS Update Scan to real Windows Update catalog verification, added dual-GPU (dGPU + Intel/AMD iGPU) live detection with virtual-adapter filtering, fixed stale cached driver history on boot, and wired up Tab 2 OS Update and Intel iGPU action buttons."
+  },
   {
     "version": "13.00",
     "type": "Major",
@@ -2702,9 +2709,9 @@ window.LEGION_VERSION_CHANGELOG = [
 window.LEGION_VERSION_GROUPS = [
   {
     "majorNum": 13,
-    "headerVersion": "13.00",
+    "headerVersion": "13.01",
     "sectionLabel": "Major Release",
-    "dateSpan": "2026-12-03",
+    "dateSpan": "2026-12-03 – 2026-12-07",
     "anchor": {
       "version": "13.00",
       "type": "Major",
@@ -2712,8 +2719,16 @@ window.LEGION_VERSION_GROUPS = [
       "title": "Detected Computer Visual Showcase (Studio Match + Web Model Photo Finder + Custom Rig Upload)",
       "summary": "Added a hybrid Detected Computer Visual Showcase card across Tab 1 (all 3 view depths: Essential, Normal, Advanced), Tab 8 Capabilities Studio, and Unified Full-Health Report headers: automatically displays a high-contrast studio hardware photo matched to the detected edition, model line & chassis (Slim Ultrabook/Aura Edition, Gaming Laptop, Unibody Pro Laptop, 2-in-1 Detachable, Mini Desktop, or Tempered-Glass Desktop Tower), plus 1-click Wikimedia Commons Web Model Photo search & cycling and 1-click Upload My PC Photo saved locally."
     },
-    "minorsAsc": [],
-    "minorRangeLabel": ""
+    "minorsAsc": [
+      {
+        "version": "13.01",
+        "type": "Minor",
+        "date": "2026-12-07",
+        "title": "Tab 2 Smart Intel/OEM Driver Verification, Dual-GPU iGPU Refresh & Real Online Update Scan",
+        "summary": "Fixed false Intel driver warnings on Tab 2 caused by strict offline INF age cutoffs on OEM-validated drivers, wired Deep Online OS Update Scan to real Windows Update catalog verification, added dual-GPU (dGPU + Intel/AMD iGPU) live detection with virtual-adapter filtering, fixed stale cached driver history on boot, and wired up Tab 2 OS Update and Intel iGPU action buttons."
+      }
+    ],
+    "minorRangeLabel": "v13.01"
   },
   {
     "majorNum": 12,
@@ -3075,9 +3090,9 @@ window.LEGION_LOGO_DATA_URI = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAA
       cpuLoadPct: 6,
       gpuName: 'Intel(R) Arc(TM) 140V GPU (8GB)',
       gpuVendor: 'Intel',
-      gpuDriverVersion: '32.0.101.8132',
-      gpuDriverDate: '2026-10-29',
-      gpuDriverAgeDays: 34,
+      gpuDriverVersion: '32.0.101.9175',
+      gpuDriverDate: '2026-11-04',
+      gpuDriverAgeDays: 33,
       igpuName: '',
       igpuDriverVersion: '',
       igpuDriverDate: '',
@@ -4890,6 +4905,10 @@ window.LEGION_LOGO_DATA_URI = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAA
       const drvVer = d.gpuDriverVersion || (isPartialWeb ? 'WebGL' : 'Installed');
       const drvDate = d.gpuDriverDate || '';
       const drvAge = computeCalendarAgeDays(drvDate, d.gpuDriverAgeDays, isPreview);
+      const isIntelGpu = vendor === 'Intel' || /intel|arc|iris|uhd/i.test(gpuName);
+      const isOemOrIntegrated = isIntelGpu || /integrated|radeon\(tm\)\s*graphics|adreno/i.test(gpuName);
+      const onlineVerifiedClean = Boolean(d.onlineUpdateChecked) && !Boolean(d.onlineDriverUpdatePending);
+      const onlineDriverPending = Boolean(d.onlineDriverUpdatePending);
 
       let status = 'healthy';
       let headline = isPartialWeb ? `${vendor} WebGL Renderer Active (Driver Date Sandboxed)` : `${vendor} Graphics Driver Current`;
@@ -4901,11 +4920,37 @@ window.LEGION_LOGO_DATA_URI = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAA
         status = 'fail';
         headline = 'Missing Dedicated GPU Driver (Basic Adapter Active)!';
         impact = 'Windows is running on the fallback Microsoft Basic Display Adapter—3D acceleration, high refresh rates, and gaming FPS are disabled until you install your GPU driver!';
-      } else if (drvAge !== null && drvAge > 240) {
+      } else if (onlineDriverPending) {
+        status = 'warn';
+        headline = `Pending ${vendor} Graphics Driver Update Available via Windows Update`;
+        impact = `Windows Update catalog detected a newer graphics/display driver ready to install for ${gpuName}.`;
+      } else if (onlineVerifiedClean && (drvAge === null || drvAge <= 540)) {
+        status = 'healthy';
+        headline = (drvAge !== null && drvAge > 150)
+          ? `${vendor} Graphics Driver Verified Up to Date (Windows Update Confirmed)`
+          : `${vendor} Graphics Driver Current`;
+        impact = (drvAge !== null && drvAge > 150)
+          ? `Driver ${drvVer}${drvDate ? ' (' + drvDate + ', ' + drvAge + 'd INF date)' : ''} has no newer updates queued in Windows Update. Laptop OEM-validated ${vendor} drivers often carry an older INF build date than generic releases — your graphics driver is healthy and current.`
+          : `Driver ${drvVer}${drvDate ? ' (Released ' + drvDate + ')' : ''} is verified current with no pending updates.`;
+      } else if (isOemOrIntegrated) {
+        if (drvAge !== null && drvAge > 450) {
+          status = 'fail';
+          headline = `Outdated ${vendor} Driver (${drvAge} Days Old)!`;
+          impact = `Driver ${drvVer} (${drvDate}) is over ${Math.round(drvAge / 30)} months old. Check ${profile.oemUtility} or ${vendor} Driver & Support Assistant for a newer graphics build.`;
+        } else if (drvAge !== null && drvAge > 270) {
+          status = 'warn';
+          headline = `Check ${vendor} / ${profile.oemUtility} for Graphics Update (${drvAge}d INF Date)`;
+          impact = `Driver ${drvVer} (${drvDate}) carries a ${drvAge}-day-old INF date. OEM-validated ${vendor} laptop drivers sometimes lag behind generic releases — click Deep Online OS Update Scan or check ${profile.oemUtility} / Intel Driver & Support Assistant to confirm.`;
+        } else if (drvAge !== null && drvAge > 120) {
+          status = 'healthy';
+          headline = `${vendor} Graphics Driver Healthy (OEM / WHQL Current)`;
+          impact = `Driver ${drvVer} (${drvDate}, ${drvAge}d INF date) is within the normal OEM-validated ${vendor} release window. Run Deep Online OS Update Scan anytime to cross-check Windows Update.`;
+        }
+      } else if (drvAge !== null && drvAge > 300) {
         status = 'fail';
         headline = `Outdated ${vendor} Driver (${drvAge} Days Old)!`;
         impact = `Driver ${drvVer} (${drvDate}) is over ${Math.round(drvAge / 30)} months old. Updating ${vendor} drivers delivers major DirectX 12 / Vulkan shader, DLSS/FSR frame-gen, and game stutter fixes.`;
-      } else if (drvAge !== null && drvAge > 120) {
+      } else if (drvAge !== null && drvAge > 150) {
         status = 'warn';
         headline = `Newer ${vendor} Performance Driver Likely Available (${drvAge}d Old)`;
         impact = `Driver ${drvVer} (${drvDate}) is ${drvAge} days old. Checking ${vendor} for the latest Game Ready / WHQL release is recommended for newer games.`;
@@ -4934,15 +4979,24 @@ window.LEGION_LOGO_DATA_URI = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAA
       const igpuDate = d.igpuDriverDate || '';
       const igpuAge = computeCalendarAgeDays(igpuDate, d.igpuDriverAgeDays, isPreview);
       const igpuVendor = igpuName.toUpperCase().includes('AMD') ? 'AMD' : 'Intel';
+      const onlineVerifiedClean = Boolean(d.onlineUpdateChecked) && !Boolean(d.onlineDriverUpdatePending);
 
       let status = 'healthy';
       let headline = 'Hybrid Integrated GPU Driver Healthy';
       let impact = 'Handles desktop compositing, Optimus power-saving handoff, and hardware video decode smoothly.';
 
-      if (igpuAge !== null && igpuAge > 140) {
+      if (onlineVerifiedClean && (igpuAge === null || igpuAge <= 540)) {
+        status = 'healthy';
+        headline = `Hybrid Integrated ${igpuVendor} Driver Verified Current`;
+        impact = `Verified against Windows Update with no pending display driver updates. OEM-validated ${igpuVendor} iGPU drivers commonly carry older INF dates while remaining fully up to date.`;
+      } else if (igpuAge !== null && igpuAge > 300) {
         status = 'warn';
-        headline = `Integrated ${igpuVendor} Display Driver is ${igpuAge} Days Old`;
-        impact = `Your ${igpuName} driver (${igpuVer}${igpuDate ? ', ' + igpuDate : ''}) manages Hybrid/Optimus panel handoff and unplugged battery efficiency—check ${profile.oemUtility} or ${igpuVendor} for an updated build.`;
+        headline = `Integrated ${igpuVendor} Display Driver INF is ${igpuAge} Days Old`;
+        impact = `Your ${igpuName} driver (${igpuVer}${igpuDate ? ', ' + igpuDate : ''}) manages Hybrid/Optimus panel handoff and battery efficiency. OEM-certified builds can lag behind generic releases — check ${profile.oemUtility} or ${igpuVendor} to confirm whether a newer build is offered.`;
+      } else if (igpuAge !== null && igpuAge > 140) {
+        status = 'healthy';
+        headline = `Hybrid Integrated ${igpuVendor} Driver Healthy (OEM Validated)`;
+        impact = `Driver ${igpuVer} (${igpuDate}) is within the normal OEM-validated integrated graphics lifecycle.`;
       }
 
       items.push({
@@ -5409,9 +5463,10 @@ window.LEGION_LOGO_DATA_URI = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAA
       "$ramSpeed = if ($sticks.Count -gt 0) { $sticks[0].ConfiguredClockSpeed } else { 0 }",
       "$isSoldered = [bool](($sticks.Count -gt 0 -and $sticks[0].FormFactor -eq 13) -or ([string]$cpu.Name -match '2[23568][68]V|Snapdragon'))",
       "",
-      "$videoCtrls = @(Get-CimInstance Win32_VideoController)",
+      "$videoCtrls = @(Get-CimInstance Win32_VideoController | Where-Object { $_.Name -and $_.Name -notmatch 'Basic Display|Remote Display|Virtual Display|Citrix|Parsec|IddSample|Meta Virtual' })",
       "$gpuCtrl = $videoCtrls | Where-Object { $_.Name -match 'NVIDIA|RTX|GTX|Radeon RX|Arc|Qualcomm|Adreno' } | Select-Object -First 1",
       "if (-not $gpuCtrl -and $videoCtrls.Count -gt 0) { $gpuCtrl = $videoCtrls[0] }",
+      "$igpuCtrl = if ($gpuCtrl -and $gpuCtrl.Name -match 'NVIDIA|RTX|GTX|Radeon RX') { $videoCtrls | Where-Object { $_.DeviceID -ne $gpuCtrl.DeviceID -and $_.Name -match 'Intel|Radeon' } | Select-Object -First 1 } else { $null }",
       "$gpuName = if ($gpuCtrl -and $gpuCtrl.Name) { [string]$gpuCtrl.Name } else { 'Integrated Graphics' }",
       "$gpuTemp = $null",
       "$pcieGen = 'Idle'",
@@ -5469,6 +5524,8 @@ window.LEGION_LOGO_DATA_URI = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAA
       "$hf = Get-HotFix | Where-Object { $_.InstalledOn } | Sort-Object InstalledOn -Descending | Select-Object -First 1",
       "$biosDtUtc = if ($bios -and $bios.ReleaseDate) { $bios.ReleaseDate.ToUniversalTime().ToString('yyyy-MM-dd') } else { '' }",
       "$gpuDrvUtc = if ($gpuCtrl -and $gpuCtrl.DriverDate) { $gpuCtrl.DriverDate.ToUniversalTime().ToString('yyyy-MM-dd') } else { '' }",
+      "$igpuDrvUtc = if ($igpuCtrl -and $igpuCtrl.DriverDate) { $igpuCtrl.DriverDate.ToUniversalTime().ToString('yyyy-MM-dd') } else { '' }",
+      "$pendingReboot = [bool]((Test-Path 'HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Component Based Servicing\\RebootPending') -or (Test-Path 'HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\WindowsUpdate\\Auto Update\\RebootRequired'))",
       "$sysVol = Get-Volume -DriveLetter C -ErrorAction SilentlyContinue",
       "$ssdTotGB = if ($sysVol -and $sysVol.Size -gt 0) { [math]::Round($sysVol.Size / 1GB, 1) } elseif ($disk -and $disk.Size -gt 0) { [math]::Round($disk.Size / 1GB, 1) } else { 512 }",
       "$ssdFreeGB = if ($sysVol -and $sysVol.SizeRemaining -gt 0) { [math]::Round($sysVol.SizeRemaining / 1GB, 1) } else { 120 }",
@@ -5514,6 +5571,10 @@ window.LEGION_LOGO_DATA_URI = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAA
       "    gpuName          = [string]$gpuName",
       "    gpuDriverVersion = if ($gpuCtrl -and $gpuCtrl.DriverVersion) { [string]$gpuCtrl.DriverVersion } else { '' }",
       "    gpuDriverDate    = $gpuDrvUtc",
+      "    igpuName         = if ($igpuCtrl -and $igpuCtrl.Name) { [string]$igpuCtrl.Name } else { '' }",
+      "    igpuDriverVersion = if ($igpuCtrl -and $igpuCtrl.DriverVersion) { [string]$igpuCtrl.DriverVersion } else { '' }",
+      "    igpuDriverDate   = $igpuDrvUtc",
+      "    pendingReboot    = $pendingReboot",
       "    gpuTempC         = $gpuTemp",
       "    pcieGen          = [string]$pcieGen",
       "    pcieWidth        = [string]$pcieWidth",
@@ -6125,6 +6186,9 @@ window.LEGION_LOGO_DATA_URI = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAA
         pendingReboot: Boolean(rawInput.pendingReboot),
         pendingUpdateCount: safeNum(rawInput.pendingUpdateCount, 0),
         pendingUpdates: Array.isArray(rawInput.pendingUpdates) ? rawInput.pendingUpdates.map(String) : [],
+        onlineUpdateChecked: Boolean(rawInput.onlineUpdateChecked),
+        onlineDriverUpdatePending: Boolean(rawInput.onlineDriverUpdatePending),
+        intelDriverManagerDetected: Boolean(rawInput.intelDriverManagerDetected),
         powerPlan: String(rawInput.powerPlan || 'Balanced'),
         cpuName: String(rawInput.cpuName || 'Processor'),
         cpuCores: safeNum(rawInput.cpuCores, 0),
@@ -21328,8 +21392,10 @@ window.LEGION_LOGO_DATA_URI = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAA
   window.triggerSystemUpdateAction = function (actionCode, param) {
     if (window.LegionImprovementsRepo && typeof window.LegionImprovementsRepo.logAction === 'function') {
       const actionLabels = {
+        os_updates: { cat: 'os_drivers', badge: 'OS UPDATE LAUNCHED', title: 'Opened System OS Update Center', after: 'Checking Updates' },
         windows_update: { cat: 'os_drivers', badge: 'OS UPDATE LAUNCHED', title: 'Opened System OS Update Center', after: 'Checking Updates' },
         gpu_driver: { cat: 'os_drivers', badge: 'DRIVER DOWNLOAD OPENED', title: `Opened Official GPU Driver Download (${param || 'Graphics'})`, after: 'Driver Portal' },
+        igpu_driver: { cat: 'os_drivers', badge: 'IGPU DRIVER PORTAL OPENED', title: `Opened Integrated GPU Driver Portal (${param || 'Intel / OEM'})`, after: 'Driver Portal' },
         oem_bios: { cat: 'os_drivers', badge: 'OEM BIOS PORTAL OPENED', title: `Opened Official Firmware / BIOS Support (${param || 'OEM'})`, after: 'BIOS Support' },
         set_power_balanced: { cat: 'performance', badge: 'POWER PLAN APPLIED', title: 'Applied 1-Click Balanced Power Optimization', after: 'Balanced Active ✓' },
         startup_apps: { cat: 'performance', badge: 'STARTUP APPS OPENED', title: 'Opened OS Startup Apps Manager', after: 'Startup Tuned' }
@@ -21358,8 +21424,8 @@ window.LEGION_LOGO_DATA_URI = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAA
     // Browser preview fallback
     const p = String(param || '').toLowerCase();
     let url = 'https://www.nvidia.com/en-us/drivers/';
-    if (actionCode === 'gpu_driver' && p.includes('amd')) url = 'https://www.amd.com/en/support';
-    else if (actionCode === 'gpu_driver' && p.includes('intel')) url = 'https://www.intel.com/content/www/us/en/download-center/home.html';
+    if ((actionCode === 'gpu_driver' || actionCode === 'igpu_driver') && p.includes('amd')) url = 'https://www.amd.com/en/support';
+    else if ((actionCode === 'gpu_driver' || actionCode === 'igpu_driver') && p.includes('intel')) url = 'https://www.intel.com/content/www/us/en/support/detect.html';
     else if (actionCode === 'oem_bios' && p.includes('dell')) url = 'https://www.dell.com/support/home/';
     else if (actionCode === 'oem_bios' && p.includes('hp')) url = 'https://support.hp.com/drivers';
     else if (actionCode === 'oem_bios' && p.includes('asus')) url = 'https://www.asus.com/support/download-center/';
@@ -21754,9 +21820,21 @@ window.LEGION_LOGO_DATA_URI = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAA
 
       if (validDiskScans.length >= 2) {
         state.history = validDiskScans;
-        if (msg.display && state.history[0] && state.history[0].sourceType !== 'Fault Detector Preset' && state.history[0].sourceType !== 'Multi-Brand Preview') {
+        if (state.history[0] && state.history[0].sourceType !== 'Fault Detector Preset' && state.history[0].sourceType !== 'Multi-Brand Preview') {
+          const curData = state.history[0].data || {};
+          const merged = Object.assign({}, curData);
+          if (msg.display) merged.displayHz = Number(msg.display.currentHz) || state.browser.displayHz;
+          const liveModelMatch = !hostModel || !curData.model || String(curData.model).trim().toLowerCase() === hostModel;
+          if (hostHw && liveModelMatch && (hostHw.gpuDriverVersion || hostHw.gpuDriverDate)) {
+            if (hostHw.gpuName) merged.gpuName = hostHw.gpuName;
+            if (hostHw.gpuDriverVersion) merged.gpuDriverVersion = hostHw.gpuDriverVersion;
+            if (hostHw.gpuDriverDate) merged.gpuDriverDate = hostHw.gpuDriverDate;
+            if (hostHw.igpuName !== undefined) merged.igpuName = hostHw.igpuName || '';
+            if (hostHw.igpuDriverVersion !== undefined) merged.igpuDriverVersion = hostHw.igpuDriverVersion || '';
+            if (hostHw.igpuDriverDate !== undefined) merged.igpuDriverDate = hostHw.igpuDriverDate || '';
+          }
           state.history[0] = evaluateHardwareScan(
-            Object.assign({}, state.history[0].data, { displayHz: Number(msg.display.currentHz) || state.browser.displayHz }),
+            merged,
             {
               id: state.history[0].id,
               label: state.history[0].label,

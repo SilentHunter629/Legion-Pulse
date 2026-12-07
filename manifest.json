@@ -1,13 +1,13 @@
 {
-    "version":  "13.00",
-    "publishedAt":  "2026-12-03 15:49:02",
-    "fileName":  "Legion Pulse v13.00 - All-In-One Hardware Health, Driver, OS \u0026 DIY Diagnostic Suite.exe",
-    "downloadUrl":  "https://github.com/SilentHunter629/Legion-Pulse/releases/download/v13.00/LegionPulse-Latest.exe",
-    "zipDownloadUrl":  "https://github.com/SilentHunter629/Legion-Pulse/releases/download/v13.00/Legion-Pulse-v13.00-Read-Only-Windows.zip",
-    "instantHtmlUrl":  "https://github.com/SilentHunter629/Legion-Pulse/releases/download/v13.00/Legion-Pulse-v13.00-Instant-Open-Mac-and-PC.html",
+    "version":  "13.01",
+    "publishedAt":  "2026-12-07 11:06:00",
+    "fileName":  "Legion Pulse v13.01 - All-In-One Hardware Health, Driver, OS & DIY Diagnostic Suite.exe",
+    "downloadUrl":  "https://github.com/SilentHunter629/Legion-Pulse/releases/download/v13.01/LegionPulse-Latest.exe",
+    "zipDownloadUrl":  "https://github.com/SilentHunter629/Legion-Pulse/releases/download/v13.01/Legion-Pulse-v13.01-Read-Only-Windows.zip",
+    "instantHtmlUrl":  "https://github.com/SilentHunter629/Legion-Pulse/releases/download/v13.01/Legion-Pulse-v13.01-Instant-Open-Mac-and-PC.html",
     "webAppUrl":  "https://silenthunter629.github.io/Legion-Pulse/",
-    "sha256":  "6EDBBDDE5F3CECDDC5219D70ABE455A71390AD1698EE2CB91E7BDA045ADF0BCB",
+    "sha256":  "1BBBCE03B06C996641832AB60FF8AF7C381DC0BF025142B62E68498D9C0C229A",
     "githubUrl":  "https://github.com/SilentHunter629/Legion-Pulse",
     "credits":  "Designed by Silent Hunter • Powered by Google Antigravity",
-    "notes":  "v13.00 Major Release: Added Detected Computer Visual Showcase (offline studio product photos matched to detected laptop/Aura/Mac/2-in-1/mini/tower archetype + 1-click Wikimedia Commons Web Model Photo finder + 1-click Upload My PC Photo) across Tab 1, Tab 8, and Unified Full-Health Report headers, alongside Audio \u0026 Speaker Studio, Display Quality Scale, Touch Screen detector, 3-Tier Info Modes, and Whole-App 32-Language Translation."
+    "notes":  "v13.01 Fix Release: Fixed false Intel driver warnings on Tab 2 caused by strict offline INF age cutoffs on OEM-validated drivers, wired Deep Online OS Update Scan to real Windows Update catalog verification, added dual-GPU (dGPU + Intel/AMD iGPU) live detection with virtual-adapter filtering, fixed stale cached driver history on startup, and wired up Tab 2 OS Update and Intel iGPU action buttons."
 }
