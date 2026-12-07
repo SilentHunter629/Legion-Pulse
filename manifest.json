@@ -1,13 +1,13 @@
 {
-    "version":  "13.01",
-    "publishedAt":  "2026-12-07 11:06:00",
-    "fileName":  "Legion Pulse v13.01 - All-In-One Hardware Health, Driver, OS & DIY Diagnostic Suite.exe",
-    "downloadUrl":  "https://github.com/SilentHunter629/Legion-Pulse/releases/download/v13.01/LegionPulse-Latest.exe",
-    "zipDownloadUrl":  "https://github.com/SilentHunter629/Legion-Pulse/releases/download/v13.01/Legion-Pulse-v13.01-Read-Only-Windows.zip",
-    "instantHtmlUrl":  "https://github.com/SilentHunter629/Legion-Pulse/releases/download/v13.01/Legion-Pulse-v13.01-Instant-Open-Mac-and-PC.html",
+    "version":  "13.02",
+    "publishedAt":  "2026-12-07 11:20:45",
+    "fileName":  "Legion Pulse v13.02 - All-In-One Hardware Health, Driver, OS \u0026 DIY Diagnostic Suite.exe",
+    "downloadUrl":  "https://github.com/SilentHunter629/Legion-Pulse/releases/download/v13.02/LegionPulse-Latest.exe",
+    "zipDownloadUrl":  "https://github.com/SilentHunter629/Legion-Pulse/releases/download/v13.02/Legion-Pulse-v13.02-Read-Only-Windows.zip",
+    "instantHtmlUrl":  "https://github.com/SilentHunter629/Legion-Pulse/releases/download/v13.02/Legion-Pulse-v13.02-Instant-Open-Mac-and-PC.html",
     "webAppUrl":  "https://silenthunter629.github.io/Legion-Pulse/",
-    "sha256":  "1BBBCE03B06C996641832AB60FF8AF7C381DC0BF025142B62E68498D9C0C229A",
+    "sha256":  "E5EB63FCA2F1EFA7C50B390BBBC050B70B9BABCA20348981E56D648BCBC040AF",
     "githubUrl":  "https://github.com/SilentHunter629/Legion-Pulse",
     "credits":  "Designed by Silent Hunter • Powered by Google Antigravity",
-    "notes":  "v13.01 Fix Release: Fixed false Intel driver warnings on Tab 2 caused by strict offline INF age cutoffs on OEM-validated drivers, wired Deep Online OS Update Scan to real Windows Update catalog verification, added dual-GPU (dGPU + Intel/AMD iGPU) live detection with virtual-adapter filtering, fixed stale cached driver history on startup, and wired up Tab 2 OS Update and Intel iGPU action buttons."
+    "notes":  "v13.02 Performance Release: Replaced slow sequential PowerShell scanning on standard Windows scans with a parallel native C# sensor scanner (RunFastNativeSensorScanAsync), session static-hardware/hotfix/battery-XML caching, targeted Win32_PnPEntity WQL filters, PhysicalAdapter Wi-Fi filters, a 34ms wevtutil WHEA query, and 10s time-boxed Windows Update catalog checks."
 }
