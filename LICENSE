@@ -3,17 +3,27 @@ LEGION PULSE — PROPRIETARY FREE-TO-USE LICENSE AGREEMENT
 
 Copyright (c) 2026 Silent Hunter (SilentHunter629). All Rights Reserved.
 Official Repository: https://github.com/SilentHunter629/Legion-Pulse
-Current Release Coverage: Legion Pulse v13.00 (All 8 Diagnostic Tabs & Multi-Platform Editions)
+Current Release Coverage: Legion Pulse v15.01 (All 9 Diagnostic & Autonomous AI Security Tabs, AI Learned Report & Multi-Platform Editions)
 
 ================================================================================
 1. CREATOR'S MISSION & INTENT
 ================================================================================
 Legion Pulse was built to combat modern software bloat and give everyday users a
-single, honest, 100% transparent "one-stop shop" for understanding their own
-hardware — instead of installing 15 separate bloated utilities, paying steep
-diagnostic bills at repair shops, or prematurely selling or replacing valuable
-laptops, desktops, and Macs that could last years longer with simple, clear
-knowledge.
+single, honest, zero-bloat "all-in-one shop" for understanding their own
+hardware and security — instead of installing 15 separate cluttered utilities,
+paying steep diagnostic bills at repair shops, or prematurely selling or
+replacing valuable laptops, desktops, and Macs that could last years longer with
+simple, clear knowledge.
+
+Alongside full hardware health, OS/driver/BIOS checks, display/audio/input &
+stress testing, gaming & special-edition capabilities, and plain-English DIY
+care, Legion Pulse includes a unique, transparent Read-Only 14-Vector
+Autonomous AI Security Sentinel & AI Learned Report designed to work
+side-by-side with Microsoft Defender (or your installed kernel antivirus) —
+identifying signed remote-monitoring/scammer tools, Defender tampering or stealth
+exclusions, hidden persistence, spyware extensions, live webcam/microphone
+access, and multi-feed threat beacons without replacing kernel AV or modifying
+your system automatically.
 
 This software is shared publicly so people can freely try it, test it across real
 hardware, rely on it to care for their devices, and contribute real-world
@@ -29,8 +39,10 @@ into the public domain and does NOT grant any open-source license (such as MIT,
 GPL, Apache, or BSD).
 
 All rights, title, intellectual property, source code, UI/UX workflows, scoring
-models, multi-brand hardware profiles, report templates, artwork, and branding
-associated with Legion Pulse remain the sole and exclusive property of
+models, multi-brand hardware profiles, report templates, artwork, 14-Vector
+Autonomous AI Security Sentinel, MITRE ATT&CK kill-chain correlator, multi-feed
+threat patcher, Cryptographic SHA-256 Dual-Vault brain, AI Learned Report, and
+branding associated with Legion Pulse remain the sole and exclusive property of
 Silent Hunter ("the Author").
 
 ================================================================================
@@ -42,8 +54,9 @@ worldwide, non-exclusive, non-transferable, revocable license to:
   a) Download, launch, try, and use the official unmodified Legion Pulse
      standalone builds and live Browser Edition free of charge on your own
      personal or household computers (Windows, macOS, Linux, and mobile/web).
-  b) Generate, print, save, and share unmodified Legion Pulse Hardware Health
-     Certificates, Spec Sheets, and Improvements Reports for your own devices.
+  b) Generate, print, save, and share unmodified Legion Pulse Unified Full-Health
+     Reports, AI Learned Reports, Hardware Health Certificates, Spec Sheets, and
+     Improvements Reports for your own devices.
   c) Share direct links to the official Legion Pulse GitHub repository
      (https://github.com/SilentHunter629/Legion-Pulse) or official live web app
      so friends, family, and community members can test and use it for free.
@@ -56,8 +69,9 @@ worldwide, non-exclusive, non-transferable, revocable license to:
 Without prior written permission from the Author, you may NOT:
 
   a) Copy, clone, imitate, or replicate Legion Pulse's product architecture,
-     unified 8-tab diagnostic workflow, UI/UX layout, scoring engine, or report
-     design to build a competing, derivative, or lookalike product or service.
+     unified 9-tab diagnostic & side-by-side AI security workflow, UI/UX layout,
+     scoring engine, or report design to build a competing, derivative, or
+     lookalike product or service.
   b) Decompile, disassemble, reverse-engineer, unpack, scrape, extract, or
      attempt to derive the source code, embedded scripts, stylesheets, or
      internal logic from any Legion Pulse executable, bundle, or web build.
@@ -90,12 +104,15 @@ WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE
 WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, ACCURACY OF
 SENSOR TELEMETRY, AND NONINFRINGEMENT.
 
-DIY maintenance walkthroughs, hardware health scores, and update guidance are
-provided for informational and educational purposes only. In no event shall the
-Author be liable for any claim, damages, data loss, hardware damage, warranty
-voiding, or other liability, whether in an action of contract, tort, or
-otherwise, arising from, out of, or in connection with the software or the use
-or other dealings in the software.
+DIY maintenance walkthroughs, hardware health scores, update guidance, and
+Read-Only Security AI advisory findings/playbooks (which operate strictly
+side-by-side with Microsoft Defender or your installed kernel antivirus and do
+not replace kernel-level real-time malware blocking) are provided for
+informational and educational purposes only. In no event shall the Author be
+liable for any claim, damages, data loss, hardware damage, warranty voiding, or
+other liability, whether in an action of contract, tort, or otherwise, arising
+from, out of, or in connection with the software or the use or other dealings in
+the software.
 
 ================================================================================
 7. TERMINATION

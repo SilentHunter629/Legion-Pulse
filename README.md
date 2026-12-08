@@ -21,12 +21,12 @@
 | **Simple Offline Edition (Zero-AI `.html` — `v15.01`)** | [**Download Legion-Pulse-v15.01-Simple-Offline-No-AI.html**](https://github.com/SilentHunter629/Legion-Pulse/releases/download/v15.01/Legion-Pulse-v15.01-Simple-Offline-No-AI.html) | Pure 100% offline `v15.01` diagnostics with AI Chat bubble disabled by default. |
 | **Mac & Any Browser (Live Web App — `v15.01`)** | [**Open https://silenthunter629.github.io/Legion-Pulse/**](https://silenthunter629.github.io/Legion-Pulse/) | Runs `v15.01` immediately from the link with zero downloads or tools! |
 | **Windows 10 / 11 (`.zip` — Recommended on PC — `v15.01`)** | [**Download Legion-Pulse-v15.01-Read-Only-Windows.zip**](https://github.com/SilentHunter629/Legion-Pulse/releases/download/v15.01/Legion-Pulse-v15.01-Read-Only-Windows.zip) | Full native parallel C# WMI / SMART / 14-Vector Self-Learning, Self-Patching, Self-Protecting Security Sentinel & **AI Learned Report** desktop suite. |
-| **Windows 10 / 11 (Direct `.exe` — `v15.01`)** | [**Download LegionPulse-Latest.exe**](https://github.com/SilentHunter629/Legion-Pulse/releases/download/v15.01/LegionPulse-Latest.exe) | Used automatically by in-app **1-Click Check & Auto-Update** (`SHA-256: 4D37FB9108E1E5FBF3CEE212D660F62647469ADB7499C56336C1722DBFB028F4`). |
+| **Windows 10 / 11 (Direct `.exe` — `v15.01`)** | [**Download LegionPulse-Latest.exe**](https://github.com/SilentHunter629/Legion-Pulse/releases/download/v15.01/LegionPulse-Latest.exe) | Used automatically by in-app **1-Click Check & Auto-Update** (`SHA-256: 23C9BC8B658280A85EE882E33F98F1FD8DA5471AEECDB3F7DA3AC060CA7CE1B3`). |
 | **macOS Bundle (Apple Silicon M1–M4 — `v15.01`)** | [**Download Legion-Pulse-v15.01-macOS-AppleSilicon.zip**](https://github.com/SilentHunter629/Legion-Pulse/releases/download/v15.01/Legion-Pulse-v15.01-macOS-AppleSilicon.zip) | Includes `v15.01` Instant-Open `.html` (zero popup) + `Legion Pulse.app`. |
 | **macOS Bundle (Intel x64 — `v15.01`)** | [**Download Legion-Pulse-v15.01-macOS-Intel.zip**](https://github.com/SilentHunter629/Legion-Pulse/releases/download/v15.01/Legion-Pulse-v15.01-macOS-Intel.zip) | Includes `v15.01` Instant-Open `.html` (zero popup) + `Legion Pulse.app`. |
 
 - **Official Releases Page:** [https://github.com/SilentHunter629/Legion-Pulse/releases/latest](https://github.com/SilentHunter629/Legion-Pulse/releases/latest)
-- **Windows Executable SHA-256:** `4D37FB9108E1E5FBF3CEE212D660F62647469ADB7499C56336C1722DBFB028F4`
+- **Windows Executable SHA-256:** `23C9BC8B658280A85EE882E33F98F1FD8DA5471AEECDB3F7DA3AC060CA7CE1B3`
 
 ---
 
