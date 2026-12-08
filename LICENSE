@@ -3,7 +3,7 @@ LEGION PULSE — PROPRIETARY FREE-TO-USE LICENSE AGREEMENT
 
 Copyright (c) 2026 Silent Hunter (SilentHunter629). All Rights Reserved.
 Official Repository: https://github.com/SilentHunter629/Legion-Pulse
-Current Release Coverage: Legion Pulse v15.01 (All 9 Diagnostic & Autonomous AI Security Tabs, AI Learned Report & Multi-Platform Editions)
+Current Release Coverage: Legion Pulse v16.00 (All 9 Diagnostic & 18-Vector Autonomous AI Security Tabs, AI Learned Report & Multi-Platform Editions)
 
 ================================================================================
 1. CREATOR'S MISSION & INTENT
@@ -17,13 +17,15 @@ simple, clear knowledge.
 
 Alongside full hardware health, OS/driver/BIOS checks, display/audio/input &
 stress testing, gaming & special-edition capabilities, and plain-English DIY
-care, Legion Pulse includes a unique, transparent Read-Only 14-Vector
-Autonomous AI Security Sentinel & AI Learned Report designed to work
-side-by-side with Microsoft Defender (or your installed kernel antivirus) —
-identifying signed remote-monitoring/scammer tools, Defender tampering or stealth
-exclusions, hidden persistence, spyware extensions, live webcam/microphone
-access, and multi-feed threat beacons without replacing kernel AV or modifying
-your system automatically.
+care, Legion Pulse includes a unique, transparent Read-Only 18-Vector
+Autonomous AI Security Sentinel (with Executable AI Predicates, interactive
+Teach/Trust feedback, non-admin Real-Time Process-Spawn Catching, DPAPI
+3-Generation Triple-Vault & 1-Click Binary Self-Repair, and AI Learned Report)
+designed to work side-by-side with Microsoft Defender (or your installed kernel
+antivirus) — identifying signed remote-monitoring/scammer tools, Defender
+tampering or stealth exclusions, C2 named pipes, HKCU COM/LNK hijacks, hidden
+persistence, spyware extensions, live webcam/microphone access, and multi-feed
+threat beacons without replacing kernel AV or modifying your system automatically.
 
 This software is shared publicly so people can freely try it, test it across real
 hardware, rely on it to care for their devices, and contribute real-world
@@ -39,9 +41,10 @@ into the public domain and does NOT grant any open-source license (such as MIT,
 GPL, Apache, or BSD).
 
 All rights, title, intellectual property, source code, UI/UX workflows, scoring
-models, multi-brand hardware profiles, report templates, artwork, 14-Vector
-Autonomous AI Security Sentinel, MITRE ATT&CK kill-chain correlator, multi-feed
-threat patcher, Cryptographic SHA-256 Dual-Vault brain, AI Learned Report, and
+models, multi-brand hardware profiles, report templates, artwork, 18-Vector
+Autonomous AI Security Sentinel, Executable AI Predicate Engine, Teach/Trust
+feedback loop, DPAPI Multi-Gen Triple-Vault architecture, MITRE ATT&CK
+kill-chain correlator, multi-feed threat patcher, AI Learned Report, and
 branding associated with Legion Pulse remain the sole and exclusive property of
 Silent Hunter ("the Author").
 

@@ -1,13 +1,13 @@
 {
-    "version":  "15.01",
-    "publishedAt":  "2026-12-08 08:47:00",
-    "fileName":  "Legion Pulse v15.01 - All-In-One Hardware Health, Driver, OS \u0026 DIY Diagnostic Suite.exe",
-    "downloadUrl":  "https://github.com/SilentHunter629/Legion-Pulse/releases/download/v15.01/LegionPulse-Latest.exe",
-    "zipDownloadUrl":  "https://github.com/SilentHunter629/Legion-Pulse/releases/download/v15.01/Legion-Pulse-v15.01-Read-Only-Windows.zip",
-    "instantHtmlUrl":  "https://github.com/SilentHunter629/Legion-Pulse/releases/download/v15.01/Legion-Pulse-v15.01-Instant-Open-Mac-and-PC.html",
+    "version":  "16.00",
+    "publishedAt":  "2026-12-08 09:20:00",
+    "fileName":  "Legion Pulse v16.00 - All-In-One Hardware Health, Driver, OS \u0026 DIY Diagnostic Suite.exe",
+    "downloadUrl":  "https://github.com/SilentHunter629/Legion-Pulse/releases/download/v16.00/LegionPulse-Latest.exe",
+    "zipDownloadUrl":  "https://github.com/SilentHunter629/Legion-Pulse/releases/download/v16.00/Legion-Pulse-v16.00-Read-Only-Windows.zip",
+    "instantHtmlUrl":  "https://github.com/SilentHunter629/Legion-Pulse/releases/download/v16.00/Legion-Pulse-v16.00-Instant-Open-Mac-and-PC.html",
     "webAppUrl":  "https://silenthunter629.github.io/Legion-Pulse/",
-    "sha256":  "23C9BC8B658280A85EE882E33F98F1FD8DA5471AEECDB3F7DA3AC060CA7CE1B3",
+    "sha256":  "32619D22C3067CA4F322020B57D8934D020D972A3DDFC5EA5D91A53D85966925",
     "githubUrl":  "https://github.com/SilentHunter629/Legion-Pulse",
     "credits":  "Designed by Silent Hunter • Powered by Google Antigravity",
-    "notes":  "v15.01 Release: Integrated the transparent AI Learned Report into Tab 9 Security AI, Unified Full-Health Report Section 9, and Silent Hunter AI Chat — showing exactly what Sentinel understands about your PC (trusted signed apps, clean startups, expected ports, baseline tasks/services/extensions, active rules & self-excluded helpers), plus a sealed chronological Learning, Change \u0026 Upgrade Journal with category filters, 1-click Plain-English clipboard copy, and standalone printable HTML/PDF export."
+    "notes":  "v16.00 Major Release: Upgraded Tab 9 Security Sentinel to its 18-vector maximum practical user-mode ceiling (side-by-side with Microsoft Defender, 100% Read-Only Lock) — Executable YARA-Lite AI Predicate Engine + interactive Teach AI (Trust on My PC vs. Always Flag Critical) feedback loop, Non-Admin Real-Time WMI Process-Spawn Catcher, DPAPI-Encrypted & HMAC-SHA256 3-Generation Triple-Vault + 1-Click Official Manifest EXE Self-Repair, and 4 new deep native vectors (UEFI Secure Boot/HVCI/LSA RunAsPPL/Driver Blocklist, In-Memory C2 Named Pipes, HKCU COM & Startup .LNK Hijacks, and Event Log 7045/104/1102/4625 Forensics)."
 }

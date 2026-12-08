@@ -1,32 +1,32 @@
-# Legion Pulse v15.01 — Universal PC, Laptop, Mac & Autonomous AI Security Diagnostic Suite
+# Legion Pulse v16.00 — Universal PC, Laptop, Mac & 18-Vector Autonomous AI Security Suite
 
 **Designed by Silent Hunter • Powered by Google Antigravity**
 
-100% offline-first, Read-Only, zero-bloat **all-in-one diagnostic & side-by-side AI security shop** combining hardware health, drivers, OS, firmware, **Tab 9 Maximum-Power 14-Vector Autonomous AI Security Sentinel & AI Learned Report (working side-by-side with Microsoft Defender or your installed antivirus • Self-Learning MITRE Kill-Chain AI • Self-Patching 6-Feed + 30-Engine Cymru Cloud Hash Intel • Self-Protecting SHA-256 Dual-Vault & Anti-DLL-Injection Shield • 100% Read-Only Host Lock)**, **Detected Computer Visual Showcase**, display quality (`720p`–`5K+`) & refresh-rate, Touch Screen status, Audio & Speaker Quality Studio (Dolby / Spatial / Firing Direction + L/R/Bass Sound Test), Special Edition capabilities (Aura Edition / Copilot+ / Legion AI+ / Apple Silicon), 3-tier view modes (**Essential Only • Normal • Advanced**), and home DIY diagnostic suite for **Apple MacBooks, Mac Desktops, Windows PCs, Laptops, Microsoft Surface 2-in-1s, and Linux**.
+100% offline-first, Read-Only, zero-bloat **all-in-one diagnostic & side-by-side AI security shop** combining hardware health, drivers, OS, firmware, **Tab 9 18-Vector Maximum-Ceiling Autonomous AI Security Sentinel & AI Learned Report (working side-by-side with Microsoft Defender or your installed antivirus • Executable AI Predicates + Teach/Trust User Feedback • Non-Admin Real-Time Process-Spawn Catcher • Self-Patching 6-Feed + 30-Engine Cymru Cloud Hash Intel • DPAPI-Encrypted HMAC-SHA256 3-Gen Vault + 1-Click Binary Self-Repair • Hardware Secure Boot/HVCI/LSA, C2 Named Pipes, COM/LNK Hijacks & Event Forensics • 100% Read-Only Host Lock)**, **Detected Computer Visual Showcase**, display quality (`720p`–`5K+`) & refresh-rate, Touch Screen status, Audio & Speaker Quality Studio (Dolby / Spatial / Firing Direction + L/R/Bass Sound Test), Special Edition capabilities (Aura Edition / Copilot+ / Legion AI+ / Apple Silicon), 3-tier view modes (**Essential Only • Normal • Advanced**), and home DIY diagnostic suite for **Apple MacBooks, Mac Desktops, Windows PCs, Laptops, Microsoft Surface 2-in-1s, and Linux**.
 
 ---
 
 ## Instant Launch for Mac & Any Device (Zero Tools • Zero Apple Developer Popup!)
 
-- **1-Click Open in Safari / Chrome / Edge (No Download Required — `v15.01` Live):** [**https://silenthunter629.github.io/Legion-Pulse/**](https://silenthunter629.github.io/Legion-Pulse/)
-- **Offline Single-File Mac & PC Download (Just Double-Click — Zero Gatekeeper Block):** [**Download Legion-Pulse-v15.01-Instant-Open-Mac-and-PC.html**](https://github.com/SilentHunter629/Legion-Pulse/releases/download/v15.01/Legion-Pulse-v15.01-Instant-Open-Mac-and-PC.html)
+- **1-Click Open in Safari / Chrome / Edge (No Download Required — `v16.00` Live):** [**https://silenthunter629.github.io/Legion-Pulse/**](https://silenthunter629.github.io/Legion-Pulse/)
+- **Offline Single-File Mac & PC Download (Just Double-Click — Zero Gatekeeper Block):** [**Download Legion-Pulse-v16.00-Instant-Open-Mac-and-PC.html**](https://github.com/SilentHunter629/Legion-Pulse/releases/download/v16.00/Legion-Pulse-v16.00-Instant-Open-Mac-and-PC.html)
 
 ---
 
-## All Official Downloads (Latest Release: `v15.01`)
+## All Official Downloads (Latest Release: `v16.00`)
 
 | Platform | Download Link | Notes |
 | :--- | :--- | :--- |
-| **Mac & Universal (Zero-Popup Offline `.html` — `v15.01`)** | [**Download Legion-Pulse-v15.01-Instant-Open-Mac-and-PC.html**](https://github.com/SilentHunter629/Legion-Pulse/releases/download/v15.01/Legion-Pulse-v15.01-Instant-Open-Mac-and-PC.html) | **Easiest on macOS & Windows!** Double-click in Finder or Explorer — includes **Tab 9 14-Vector Security AI + AI Learned Report**, **Silent Hunter** chat, Device Visuals, Audio/Display Studio & 32+ languages. |
-| **Simple Offline Edition (Zero-AI `.html` — `v15.01`)** | [**Download Legion-Pulse-v15.01-Simple-Offline-No-AI.html**](https://github.com/SilentHunter629/Legion-Pulse/releases/download/v15.01/Legion-Pulse-v15.01-Simple-Offline-No-AI.html) | Pure 100% offline `v15.01` diagnostics with AI Chat bubble disabled by default. |
-| **Mac & Any Browser (Live Web App — `v15.01`)** | [**Open https://silenthunter629.github.io/Legion-Pulse/**](https://silenthunter629.github.io/Legion-Pulse/) | Runs `v15.01` immediately from the link with zero downloads or tools! |
-| **Windows 10 / 11 (`.zip` — Recommended on PC — `v15.01`)** | [**Download Legion-Pulse-v15.01-Read-Only-Windows.zip**](https://github.com/SilentHunter629/Legion-Pulse/releases/download/v15.01/Legion-Pulse-v15.01-Read-Only-Windows.zip) | Full native parallel C# WMI / SMART / 14-Vector Self-Learning, Self-Patching, Self-Protecting Security Sentinel & **AI Learned Report** desktop suite. |
-| **Windows 10 / 11 (Direct `.exe` — `v15.01`)** | [**Download LegionPulse-Latest.exe**](https://github.com/SilentHunter629/Legion-Pulse/releases/download/v15.01/LegionPulse-Latest.exe) | Used automatically by in-app **1-Click Check & Auto-Update** (`SHA-256: 23C9BC8B658280A85EE882E33F98F1FD8DA5471AEECDB3F7DA3AC060CA7CE1B3`). |
-| **macOS Bundle (Apple Silicon M1–M4 — `v15.01`)** | [**Download Legion-Pulse-v15.01-macOS-AppleSilicon.zip**](https://github.com/SilentHunter629/Legion-Pulse/releases/download/v15.01/Legion-Pulse-v15.01-macOS-AppleSilicon.zip) | Includes `v15.01` Instant-Open `.html` (zero popup) + `Legion Pulse.app`. |
-| **macOS Bundle (Intel x64 — `v15.01`)** | [**Download Legion-Pulse-v15.01-macOS-Intel.zip**](https://github.com/SilentHunter629/Legion-Pulse/releases/download/v15.01/Legion-Pulse-v15.01-macOS-Intel.zip) | Includes `v15.01` Instant-Open `.html` (zero popup) + `Legion Pulse.app`. |
+| **Mac & Universal (Zero-Popup Offline `.html` — `v16.00`)** | [**Download Legion-Pulse-v16.00-Instant-Open-Mac-and-PC.html**](https://github.com/SilentHunter629/Legion-Pulse/releases/download/v16.00/Legion-Pulse-v16.00-Instant-Open-Mac-and-PC.html) | **Easiest on macOS & Windows!** Double-click in Finder or Explorer — includes **Tab 9 18-Vector Security AI + AI Learned Report**, **Silent Hunter** chat, Device Visuals, Audio/Display Studio & 32+ languages. |
+| **Simple Offline Edition (Zero-AI `.html` — `v16.00`)** | [**Download Legion-Pulse-v16.00-Simple-Offline-No-AI.html**](https://github.com/SilentHunter629/Legion-Pulse/releases/download/v16.00/Legion-Pulse-v16.00-Simple-Offline-No-AI.html) | Pure 100% offline `v16.00` diagnostics with AI Chat bubble disabled by default. |
+| **Mac & Any Browser (Live Web App — `v16.00`)** | [**Open https://silenthunter629.github.io/Legion-Pulse/**](https://silenthunter629.github.io/Legion-Pulse/) | Runs `v16.00` immediately from the link with zero downloads or tools! |
+| **Windows 10 / 11 (`.zip` — Recommended on PC — `v16.00`)** | [**Download Legion-Pulse-v16.00-Read-Only-Windows.zip**](https://github.com/SilentHunter629/Legion-Pulse/releases/download/v16.00/Legion-Pulse-v16.00-Read-Only-Windows.zip) | Full native parallel C# WMI / SMART / 18-Vector Executable AI Security Sentinel (Live Spawn Catcher, DPAPI Vault & Binary Self-Repair) & **AI Learned Report**. |
+| **Windows 10 / 11 (Direct `.exe` — `v16.00`)** | [**Download LegionPulse-Latest.exe**](https://github.com/SilentHunter629/Legion-Pulse/releases/download/v16.00/LegionPulse-Latest.exe) | Used automatically by in-app **1-Click Check & Auto-Update** (`SHA-256: 32619D22C3067CA4F322020B57D8934D020D972A3DDFC5EA5D91A53D85966925`). |
+| **macOS Bundle (Apple Silicon M1–M4 — `v16.00`)** | [**Download Legion-Pulse-v16.00-macOS-AppleSilicon.zip**](https://github.com/SilentHunter629/Legion-Pulse/releases/download/v16.00/Legion-Pulse-v16.00-macOS-AppleSilicon.zip) | Includes `v16.00` Instant-Open `.html` (zero popup) + `Legion Pulse.app`. |
+| **macOS Bundle (Intel x64 — `v16.00`)** | [**Download Legion-Pulse-v16.00-macOS-Intel.zip**](https://github.com/SilentHunter629/Legion-Pulse/releases/download/v16.00/Legion-Pulse-v16.00-macOS-Intel.zip) | Includes `v16.00` Instant-Open `.html` (zero popup) + `Legion Pulse.app`. |
 
 - **Official Releases Page:** [https://github.com/SilentHunter629/Legion-Pulse/releases/latest](https://github.com/SilentHunter629/Legion-Pulse/releases/latest)
-- **Windows Executable SHA-256:** `23C9BC8B658280A85EE882E33F98F1FD8DA5471AEECDB3F7DA3AC060CA7CE1B3`
+- **Windows Executable SHA-256:** `32619D22C3067CA4F322020B57D8934D020D972A3DDFC5EA5D91A53D85966925`
 
 ---
 
@@ -35,18 +35,18 @@
 **Legion Pulse** was created to fight modern software bloat and give everyday people **one honest, zero-bloat all-in-one shop** — replacing 15 cluttered utilities, avoiding unnecessary repair-shop bills, and helping people keep capable laptops, PCs, and Macs running instead of prematurely throwing them away. Paired with full hardware, driver, OS, display, audio, input, stress, gaming, and DIY care, it delivers a **unique, transparent AI security feature** that assists you **side-by-side with Microsoft Defender (or your installed antivirus)**:
 
 - **One Honest Zero-Bloat All-In-One Shop:** Combines live CPU/GPU/RAM/SSD/battery/thermal/fan health, OS/driver/BIOS/restore checks, display/speaker/gamepad/stress tests, gaming & special-edition capabilities, and plain-English DIY care in one portable executable or zero-install browser page.
-- **Unique Side-by-Side Security Companion (Never Replaces Kernel AV):** Tab 9's **14-Vector Autonomous AI Security Sentinel** operates in strict **Read-Only ("Identify, Inform & Assist Only")** mode alongside Microsoft Defender or your existing antivirus with zero background bloat — catching what standard AV often ignores or hides:
+- **Unique Side-by-Side Security Companion (Never Replaces Kernel AV):** Tab 9's **18-Vector Autonomous AI Security Sentinel** operates in strict **Read-Only ("Identify, Inform & Assist Only")** mode alongside Microsoft Defender or your existing antivirus with zero background bloat — catching what standard AV often ignores or hides:
   - **36+ Signed Remote-Monitoring & Tech-Support Scammer Tools** (AnyDesk, TeamViewer, RustDesk, ScreenConnect, Splashtop, VNC, RDP) that standard antivirus skips because they carry commercial signatures.
   - **Microsoft Defender Health & Tamper Auditing** — flags disabled Real-Time or Tamper Protection and stealth Defender folder exclusions (`Temp`, `AppData`, `Public`, `C:\`).
-  - **Deep 14-Vector Persistence & Spyware Visibility** — live command-lines & MITRE ATT&CK kill-chain correlation, PE Shannon byte entropy + **Team Cymru 30-Engine Malware Hash Registry** lookups, Registry/IFEO/Scheduled Tasks/Services/Fileless WMI backdoors, sideloaded Chrome/Edge/Brave spy extensions, live Webcam/Mic usage, and live DNS/TCP checks against **6 global threat feeds**.
-  - **Full Transparency (`AI Learned Report`) & 100% User Control** — learns your clean host baseline, hot-patches threat feeds, protects its own brain with SHA-256 Dual-Vault integrity, documents every learned insight and upgrade in plain English inside the **AI Learned Report**, and gives safe manual step-by-step playbooks plus 1-click official Windows Security launchers so you stay in 100% control.
+  - **Deep 18-Vector & Real-Time Forensic Visibility** — non-admin **Real-Time WMI Process-Spawn Catcher** for transient 1-second encoded scripts, Hardware Core Isolation (`Secure Boot`, `HVCI`, `LSA RunAsPPL`, Driver Blocklist), **In-Memory C2 Named Pipes** (Cobalt Strike/Brute Ratel/PsExec), **Stealth HKCU COM & Startup `.LNK` Hijacks**, **Event Log Forensics** (`7045` service installs, `104`/`1102` log wipes, `4625` brute-force), PE Shannon entropy + **Team Cymru 30-Engine Malware Hash Registry**, Registry/IFEO/Scheduled Tasks/Services/Fileless WMI `root\subscription`, sideloaded browser spy extensions, live Webcam/Mic usage, and live DNS/TCP checks against **6 global threat feeds**.
+  - **Executable AI Predicates, Teach/Trust Feedback, DPAPI 3-Gen Vault & 1-Click Binary Self-Repair** — compiles executable YARA-lite predicate rules, adapts to interactive **"Trust on My PC"** vs. **"Always Flag Critical"** user decisions, encrypts and seals its own brain across a **Windows DPAPI + HMAC-SHA256 3-Generation Triple-Vault** with 1-click Official Manifest EXE Self-Repair, documents everything transparently in the **AI Learned Report**, and keeps you in 100% control.
 - **Try, Test & Share Real Feedback:** Please try Legion Pulse on your machines and share real-world test results, edge cases, or ideas on [**GitHub Issues**](https://github.com/SilentHunter629/Legion-Pulse/issues) to help this tool grow!
 
 ---
 
 ## Automatic Cross-Device Updates (`v6.01+`)
 Once **Legion Pulse** is downloaded on any PC, Surface, or Mac:
-- Windows & Offline HTML copies automatically check this repository on launch (or click **Menu &rarr; Updates &bull; v15.01**).
+- Windows & Offline HTML copies automatically check this repository on launch (or click **Menu &rarr; Updates &bull; v16.00**).
 - Mac & Browser users can bookmark [**https://silenthunter629.github.io/Legion-Pulse/**](https://silenthunter629.github.io/Legion-Pulse/) to always open the latest build automatically in one click!
 - View the full version history in [CHANGELOG.md](./CHANGELOG.md).
 

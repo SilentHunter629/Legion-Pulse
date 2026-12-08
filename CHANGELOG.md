@@ -1,6 +1,6 @@
 # Legion Pulse — Official Version & Improvement Repository
 
-**Current Version:** `v15.01` (2026-12-08)  
+**Current Version:** `v16.00` (2026-12-08)  
 **Versioning Policy:** Major architectural/feature milestones increment X.00; Minor enhancements and fixes increment .XX and roll up under their parent Major Release.  
 **License:** Free-to-Use Product (**Not Open-Source** • All Rights Reserved by **Silent Hunter**)  
 **Credits:** Designed by **Silent Hunter** • Powered by **Google Antigravity**
@@ -8,6 +8,13 @@
 ---
 
 ## Release & Improvement History
+
+### v16.00 — *Major Release* (2026-12-08)
+- **v16.00 (18-Vector Maximum-Ceiling Security AI — Executable AI Predicates + Teach/Trust Feedback, Real-Time Process Catcher, DPAPI Multi-Gen Triple-Vault & 1-Click Binary Self-Repair):** Upgraded Tab 9 Security Sentinel to 100% practical user-mode ceiling while preserving the strict **100% Read-Only Host Lock** side-by-side with Microsoft Defender:
+  - **Executable YARA-Lite AI Predicate Engine + Interactive Teach/Trust Feedback:** Self-evolved and Gemini/Ollama rules now compile executable structured JSON/regex predicates (`socket`, `process`, `binary`, `pipe`, `matchText`) evaluated dynamically on every scan, paired with **Teach AI: Trust on My PC** vs. **Always Flag Critical** buttons on Finding cards and 1-click **Revoke** inside the **AI Learned Report**.
+  - **Real-Time Non-Admin WMI Process-Spawn Catcher:** Monitors live `Win32_Process` creation events while Legion Pulse is open (zero background load when closed) to intercept transient 1-second obfuscated commands and unsigned drop-folder spawns between patrols.
+  - **DPAPI-Encrypted & Keyed HMAC-SHA256 3-Generation Triple-Vault + Official GitHub Manifest EXE Self-Repair:** Encrypts and HMAC-signs Sentinel Brain backups across 3 rolling DPAPI generations (plus seamless migration from v15) and adds **Verify EXE Hash** / **1-Click Self-Repair** verified cryptographically against GitHub `manifest.json`.
+  - **4 New Deep Native Vectors (15–18):** (15) **Hardware & OS Core Shield** (`UEFI Secure Boot`, `HVCI Memory Integrity`, `LSA RunAsPPL`, `Vulnerable Driver Blocklist`); (16) **In-Memory C2 Named Pipes Hunter** (`\\.\pipe\*` Cobalt Strike / Brute Ratel / PsExec pipes); (17) **Stealth HKCU COM Hijacks (`T1546.015`) & Startup `.LNK`/Script Target Tampering (`T1547.009`)**; and (18) **Event Log Forensics** (`Event 7045` suspicious service/driver installs, `104`/`1102` audit-log wipes & `4625` failed authentication counts) alongside live process spawn counts.
 
 ### v15.00 — *Major Release* (2026-12-07)
 - **v15.00 (Maximum-Power 14-Vector Autonomous Security Sentinel — Self-Learning Kill-Chain AI, 6-Feed + 30-AV Cloud Hash Self-Patcher & Dual-Vault Self-Protection):** Major architectural expansion of **Tab 9 (`9. Security AI`)** into a 14-vector native C# & behavioral intelligence sentinel while preserving the **100% Read-Only Host Lock** (never modifies/deletes user OS files, processes, or settings without explicit user action):
