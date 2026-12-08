@@ -1,4 +1,4 @@
-# Legion Pulse v16.00 — Universal PC, Laptop, Mac & 18-Vector Autonomous AI Security Suite
+# Legion Pulse v16.01 — Universal PC, Laptop, Mac & 18-Vector Autonomous AI Security Suite
 
 **Designed by Silent Hunter • Powered by Google Antigravity**
 
@@ -8,25 +8,25 @@
 
 ## Instant Launch for Mac & Any Device (Zero Tools • Zero Apple Developer Popup!)
 
-- **1-Click Open in Safari / Chrome / Edge (No Download Required — `v16.00` Live):** [**https://silenthunter629.github.io/Legion-Pulse/**](https://silenthunter629.github.io/Legion-Pulse/)
-- **Offline Single-File Mac & PC Download (Just Double-Click — Zero Gatekeeper Block):** [**Download Legion-Pulse-v16.00-Instant-Open-Mac-and-PC.html**](https://github.com/SilentHunter629/Legion-Pulse/releases/download/v16.00/Legion-Pulse-v16.00-Instant-Open-Mac-and-PC.html)
+- **1-Click Open in Safari / Chrome / Edge (No Download Required — `v16.01` Live):** [**https://silenthunter629.github.io/Legion-Pulse/**](https://silenthunter629.github.io/Legion-Pulse/)
+- **Offline Single-File Mac & PC Download (Just Double-Click — Zero Gatekeeper Block):** [**Download Legion-Pulse-v16.01-Instant-Open-Mac-and-PC.html**](https://github.com/SilentHunter629/Legion-Pulse/releases/download/v16.01/Legion-Pulse-v16.01-Instant-Open-Mac-and-PC.html)
 
 ---
 
-## All Official Downloads (Latest Release: `v16.00`)
+## All Official Downloads (Latest Release: `v16.01`)
 
 | Platform | Download Link | Notes |
 | :--- | :--- | :--- |
-| **Mac & Universal (Zero-Popup Offline `.html` — `v16.00`)** | [**Download Legion-Pulse-v16.00-Instant-Open-Mac-and-PC.html**](https://github.com/SilentHunter629/Legion-Pulse/releases/download/v16.00/Legion-Pulse-v16.00-Instant-Open-Mac-and-PC.html) | **Easiest on macOS & Windows!** Double-click in Finder or Explorer — includes **Tab 9 18-Vector Security AI + AI Learned Report**, **Silent Hunter** chat, Device Visuals, Audio/Display Studio & 32+ languages. |
-| **Simple Offline Edition (Zero-AI `.html` — `v16.00`)** | [**Download Legion-Pulse-v16.00-Simple-Offline-No-AI.html**](https://github.com/SilentHunter629/Legion-Pulse/releases/download/v16.00/Legion-Pulse-v16.00-Simple-Offline-No-AI.html) | Pure 100% offline `v16.00` diagnostics with AI Chat bubble disabled by default. |
-| **Mac & Any Browser (Live Web App — `v16.00`)** | [**Open https://silenthunter629.github.io/Legion-Pulse/**](https://silenthunter629.github.io/Legion-Pulse/) | Runs `v16.00` immediately from the link with zero downloads or tools! |
-| **Windows 10 / 11 (`.zip` — Recommended on PC — `v16.00`)** | [**Download Legion-Pulse-v16.00-Read-Only-Windows.zip**](https://github.com/SilentHunter629/Legion-Pulse/releases/download/v16.00/Legion-Pulse-v16.00-Read-Only-Windows.zip) | Full native parallel C# WMI / SMART / 18-Vector Executable AI Security Sentinel (Live Spawn Catcher, DPAPI Vault & Binary Self-Repair) & **AI Learned Report**. |
-| **Windows 10 / 11 (Direct `.exe` — `v16.00`)** | [**Download LegionPulse-Latest.exe**](https://github.com/SilentHunter629/Legion-Pulse/releases/download/v16.00/LegionPulse-Latest.exe) | Used automatically by in-app **1-Click Check & Auto-Update** (`SHA-256: 32619D22C3067CA4F322020B57D8934D020D972A3DDFC5EA5D91A53D85966925`). |
-| **macOS Bundle (Apple Silicon M1–M4 — `v16.00`)** | [**Download Legion-Pulse-v16.00-macOS-AppleSilicon.zip**](https://github.com/SilentHunter629/Legion-Pulse/releases/download/v16.00/Legion-Pulse-v16.00-macOS-AppleSilicon.zip) | Includes `v16.00` Instant-Open `.html` (zero popup) + `Legion Pulse.app`. |
-| **macOS Bundle (Intel x64 — `v16.00`)** | [**Download Legion-Pulse-v16.00-macOS-Intel.zip**](https://github.com/SilentHunter629/Legion-Pulse/releases/download/v16.00/Legion-Pulse-v16.00-macOS-Intel.zip) | Includes `v16.00` Instant-Open `.html` (zero popup) + `Legion Pulse.app`. |
+| **Mac & Universal (Zero-Popup Offline `.html` — `v16.01`)** | [**Download Legion-Pulse-v16.01-Instant-Open-Mac-and-PC.html**](https://github.com/SilentHunter629/Legion-Pulse/releases/download/v16.01/Legion-Pulse-v16.01-Instant-Open-Mac-and-PC.html) | **Easiest on macOS & Windows!** Double-click in Finder or Explorer — includes **Tab 9 18-Vector Security AI + AI Learned Report**, **Silent Hunter** chat, Device Visuals, Audio/Display Studio & 32+ languages. |
+| **Simple Offline Edition (Zero-AI `.html` — `v16.01`)** | [**Download Legion-Pulse-v16.01-Simple-Offline-No-AI.html**](https://github.com/SilentHunter629/Legion-Pulse/releases/download/v16.01/Legion-Pulse-v16.01-Simple-Offline-No-AI.html) | Pure 100% offline `v16.01` diagnostics with AI Chat bubble disabled by default. |
+| **Mac & Any Browser (Live Web App — `v16.01`)** | [**Open https://silenthunter629.github.io/Legion-Pulse/**](https://silenthunter629.github.io/Legion-Pulse/) | Runs `v16.01` immediately from the link with zero downloads or tools! |
+| **Windows 10 / 11 (`.zip` — Recommended on PC — `v16.01`)** | [**Download Legion-Pulse-v16.01-Read-Only-Windows.zip**](https://github.com/SilentHunter629/Legion-Pulse/releases/download/v16.01/Legion-Pulse-v16.01-Read-Only-Windows.zip) | Full native parallel C# WMI / SMART / 18-Vector Executable AI Security Sentinel (Live Spawn Catcher, DPAPI Vault & Binary Self-Repair) & **AI Learned Report**. |
+| **Windows 10 / 11 (Direct `.exe` — `v16.01`)** | [**Download LegionPulse-Latest.exe**](https://github.com/SilentHunter629/Legion-Pulse/releases/download/v16.01/LegionPulse-Latest.exe) | Used automatically by in-app **1-Click Check & Auto-Update** (`SHA-256: E3E41DFDA975857CD675C408E1EB8E4F159E3CAC61DCC6F8262C7BDC2FFA1D69`). |
+| **macOS Bundle (Apple Silicon M1–M4 — `v16.01`)** | [**Download Legion-Pulse-v16.01-macOS-AppleSilicon.zip**](https://github.com/SilentHunter629/Legion-Pulse/releases/download/v16.01/Legion-Pulse-v16.01-macOS-AppleSilicon.zip) | Includes `v16.01` Instant-Open `.html` (zero popup) + `Legion Pulse.app`. |
+| **macOS Bundle (Intel x64 — `v16.01`)** | [**Download Legion-Pulse-v16.01-macOS-Intel.zip**](https://github.com/SilentHunter629/Legion-Pulse/releases/download/v16.01/Legion-Pulse-v16.01-macOS-Intel.zip) | Includes `v16.01` Instant-Open `.html` (zero popup) + `Legion Pulse.app`. |
 
 - **Official Releases Page:** [https://github.com/SilentHunter629/Legion-Pulse/releases/latest](https://github.com/SilentHunter629/Legion-Pulse/releases/latest)
-- **Windows Executable SHA-256:** `32619D22C3067CA4F322020B57D8934D020D972A3DDFC5EA5D91A53D85966925`
+- **Windows Executable SHA-256:** `E3E41DFDA975857CD675C408E1EB8E4F159E3CAC61DCC6F8262C7BDC2FFA1D69`
 
 ---
 
@@ -46,7 +46,7 @@
 
 ## Automatic Cross-Device Updates (`v6.01+`)
 Once **Legion Pulse** is downloaded on any PC, Surface, or Mac:
-- Windows & Offline HTML copies automatically check this repository on launch (or click **Menu &rarr; Updates &bull; v16.00**).
+- Windows & Offline HTML copies automatically check this repository on launch (or click **Menu &rarr; Updates &bull; v16.01**).
 - Mac & Browser users can bookmark [**https://silenthunter629.github.io/Legion-Pulse/**](https://silenthunter629.github.io/Legion-Pulse/) to always open the latest build automatically in one click!
 - View the full version history in [CHANGELOG.md](./CHANGELOG.md).
 

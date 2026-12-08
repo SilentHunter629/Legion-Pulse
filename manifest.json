@@ -1,13 +1,13 @@
 {
-    "version":  "16.00",
-    "publishedAt":  "2026-12-08 09:20:00",
-    "fileName":  "Legion Pulse v16.00 - All-In-One Hardware Health, Driver, OS \u0026 DIY Diagnostic Suite.exe",
-    "downloadUrl":  "https://github.com/SilentHunter629/Legion-Pulse/releases/download/v16.00/LegionPulse-Latest.exe",
-    "zipDownloadUrl":  "https://github.com/SilentHunter629/Legion-Pulse/releases/download/v16.00/Legion-Pulse-v16.00-Read-Only-Windows.zip",
-    "instantHtmlUrl":  "https://github.com/SilentHunter629/Legion-Pulse/releases/download/v16.00/Legion-Pulse-v16.00-Instant-Open-Mac-and-PC.html",
-    "webAppUrl":  "https://silenthunter629.github.io/Legion-Pulse/",
-    "sha256":  "32619D22C3067CA4F322020B57D8934D020D972A3DDFC5EA5D91A53D85966925",
-    "githubUrl":  "https://github.com/SilentHunter629/Legion-Pulse",
-    "credits":  "Designed by Silent Hunter • Powered by Google Antigravity",
-    "notes":  "v16.00 Major Release: Upgraded Tab 9 Security Sentinel to its 18-vector maximum practical user-mode ceiling (side-by-side with Microsoft Defender, 100% Read-Only Lock) — Executable YARA-Lite AI Predicate Engine + interactive Teach AI (Trust on My PC vs. Always Flag Critical) feedback loop, Non-Admin Real-Time WMI Process-Spawn Catcher, DPAPI-Encrypted & HMAC-SHA256 3-Generation Triple-Vault + 1-Click Official Manifest EXE Self-Repair, and 4 new deep native vectors (UEFI Secure Boot/HVCI/LSA RunAsPPL/Driver Blocklist, In-Memory C2 Named Pipes, HKCU COM & Startup .LNK Hijacks, and Event Log 7045/104/1102/4625 Forensics)."
+    "version": "16.01",
+    "publishedAt": "2026-12-08 11:50:00",
+    "fileName": "Legion Pulse v16.01 - All-In-One Hardware Health, Driver, OS \u0026 DIY Diagnostic Suite.exe",
+    "downloadUrl": "https://github.com/SilentHunter629/Legion-Pulse/releases/download/v16.01/LegionPulse-Latest.exe",
+    "zipDownloadUrl": "https://github.com/SilentHunter629/Legion-Pulse/releases/download/v16.01/Legion-Pulse-v16.01-Read-Only-Windows.zip",
+    "instantHtmlUrl": "https://github.com/SilentHunter629/Legion-Pulse/releases/download/v16.01/Legion-Pulse-v16.01-Instant-Open-Mac-and-PC.html",
+    "webAppUrl": "https://silenthunter629.github.io/Legion-Pulse/",
+    "sha256": "E3E41DFDA975857CD675C408E1EB8E4F159E3CAC61DCC6F8262C7BDC2FFA1D69",
+    "githubUrl": "https://github.com/SilentHunter629/Legion-Pulse",
+    "credits": "Designed by Silent Hunter • Powered by Google Antigravity",
+    "notes": "v16.01 Accuracy Fix: Resolved Tab 2 (OPERATING SYSTEM & UPDATES) false-positive pending update / restart alerts on fully updated Windows PCs — queries authoritative Microsoft.Update.SystemInfo.RebootRequired COM state and ignores empty orphaned Component Based Servicing\\RebootPending registry containers, filters optional BrowseOnly preview items and Defender definition micro-updates in Windows Update Catalog searches, adds DisplayVersion + UBR and locale-safe QuickFixEngineering date parsing, and auto-heals stale cached pendingReboot history on launch."
 }
