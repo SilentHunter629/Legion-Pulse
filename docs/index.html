@@ -671,7 +671,7 @@
               ALL 9 TABS UNIFIED &bull; INCL. STRESS, GAMERS, CAPABILITIES &amp; SECURITY AI
             </span>
             <span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-[#00d2ff]/15 text-[#00d2ff] border border-[#00d2ff]/35">
-              v<span class="publish-ver-span">15.00</span> &bull; FILTERABLE
+              v<span class="publish-ver-span">15.01</span> &bull; FILTERABLE
             </span>
           </div>
           <h2 id="fhModalTitle" class="text-xl sm:text-2xl font-black text-white mt-1">
@@ -746,7 +746,7 @@
           </label>
           <label class="flex items-start gap-2.5 p-2.5 rounded-xl bg-[#111622] border border-[#10b981]/50 cursor-pointer select-none sm:col-span-2">
             <input id="fhChk_secSecurity" type="checkbox" checked onchange="toggleFullReportFilterCheckbox('sec6d_security', this.checked)" class="mt-0.5 rounded border-slate-600" />
-            <span id="fhLblSecSecurity" class="font-extrabold text-[#10b981] leading-snug">9. Autonomous AI Security, Anti-Virus &amp; Anti-Monitoring Sentinel (Read-Only Threat &amp; Remote Access Audit — Tab 9)</span>
+            <span id="fhLblSecSecurity" class="font-extrabold text-[#10b981] leading-snug">9. Autonomous AI Security, Anti-Monitoring Sentinel &amp; AI Learned Report (Read-Only — Tab 9)</span>
           </label>
         </div>
 
@@ -1433,7 +1433,7 @@
       <aside id="appSlideMenuDrawer" class="w-full max-w-md h-full bg-[#111622] border-l border-slate-800 shadow-2xl p-5 sm:p-6 overflow-y-auto space-y-5" onclick="event.stopPropagation()">
         <div class="flex items-center justify-between gap-3 pb-3.5 border-b border-slate-800">
           <div>
-            <span class="text-[10px] font-mono font-extrabold uppercase tracking-wider text-[#00d2ff]">LEGION PULSE v<span class="publish-ver-span">15.00</span></span>
+            <span class="text-[10px] font-mono font-extrabold uppercase tracking-wider text-[#00d2ff]">LEGION PULSE v<span class="publish-ver-span">15.01</span></span>
             <h2 class="text-lg sm:text-xl font-black text-white">Suite Menu &amp; Themes</h2>
           </div>
           <button onclick="closeAppSlideMenu()" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-bold text-white transition">
@@ -1457,7 +1457,7 @@
           <div class="grid grid-cols-2 gap-2 pt-0.5">
             <button id="headerBackendBtn" onclick="closeAppSlideMenu(); openBackendCenter()" class="py-2.5 px-3 rounded-xl bg-[#090c12] hover:bg-slate-800 border border-slate-700 text-xs font-bold text-slate-200 transition flex items-center justify-center gap-1.5">
               <span id="headerNetDot" class="w-2 h-2 rounded-full bg-slate-400 shrink-0"></span>
-              <span id="headerBackendLabel" class="truncate">Updates &bull; v15.00</span>
+              <span id="headerBackendLabel" class="truncate">Updates &bull; v15.01</span>
             </button>
 
             <button id="headerGithubBtn" onclick="closeAppSlideMenu(); openOfficialGithubDownload()" class="py-2.5 px-3 rounded-xl bg-[#090c12] hover:bg-slate-800 border border-[#00d2ff]/45 text-xs font-extrabold text-[#00d2ff] transition flex items-center justify-center gap-1.5">
@@ -2424,7 +2424,7 @@
   <footer class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-24 mt-8 border-t border-slate-800/80 text-xs text-slate-400 space-y-3">
     <div class="flex flex-col sm:flex-row items-center justify-between gap-3">
       <div id="footerBrandText">
-        <strong class="text-slate-300">Legion Pulse <span id="footerVersionSpan">v15.00</span> All-In-One Diagnostic Tool</strong> &mdash; Designed by <strong class="text-[#00d2ff]">Silent Hunter</strong> &bull; Powered by <strong class="text-[#ff3b5c]">Google Antigravity</strong>
+        <strong class="text-slate-300">Legion Pulse <span id="footerVersionSpan">v15.01</span> All-In-One Diagnostic Tool</strong> &mdash; Designed by <strong class="text-[#00d2ff]">Silent Hunter</strong> &bull; Powered by <strong class="text-[#ff3b5c]">Google Antigravity</strong>
       </div>
       <div class="flex flex-wrap items-center gap-3">
         <span>100% Offline-First Engine &bull; Windows, Linux &amp; macOS</span>
@@ -2501,10 +2501,17 @@
   <!-- ===================================================================== -->
   <script data-inlined="version-history.js">
 // Auto-generated from version.json
-window.LEGION_APP_VERSION = "15.00";
-window.LEGION_APP_UPDATED_AT = "2026-12-07";
+window.LEGION_APP_VERSION = "15.01";
+window.LEGION_APP_UPDATED_AT = "2026-12-08";
 window.LEGION_DEFAULT_GITHUB_URL = "https://github.com/SilentHunter629/Legion-Pulse";
 window.LEGION_VERSION_CHANGELOG = [
+  {
+    "version": "15.01",
+    "type": "Minor",
+    "date": "2026-12-08",
+    "title": "Tab 9 Security AI Learned Report (Live Baseline Understanding, Upgrade & Change Audit Trail)",
+    "summary": "Integrated a transparent, persistent AI Learned Report across Tab 9 Security AI, Unified Full-Health Report Section 9, and Silent Hunter AI Chat: shows exactly what Sentinel understands about your PC (trusted signed network apps, clean startups, expected ports, baseline scheduled tasks/services/extensions, active rules & self-excluded helpers), logs a chronological Learning, Change & Upgrade Journal (baseline captures, new rules implemented, severity/hit upgrades, exact +Δ threat-feed Patch Gen deltas, patrol-to-patrol drift changes & dual-vault self-healing events) with category filters, 1-click Plain-English clipboard copy, and standalone printable HTML/PDF export."
+  },
   {
     "version": "15.00",
     "type": "Major",
@@ -2747,9 +2754,9 @@ window.LEGION_VERSION_CHANGELOG = [
 window.LEGION_VERSION_GROUPS = [
   {
     "majorNum": 15,
-    "headerVersion": "15.00",
+    "headerVersion": "15.01",
     "sectionLabel": "Major Release",
-    "dateSpan": "2026-12-07",
+    "dateSpan": "2026-12-07 – 2026-12-08",
     "anchor": {
       "version": "15.00",
       "type": "Major",
@@ -2757,8 +2764,16 @@ window.LEGION_VERSION_GROUPS = [
       "title": "Maximum-Power 14-Vector Autonomous Security Sentinel: Self-Learning Kill-Chain AI, 6-Feed + 30-Engine Cloud Hash Self-Patcher & Dual-Vault Self-Protection",
       "summary": "Upgraded Tab 9 Security Sentinel into a full 14-vector autonomous defense engine (preserving the strict 100% Read-Only Host Lock): (1) Self-Learning MITRE ATT&CK Multi-Stage Kill-Chain Correlator & Baseline v2 linking signals across execution, persistence, defense evasion, spying, and C2; (2) Self-Patching Multi-Feed Threat Intelligence syncing 6 live global feeds (Abuse.ch Feodo, Proofpoint EmergingThreats, IPsum Level-4+ ~7,600+ C2 IPs, URLhaus, OpenPhish & MISP SHA-256) plus privacy-safe Team Cymru 30-Engine Malware Hash Registry (MHR) DNS TXT verification; (3) Self-Protecting Cryptographic SHA-256 Dual-Vault Brain with auto-self-healing, runtime EXE SHA-256 pinning, anti-debugger check & in-process foreign DLL injection detection; and 6 brand-new deep vectors auditing live Process Command-Lines & Office/Browser/WMI Parent-Child Kill-Chains, PE Shannon Byte Entropy (>=7.35 packed crypters) & spoofed double extensions, hidden Scheduled Tasks XML persistence, Windows Service command-wrapper implants, Fileless WMI root\\subscription consumers, Chrome/Edge/Brave sideloaded spyware extensions, and Live DNS Resolver Cache threat domains."
     },
-    "minorsAsc": [],
-    "minorRangeLabel": ""
+    "minorsAsc": [
+      {
+        "version": "15.01",
+        "type": "Minor",
+        "date": "2026-12-08",
+        "title": "Tab 9 Security AI Learned Report (Live Baseline Understanding, Upgrade & Change Audit Trail)",
+        "summary": "Integrated a transparent, persistent AI Learned Report across Tab 9 Security AI, Unified Full-Health Report Section 9, and Silent Hunter AI Chat: shows exactly what Sentinel understands about your PC (trusted signed network apps, clean startups, expected ports, baseline scheduled tasks/services/extensions, active rules & self-excluded helpers), logs a chronological Learning, Change & Upgrade Journal (baseline captures, new rules implemented, severity/hit upgrades, exact +Δ threat-feed Patch Gen deltas, patrol-to-patrol drift changes & dual-vault self-healing events) with category filters, 1-click Plain-English clipboard copy, and standalone printable HTML/PDF export."
+      }
+    ],
+    "minorRangeLabel": "v15.01"
   },
   {
     "majorNum": 14,
@@ -13432,7 +13447,7 @@ window.LEGION_LOGO_DATA_URI = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAA
     let detectedTopic = '';
     if (/\b(tool|tools|screwdriver|screw|phillips|torx|pentalobe|spudger|pry|esd|open|paste|ptm7950)\b/.test(norm)) detectedTopic = 'tools';
     else if (/\b(audio|speaker|speakers|dolby|atmos|nahimic|dts|thx|soundwire|downward|firing|bass|sound quality|touchscreen|touch screen|touch|720p|1080p|2k|2\.8k|4k|5k|display quality|resolution)\b/.test(norm)) detectedTopic = 'audio_display';
-    else if (/\b(security|antivirus|anti-virus|defender|firewall|virus|trojan|malware|spyware|ransomware|keylogger|rat|rmm|monitoring|remote access|anydesk|teamviewer|rustdesk|screenconnect|vnc|rdp|c2|feodo|webcam|microphone|hosts|proxy|mitm|sentinel|hacked|spying|suspicious|unsigned)\b/.test(norm)) detectedTopic = 'security';
+    else if (/\b(security|antivirus|anti-virus|defender|firewall|virus|trojan|malware|spyware|ransomware|keylogger|rat|rmm|monitoring|remote access|anydesk|teamviewer|rustdesk|screenconnect|vnc|rdp|c2|feodo|webcam|microphone|hosts|proxy|mitm|sentinel|hacked|spying|suspicious|unsigned|learned|ai learned|what changed|understand|evolved)\b/.test(norm)) detectedTopic = 'security';
     else if (/\b(aura|aura edition|smart mode|smart modes|smart share|smart care|shield mode|attention mode|wellness mode|collaboration mode|copilot|copilot\+|npu|ai boost|special edition|capabilit|apple intelligence|fn\+q|fn\+r)\b/.test(norm)) detectedTopic = 'capabilities';
     else if (/\b(game|games|gaming|gamer|fps|steam|xbox|game pass|ea app|epic|fortnite|valorant|warzone|cyberpunk|minecraft|psp|ppsspp|rom|roms|emulator|emulation|ps1|ps2|ps3|dolphin|pcsx2|rpcs3|retroarch|cloud gaming|geforce now|luna|dlss|fsr|xess|metalfx|pcvr|can i run)\b/.test(norm)) detectedTopic = 'gaming';
     else if (/\b(ram|memory|ddr4|ddr5|lpddr|dimm|dual-?channel|single-?channel)\b/.test(norm)) detectedTopic = 'ram';
@@ -13452,11 +13467,29 @@ window.LEGION_LOGO_DATA_URI = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAA
 
     advisorState.lastTopic = detectedTopic;
 
-    // 0. Security, Anti-Virus, Trojans & Remote Monitoring (Tab 9 Read-Only Sentinel)
+    // 0. Security, Anti-Virus, Trojans, Remote Monitoring & AI Learned Report (Tab 9 Read-Only Sentinel)
     if (detectedTopic === 'security') {
       const secSnap = (window.LegionSecuritySentinel && typeof window.LegionSecuritySentinel.getReportSnapshot === 'function')
         ? window.LegionSecuritySentinel.getReportSnapshot()
         : null;
+      const askingLearned = /\b(learned|ai learned|what changed|understand|evolved|upgrade notes)\b/.test(norm);
+      if (askingLearned && secSnap) {
+        const baseObj = secSnap.baseline || {};
+        const appsList = Array.isArray(baseObj.signedProcesses) && baseObj.signedProcesses.length > 0
+          ? baseObj.signedProcesses.slice(0, 8).join(', ')
+          : 'Waiting for native scan';
+        const recentNotes = Array.isArray(secSnap.learnedJournal) && secSnap.learnedJournal.length > 0
+          ? secSnap.learnedJournal.slice(0, 4).map(n => `• **[${n.timestamp}] ${n.title}:** ${n.whatChanged || n.whatAiUnderstands} *(Implemented: ${n.whatWasImplemented || 'Recorded'})*`)
+          : ['No learning/upgrade notes recorded yet — run a Deep Security Scan on Tab 9 first.'];
+        return {
+          topic: 'security',
+          replyText: `Here is your live **AI Learned Report** summary on **${ctx.cleanUnitName}** (**${secSnap.learnedTotalCount || 0} recorded learning/upgrade notes**):\n\n**What Sentinel Understands About This PC:**\n• **Baseline v${baseObj.schemaVersion || 2}:** ${baseObj.capturedAt || 'Pending'} — Trusted Signed Net Apps: **${appsList}** • ${baseObj.scheduledTasksCount || 0} Tasks • ${baseObj.servicesCount || 0} Services • ${baseObj.browserExtensionsCount || 0} Extensions\n• **Implemented Logic:** **${secSnap.totalRules} Active Rules** (${secSnap.evolvedRulesCount} Self-Learned) • Threat-Intel **Patch Gen #${secSnap.patchGeneration}** (${(secSnap.patchedIocsCount || 0).toLocaleString()} IOCs) • **Legion Pulse Self-Excluded ✓**\n\n**Latest Learning, Change & Upgrade Notes:**`,
+          steps: recentNotes,
+          partsAndTools: ['Open Tab 9 (9. Security AI) -> AI Learned Report to filter by Baseline / Rules / Upgrades / Changes or export a printable HTML/PDF AI Learned Report.'],
+          officialSources: vendorLinks,
+          unofficialOption: null
+        };
+      }
       const scoreTxt = secSnap ? `**${secSnap.score}/100 (${secSnap.verdictLabel})**` : 'ready on **Tab 9 (9. Security AI)**';
       const flagSummary = (secSnap && secSnap.findings && secSnap.findings.length > 0)
         ? `\n\nRight now Tab 9 flagged **${secSnap.findings.length} item(s)**: ${secSnap.findings.slice(0, 3).map(f => `**${f.title}** (${f.evidence})`).join(' • ')}.`
@@ -20957,7 +20990,7 @@ window.LEGION_LOGO_DATA_URI = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAA
       : null;
     const secSecurityHtml = secRep ? `
       <div class="info-strip" style="margin-bottom:10px;">
-        <strong>14-Vector Autonomous Sentinel (v15.00):</strong> Self-Learning &bull; Self-Patching (Gen #${esc(String(secRep.patchGeneration || 1))}, ${esc(String((secRep.patchedIocsCount || 0).toLocaleString()))} Live IOCs + 30-AV MHR) &bull; Self-Protecting (${esc(secRep.vaultStatus || 'Dual-Vault Sealed')}) &bull;
+        <strong>14-Vector Autonomous Sentinel (v15.01):</strong> Self-Learning &bull; Self-Patching (Gen #${esc(String(secRep.patchGeneration || 1))}, ${esc(String((secRep.patchedIocsCount || 0).toLocaleString()))} Live IOCs + 30-AV MHR) &bull; Self-Protecting (${esc(secRep.vaultStatus || 'Dual-Vault Sealed')}) &bull;
         <strong>Security Score:</strong> <code>${esc(String(secRep.score))}/100 (${esc(secRep.verdictLabel)})</code> &bull;
         <strong>Active Rules:</strong> ${esc(String(secRep.totalRules))} (${esc(String(secRep.evolvedRulesCount))} Self-Learned) &bull;
         <strong>Host Lock:</strong> 100% Read-Only (${esc(secRep.patrolLabel)})
@@ -20984,6 +21017,30 @@ window.LEGION_LOGO_DATA_URI = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAA
               <td style="text-align:right;white-space:nowrap;">${buildStatusBadgeHtml(v.status === 'critical' ? 'fail' : v.status, false)}</td>
             </tr>
           `).join('')}
+        </tbody>
+      </table>
+      <div class="info-strip" style="margin-top:14px;margin-bottom:8px;">
+        <strong>AI Learned Report (${esc(String(secRep.learnedTotalCount || 0))} Notes Logged):</strong>
+        ${secRep.baseline ? `Learned Baseline v${esc(String(secRep.baseline.schemaVersion || 2))} (${esc(secRep.baseline.capturedAt || '')}) — Trusted Net Apps: <code>${esc((secRep.baseline.signedProcesses || []).slice(0, 8).join(', ') || 'None')}</code> &bull; ${esc(String(secRep.baseline.scheduledTasksCount || 0))} Tasks &bull; ${esc(String(secRep.baseline.servicesCount || 0))} Services &bull; ${esc(String(secRep.baseline.browserExtensionsCount || 0))} Extensions` : 'Baseline learning pending native scan.'}
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:18%;">Timestamp</th>
+            <th style="width:24%;">Learning / Upgrade Note</th>
+            <th style="width:34%;">What Changed &amp; AI Understanding</th>
+            <th style="width:24%;">What Was Implemented</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${(secRep.learnedJournal && secRep.learnedJournal.length > 0) ? secRep.learnedJournal.slice(0, 12).map(n => `
+            <tr data-healthy-row="${(n.severity === 'critical' || n.severity === 'warn') ? '0' : '1'}">
+              <td class="mono">${esc(n.timestamp || '')}<br/><span class="muted">Patrol #${esc(String(n.patrolNum || 0))}</span></td>
+              <td><div style="font-weight:800;color:#0f172a;">${esc(n.title || '')}</div><div class="muted" style="text-transform:uppercase;">${esc(n.category || '')}</div></td>
+              <td>${esc(n.whatChanged || '—')}<div style="margin-top:3px;font-size:11px;color:#0369a1;"><strong>Understands:</strong> ${esc(n.whatAiUnderstands || '—')}</div></td>
+              <td class="mono" style="color:#047857;">${esc(n.whatWasImplemented || '—')}</td>
+            </tr>
+          `).join('') : `<tr><td colspan="4" class="muted">No AI learning or upgrade notes recorded yet.</td></tr>`}
         </tbody>
       </table>
     ` : `<div class="muted">Security &amp; Anti-Monitoring Sentinel ready on Tab 9.</div>`;
@@ -22248,13 +22305,14 @@ window.LEGION_LOGO_DATA_URI = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAA
   const BRAIN_SEAL_KEY = 'legion_pulse_v15_security_sentinel_brain_seal';
   const LEGACY_BRAIN_KEY = 'legion_pulse_v14_security_sentinel_brain';
   const BUILTIN_SIGNATURE_COUNT = 248;
-  const BUILTIN_RULE_VERSION = '2026.12.07-v15.00';
+  const BUILTIN_RULE_VERSION = '2026.12.08-v15.01';
 
   const sentinelState = {
     scanning: false,
     synthesizingAi: false,
     simulationMode: 'live_real', // 'live_real' | 'sim_remote_spy' | 'sim_trojan_c2' | 'sim_fileless_wmi'
     connFilter: 'all', // 'all' | 'flagged'
+    learnedFilter: 'all', // 'all' | 'baseline' | 'rule' | 'patch' | 'drift' | 'vault' | 'ai_note'
     lastAuditPayload: null,
     lastEvaluated: null,
     nextPatrolAtMs: 0,
@@ -22276,6 +22334,8 @@ window.LEGION_LOGO_DATA_URI = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAA
       patchGeneration: 1,
       lastPatchSummary: '248 MITRE ATT&CK Signatures + 6-Feed Live Threat Auto-Patcher + 30-Engine Cymru MHR Cloud Hash Verifier Ready',
       patchHistory: [],
+      learnedJournal: [], // Chronological AI Learned Report entries { id, timestamp, patrolNum, category, severity, title, whatChanged, whatAiUnderstands, whatWasImplemented }
+      lastScanSnapshot: null, // Previous patrol counts/apps for exact patrol-to-patrol delta detection
       baseline: null, // Multi-dimensional clean fingerprint v2
       evolvedRules: [], // Self-learned behavioral & kill-chain rules
       aiBriefing: '',
@@ -22385,6 +22445,19 @@ window.LEGION_LOGO_DATA_URI = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAA
       });
       sentinelState.brain.patchHistory = sentinelState.brain.patchHistory.slice(0, 12);
     }
+    if (incoming.lastScanSnapshot && typeof incoming.lastScanSnapshot === 'object') {
+      sentinelState.brain.lastScanSnapshot = incoming.lastScanSnapshot;
+    }
+    if (Array.isArray(incoming.learnedJournal)) {
+      const seenNoteIds = new Set(sentinelState.brain.learnedJournal.map(n => n.id));
+      incoming.learnedJournal.forEach(n => {
+        if (!n || !n.id || seenNoteIds.has(n.id)) return;
+        if (isLegionPulseSelfText(`${n.title || ''} ${n.whatChanged || ''}`) && n.category !== 'vault') return;
+        sentinelState.brain.learnedJournal.push(n);
+        seenNoteIds.add(n.id);
+      });
+      sentinelState.brain.learnedJournal = sentinelState.brain.learnedJournal.slice(0, 120);
+    }
     if (Array.isArray(incoming.evolvedRules)) {
       const existingIds = new Set(sentinelState.brain.evolvedRules.map(r => r.id));
       incoming.evolvedRules.forEach(r => {
@@ -22401,7 +22474,35 @@ window.LEGION_LOGO_DATA_URI = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAA
     if (incoming.aiEngineUsed) sentinelState.brain.aiEngineUsed = String(incoming.aiEngineUsed);
   }
 
-  function recordSelfPatchEvent(summaryText, patchGen) {
+  function recordLearnedNote(spec, isSimulation) {
+    if (isSimulation || !spec || !spec.title) return false;
+    const list = sentinelState.brain.learnedJournal;
+    const latest = list[0];
+    const cleanTitle = String(spec.title);
+    const cleanChanged = String(spec.whatChanged || '');
+    // Prevent identical duplicate entries inside the same patrol cycle
+    if (latest && latest.title === cleanTitle && latest.whatChanged === cleanChanged && latest.patrolNum === sentinelState.brain.patrolCount) {
+      return false;
+    }
+    const uid = spec.id || (`NOTE-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`);
+    list.unshift({
+      id: uid,
+      timestamp: nowIsoStamp(),
+      patrolNum: sentinelState.brain.patrolCount || 0,
+      category: spec.category || 'rule', // 'baseline' | 'rule' | 'patch' | 'drift' | 'vault' | 'ai_note'
+      severity: spec.severity || 'info', // 'info' | 'warn' | 'critical' | 'upgrade'
+      title: cleanTitle,
+      whatChanged: cleanChanged,
+      whatAiUnderstands: String(spec.whatAiUnderstands || ''),
+      whatWasImplemented: String(spec.whatWasImplemented || '')
+    });
+    if (list.length > 120) {
+      sentinelState.brain.learnedJournal = list.slice(0, 120);
+    }
+    return true;
+  }
+
+  function recordSelfPatchEvent(summaryText, patchGen, prevCounts, nextCounts) {
     if (!summaryText) return;
     if (typeof patchGen === 'number' && patchGen > sentinelState.brain.patchGeneration) {
       sentinelState.brain.patchGeneration = patchGen;
@@ -22417,6 +22518,25 @@ window.LEGION_LOGO_DATA_URI = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAA
       if (sentinelState.brain.patchHistory.length > 12) {
         sentinelState.brain.patchHistory = sentinelState.brain.patchHistory.slice(0, 12);
       }
+
+      const oldIps = (prevCounts && prevCounts.ips) || 0;
+      const oldDoms = (prevCounts && prevCounts.domains) || 0;
+      const oldHashes = (prevCounts && prevCounts.hashes) || 0;
+      const newIps = (nextCounts && nextCounts.ips) || sentinelState.brain.c2FeedIpCount || 0;
+      const newDoms = (nextCounts && nextCounts.domains) || sentinelState.brain.threatDomainFeedCount || 0;
+      const newHashes = (nextCounts && nextCounts.hashes) || sentinelState.brain.malwareHashFeedCount || 0;
+      const dIp = newIps - oldIps;
+      const dDom = newDoms - oldDoms;
+      const dHash = newHashes - oldHashes;
+
+      recordLearnedNote({
+        category: 'patch',
+        severity: 'upgrade',
+        title: `Upgraded Live Threat Intelligence to Patch Generation #${sentinelState.brain.patchGeneration}`,
+        whatChanged: `C2 IPs: ${oldIps.toLocaleString()} -> ${newIps.toLocaleString()} (${dIp >= 0 ? '+' : ''}${dIp}) • Malware/Phish Domains: ${oldDoms.toLocaleString()} -> ${newDoms.toLocaleString()} (${dDom >= 0 ? '+' : ''}${dDom}) • MISP SHA-256: ${oldHashes} -> ${newHashes} (${dHash >= 0 ? '+' : ''}${dHash})`,
+        whatAiUnderstands: 'Synced Abuse.ch Feodo, Proofpoint EmergingThreats, IPsum Level-4+, URLhaus, OpenPhish & MISP hash intelligence so freshly reported botnet IPs and phishing domains are recognized automatically.',
+        whatWasImplemented: `Hot-patched live matcher tables (Gen #${sentinelState.brain.patchGeneration}) and saved offline cache for zero-internet protection.`
+      }, false);
     }
   }
 
@@ -22969,6 +23089,29 @@ window.LEGION_LOGO_DATA_URI = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAA
     if (existing) {
       existing.hits = (existing.hits || 1) + 1;
       existing.lastTriggeredAt = nowIsoStamp();
+      // Record severity escalation or milestone upgrades in AI Learned Report
+      const nextSev = ruleSpec.severity || existing.severity;
+      if (existing.severity !== nextSev && (nextSev === 'critical' || (existing.severity === 'info' && nextSev === 'warn'))) {
+        const oldSev = existing.severity;
+        existing.severity = nextSev;
+        recordLearnedNote({
+          category: 'rule',
+          severity: nextSev,
+          title: `Upgraded Behavioral Rule Severity: ${existing.id}`,
+          whatChanged: `Rule "${existing.target}" escalated from ${oldSev.toUpperCase()} -> ${nextSev.toUpperCase()} on Patrol #${sentinelState.brain.patrolCount}`,
+          whatAiUnderstands: ruleSpec.explanation || existing.explanation,
+          whatWasImplemented: `Elevated watch priority on ${existing.id} (${existing.condition})`
+        }, false);
+      } else if ([5, 15, 30].includes(existing.hits)) {
+        recordLearnedNote({
+          category: 'rule',
+          severity: 'upgrade',
+          title: `Confirmed Pattern (${existing.hits}x Hits): ${existing.target}`,
+          whatChanged: `Rule ${existing.id} has now matched across ${existing.hits} patrols.`,
+          whatAiUnderstands: existing.explanation,
+          whatWasImplemented: `Reinforced confidence weight for rule ${existing.id}`
+        }, false);
+      }
       return false;
     }
     sentinelState.brain.evolvedRules.unshift({
@@ -22985,7 +23128,98 @@ window.LEGION_LOGO_DATA_URI = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAA
     if (sentinelState.brain.evolvedRules.length > 80) {
       sentinelState.brain.evolvedRules = sentinelState.brain.evolvedRules.slice(0, 80);
     }
+    recordLearnedNote({
+      category: ruleSpec.id === 'RULE-BASELINE-V2-ANCHOR' ? 'baseline' : 'rule',
+      severity: ruleSpec.severity || 'info',
+      title: `Implemented New AI Detection Rule: ${ruleSpec.target || ruleSpec.id}`,
+      whatChanged: `Learned new rule "${ruleSpec.id}" from ${ruleSpec.source || 'Autonomous AI'}`,
+      whatAiUnderstands: ruleSpec.explanation || 'Machine-specific telemetry behavior recorded for continuous monitoring.',
+      whatWasImplemented: `${ruleSpec.id} — Condition: ${ruleSpec.condition}`
+    }, false);
     return true;
+  }
+
+  function detectAndLogSystemChanges(p, ev) {
+    if (!p || p.isBrowserSandbox || p.isSimulation || p.reason === 'awaiting_native') return;
+    const currentApps = Array.from(new Set(
+      (p.externalConnections || [])
+        .filter(c => !c.isTrustedSelf && !isLegionPulseSelfText(c.processName))
+        .map(c => String(c.processName || '').trim())
+        .filter(Boolean)
+    )).sort();
+    const currentExcl = ((p.antivirus && p.antivirus.exclusions) || []).filter(e => !isLegionPulseSelfText(e));
+    const snap = {
+      capturedAt: p.timestamp || nowIsoStamp(),
+      score: ev.score,
+      critCount: ev.critCount,
+      warnCount: ev.warnCount,
+      netApps: currentApps,
+      tasksCount: Number(p.scheduledTasksAudited || 0),
+      servicesCount: Number(p.servicesAudited || 0),
+      extensionsCount: Number(p.browserExtensionsAudited || 0),
+      exclusionsCount: currentExcl.length,
+      remoteToolsCount: (p.remoteTools || []).length
+    };
+
+    const prev = sentinelState.brain.lastScanSnapshot;
+    if (prev) {
+      const prevSet = new Set(prev.netApps || []);
+      const curSet = new Set(currentApps);
+      const addedApps = currentApps.filter(a => !prevSet.has(a));
+      if (addedApps.length > 0) {
+        recordLearnedNote({
+          category: 'drift',
+          severity: 'info',
+          title: `Observed ${addedApps.length} New Active External Network App(s)`,
+          whatChanged: `New outbound process(es) active since ${prev.capturedAt}: ${addedApps.slice(0, 6).join(', ')}`,
+          whatAiUnderstands: 'Tracks when new applications open internet sockets compared to the previous audit so covert beaconing stands out immediately.',
+          whatWasImplemented: `Checked Authenticode signatures & 7,600+ C2 IP feeds for ${addedApps.slice(0, 4).join(', ')}`
+        }, false);
+      }
+
+      const diffs = [];
+      if (snap.tasksCount !== prev.tasksCount) diffs.push(`Scheduled Tasks: ${prev.tasksCount} -> ${snap.tasksCount}`);
+      if (snap.servicesCount !== prev.servicesCount) diffs.push(`3rd-Party Services: ${prev.servicesCount} -> ${snap.servicesCount}`);
+      if (snap.extensionsCount !== prev.extensionsCount) diffs.push(`Browser Extensions: ${prev.extensionsCount} -> ${snap.extensionsCount}`);
+      if (snap.exclusionsCount !== prev.exclusionsCount) diffs.push(`Defender Exclusions: ${prev.exclusionsCount} -> ${snap.exclusionsCount}`);
+      if (snap.remoteToolsCount !== prev.remoteToolsCount) diffs.push(`Active Remote Tools: ${prev.remoteToolsCount} -> ${snap.remoteToolsCount}`);
+
+      if (diffs.length > 0) {
+        recordLearnedNote({
+          category: 'drift',
+          severity: (snap.exclusionsCount > prev.exclusionsCount || snap.remoteToolsCount > prev.remoteToolsCount) ? 'warn' : 'info',
+          title: 'System Surface Change Detected Between Patrols',
+          whatChanged: diffs.join(' • '),
+          whatAiUnderstands: 'Detects newly added persistence tasks, background services, browser extensions, or antivirus blind spots.',
+          whatWasImplemented: 'Re-audited changed persistence & extension vectors against MITRE ATT&CK kill-chain rules.'
+        }, false);
+      }
+
+      if (Math.abs(snap.score - prev.score) >= 5 || snap.critCount !== prev.critCount) {
+        recordLearnedNote({
+          category: 'drift',
+          severity: snap.critCount > 0 ? 'critical' : (snap.score > prev.score ? 'upgrade' : 'warn'),
+          title: `Security Posture Changed: ${prev.score}/100 -> ${snap.score}/100`,
+          whatChanged: `Critical alerts: ${prev.critCount} -> ${snap.critCount} • Warnings: ${prev.warnCount} -> ${snap.warnCount}`,
+          whatAiUnderstands: ev.verdictLabel,
+          whatWasImplemented: ev.critCount > 0 ? 'Generated step-by-step Read-Only remediation playbooks for newly detected threats.' : 'Verified posture improvement across all 14 defense vectors.'
+        }, false);
+      }
+    }
+
+    // Also record Self-Protection vault healing if triggered during this session
+    if (p.selfProtection && p.selfProtection.brainSelfHealed) {
+      recordLearnedNote({
+        category: 'vault',
+        severity: 'warn',
+        title: 'Self-Protecting Dual-Vault Automatically Healed Brain File',
+        whatChanged: p.selfProtection.brainVaultStatus || 'SHA-256 checksum mismatch triggered automatic restoration from shadow vault',
+        whatAiUnderstands: 'Primary brain file differed from its SHA-256 seal or was missing; Sentinel prevented loss of learned rules.',
+        whatWasImplemented: 'Restored brain state from redundant shadow backup and re-sealed with a fresh machine-bound SHA-256 signature.'
+      }, false);
+    }
+
+    sentinelState.brain.lastScanSnapshot = snap;
   }
 
   function runAutonomousRuleEvolution(p) {
@@ -23009,7 +23243,8 @@ window.LEGION_LOGO_DATA_URI = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAA
 
     // 1. Multi-Dimensional Baseline v2 (learns processes, startups, ports, tasks, services, extensions)
     const needV2Upgrade = sentinelState.brain.baseline && sentinelState.brain.baseline.schemaVersion !== 2;
-    if (!isSim && (!sentinelState.brain.baseline || needV2Upgrade) && p.reason !== 'awaiting_native') {
+    const isFreshBaseline = !sentinelState.brain.baseline || needV2Upgrade;
+    if (!isSim && isFreshBaseline && p.reason !== 'awaiting_native') {
       const signedProcs = Array.from(new Set(
         extConns.filter(c => c.isSigned && c.risk === 'clean' && !c.isTrustedSelf).map(c => String(c.processName || '').toLowerCase()).filter(Boolean)
       ));
@@ -23030,6 +23265,14 @@ window.LEGION_LOGO_DATA_URI = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAA
         servicesCount: p.servicesAudited || 0,
         browserExtensionsCount: p.browserExtensionsAudited || 0
       };
+      recordLearnedNote({
+        category: 'baseline',
+        severity: 'upgrade',
+        title: needV2Upgrade ? 'Upgraded Machine Baseline to v2 Multi-Vector Fingerprint' : 'Learned Initial 14-Vector Clean Machine Baseline',
+        whatChanged: `Fingerprinted ${signedProcs.length} signed network app(s), ${cleanStartups.length} startup item(s), ${p.scheduledTasksAudited || 0} scheduled task(s), ${p.servicesAudited || 0} background service(s), and ${p.browserExtensionsAudited || 0} browser extension(s).`,
+        whatAiUnderstands: `Normal trusted network apps on this PC: ${signedProcs.slice(0, 8).join(', ') || 'Idle right now'} • Clean Startups: ${cleanStartups.slice(0, 6).join(', ') || 'None'} • Trusted Helper Excluded: Legion Pulse.`,
+        whatWasImplemented: 'Anchored Baseline v2 inside SHA-256 Dual-Vault so future new processes, sideloaded extensions, or stealth tasks are immediately spotted as drift.'
+      }, false);
       if (addOrIncrementEvolvedRule({
         id: 'RULE-BASELINE-V2-ANCHOR',
         source: 'Self-Learning Baseline Profiler v15',
@@ -24129,6 +24372,14 @@ window.LEGION_LOGO_DATA_URI = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAA
                 explanation: parsed.newRule.explanation || 'Synthesized from 14-vector telemetry.'
               }, false);
             }
+            recordLearnedNote({
+              category: 'ai_note',
+              severity: 'upgrade',
+              title: `Gemini AI (${model}) Synthesized Telemetry Assessment`,
+              whatChanged: parsed.newRule && parsed.newRule.target ? `Synthesized AI rule targeting "${parsed.newRule.target}"` : 'Refreshed security telemetry briefing',
+              whatAiUnderstands: String(parsed.engineSummary),
+              whatWasImplemented: parsed.newRule && parsed.newRule.condition ? parsed.newRule.condition : 'Updated Sentinel AI briefing in dual-vault'
+            }, ev.isSimulation);
             aiApplied = true;
           }
         }
@@ -24162,6 +24413,14 @@ window.LEGION_LOGO_DATA_URI = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAA
                 explanation: parsed.newRule.explanation || 'Synthesized locally via Ollama.'
               }, false);
             }
+            recordLearnedNote({
+              category: 'ai_note',
+              severity: 'upgrade',
+              title: `Local Ollama AI (${advPrefs.localModel || 'llama3.2'}) Telemetry Upgrade`,
+              whatChanged: parsed.newRule && parsed.newRule.target ? `Synthesized local rule for "${parsed.newRule.target}"` : 'Updated local AI security assessment',
+              whatAiUnderstands: String(parsed.engineSummary),
+              whatWasImplemented: parsed.newRule && parsed.newRule.condition ? parsed.newRule.condition : 'Updated local behavioral assessment'
+            }, ev.isSimulation);
             aiApplied = true;
           }
         }
@@ -24476,6 +24735,137 @@ window.LEGION_LOGO_DATA_URI = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAA
       `
       : '';
 
+    // AI Learned Report Builder (What Sentinel Understands, Learned, Changed & Implemented)
+    const allJournal = Array.isArray(br.learnedJournal) ? br.learnedJournal : [];
+    const learnedCounts = {
+      all: allJournal.length,
+      baseline: allJournal.filter(n => n.category === 'baseline').length,
+      rule: allJournal.filter(n => n.category === 'rule').length,
+      patch: allJournal.filter(n => n.category === 'patch').length,
+      drift: allJournal.filter(n => n.category === 'drift').length,
+      vault: allJournal.filter(n => n.category === 'vault' || n.category === 'ai_note').length
+    };
+    const activeLearned = sentinelState.learnedFilter === 'all'
+      ? allJournal
+      : (sentinelState.learnedFilter === 'vault'
+          ? allJournal.filter(n => n.category === 'vault' || n.category === 'ai_note')
+          : allJournal.filter(n => n.category === sentinelState.learnedFilter));
+
+    const catBadgeMap = {
+      baseline: { label: 'Baseline & Fingerprint', cls: 'bg-[#00d2ff]/15 text-[#00d2ff] border-[#00d2ff]/35' },
+      rule: { label: 'Rule Implemented', cls: 'bg-[#10b981]/15 text-[#10b981] border-[#10b981]/35' },
+      patch: { label: 'Threat-Intel Upgrade', cls: 'bg-purple-500/15 text-purple-300 border-purple-400/35' },
+      drift: { label: 'Change / Drift Detected', cls: 'bg-[#f59e0b]/15 text-[#f59e0b] border-[#f59e0b]/40' },
+      vault: { label: 'Self-Protection Vault', cls: 'bg-[#ff3b5c]/15 text-[#ff3b5c] border-[#ff3b5c]/35' },
+      ai_note: { label: 'AI Synthesis Upgrade', cls: 'bg-[#00d2ff]/15 text-[#00d2ff] border-[#00d2ff]/35' }
+    };
+
+    const baseInfo = br.baseline || {};
+    const learnedApps = Array.isArray(baseInfo.signedProcesses) ? baseInfo.signedProcesses : [];
+    const learnedStartups = Array.isArray(baseInfo.startupNames) ? baseInfo.startupNames : [];
+    const learnedPorts = Array.isArray(baseInfo.openPorts) ? baseInfo.openPorts : [];
+
+    const learnedReportHtml = `
+      <section id="aiLearnedReportSection" class="rounded-3xl bg-[#111622] border border-[#10b981]/45 p-5 sm:p-7 shadow-2xl space-y-5">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pb-3 border-b border-slate-800">
+          <div>
+            <div class="text-[10px] font-mono font-extrabold uppercase tracking-wider text-[#10b981]">
+              TRANSPARENT SELF-EVOLUTION AUDIT TRAIL &bull; LIVE KNOWLEDGE LEDGER
+            </div>
+            <h3 class="text-lg sm:text-2xl font-black text-white mt-0.5">
+              AI Learned Report — What Sentinel Understands, Learned &amp; Implemented (${allJournal.length} Notes)
+            </h3>
+            <p class="text-xs text-slate-300 mt-0.5">
+              Every machine fingerprint, self-authored detection rule, live threat-feed patch, system drift change, and self-healing event is documented below in plain English.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <button onclick="LegionSecuritySentinel.copyLearnedSummary()" class="px-3.5 py-2 rounded-xl bg-[#090c12] hover:bg-slate-800 border border-[#00d2ff]/45 text-xs font-extrabold text-[#00d2ff] transition">
+              &#128203; Copy AI Learned Notes
+            </button>
+            <button onclick="LegionSecuritySentinel.exportLearnedReportHtml()" class="px-3.5 py-2 rounded-xl bg-[#10b981] hover:bg-emerald-400 text-slate-950 font-extrabold text-xs transition shadow-lg shadow-[#10b981]/15">
+              &#128196; Export AI Learned Report (.html / PDF)
+            </button>
+          </div>
+        </div>
+
+        <!-- Part A: What Sentinel Currently Understands About This Machine -->
+        <div class="rounded-2xl bg-[#090c12] border border-slate-800 p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-[11px] font-mono font-extrabold uppercase text-[#00d2ff]">A. What Sentinel Currently Understands About Your Computer</span>
+            <span class="text-[11px] font-mono text-slate-400">${br.baseline ? `Baseline v${baseInfo.schemaVersion || 2} Captured ${escHtml(baseInfo.capturedAt)}` : 'Waiting for first Desktop EXE native scan'}</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 text-xs">
+            <div class="rounded-xl bg-[#111622] border border-slate-800 p-3">
+              <div class="text-[10px] font-mono uppercase text-slate-400">Trusted Signed Net Apps</div>
+              <div class="text-lg font-black text-[#10b981]">${learnedApps.length} Learned</div>
+              <div class="text-[11px] text-slate-300 mt-1 break-words">${learnedApps.length > 0 ? escHtml(learnedApps.slice(0, 8).join(', ')) + (learnedApps.length > 8 ? ` (+${learnedApps.length - 8} more)` : '') : 'Learned automatically on scan'}</div>
+            </div>
+            <div class="rounded-xl bg-[#111622] border border-slate-800 p-3">
+              <div class="text-[10px] font-mono uppercase text-slate-400">Baseline System Surface</div>
+              <div class="text-lg font-black text-white">${baseInfo.scheduledTasksCount || 0} Tasks &bull; ${baseInfo.servicesCount || 0} Svcs</div>
+              <div class="text-[11px] text-slate-300 mt-1">${learnedStartups.length} Clean Startup(s) &bull; ${baseInfo.browserExtensionsCount || 0} Browser Ext(s) &bull; ${learnedPorts.length} Expected Port(s)</div>
+            </div>
+            <div class="rounded-xl bg-[#111622] border border-slate-800 p-3">
+              <div class="text-[10px] font-mono uppercase text-slate-400">Implemented Protection Logic</div>
+              <div class="text-lg font-black text-[#00d2ff]">${totalRules} Active Rules</div>
+              <div class="text-[11px] text-slate-300 mt-1">${BUILTIN_SIGNATURE_COUNT} Built-In Signatures + ${br.evolvedRules.length} Self-Evolved Rules &bull; Gen #${ev.patchGeneration} (${totalIocs.toLocaleString()} IOCs)</div>
+            </div>
+            <div class="rounded-xl bg-[#111622] border border-slate-800 p-3">
+              <div class="text-[10px] font-mono uppercase text-slate-400">Self-Protection &amp; Helper Trust</div>
+              <div class="text-lg font-black text-[#10b981]">Self-Excluded ✓</div>
+              <div class="text-[11px] text-slate-300 mt-1">Legion Pulse EXE, helper scripts &amp; 4104 logs auto-whitelisted &bull; Brain SHA-256 Dual-Vault Sealed</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Part B: Filterable Chronological Learning, Upgrade & Change Journal -->
+        <div class="space-y-3">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <span class="text-[11px] font-mono font-extrabold uppercase text-[#00d2ff]">B. Chronological Learning, Change &amp; Upgrade Notes</span>
+            <div class="flex flex-wrap items-center gap-1.5">
+              ${[
+                ['all', `All (${learnedCounts.all})`],
+                ['baseline', `Baseline (${learnedCounts.baseline})`],
+                ['rule', `Rules (${learnedCounts.rule})`],
+                ['patch', `Upgrades (${learnedCounts.patch})`],
+                ['drift', `Changes/Drift (${learnedCounts.drift})`],
+                ['vault', `Vault/AI (${learnedCounts.vault})`]
+              ].map(([key, lbl]) => `
+                <button onclick="LegionSecuritySentinel.setLearnedFilter('${key}')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold transition ${sentinelState.learnedFilter === key ? 'bg-[#00d2ff] text-slate-950 font-extrabold' : 'bg-[#090c12] border border-slate-700 text-slate-300 hover:bg-slate-800'}">
+                  ${lbl}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="space-y-2.5 max-h-[460px] overflow-y-auto pr-1">
+            ${activeLearned.length > 0 ? activeLearned.slice(0, 30).map(n => {
+              const badge = catBadgeMap[n.category] || catBadgeMap.rule;
+              return `
+                <div class="rounded-xl bg-[#090c12] border border-slate-800 p-3.5 space-y-1.5 text-xs">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex flex-wrap items-center gap-2">
+                      <span class="px-2 py-0.5 rounded-md text-[10px] font-mono font-bold border ${badge.cls}">${escHtml(badge.label)}</span>
+                      <span class="font-extrabold text-white">${escHtml(n.title)}</span>
+                    </div>
+                    <span class="text-[10px] font-mono text-slate-400">${escHtml(n.timestamp)}${n.patrolNum ? ` &bull; Patrol #${n.patrolNum}` : ''}</span>
+                  </div>
+                  ${n.whatChanged ? `<div class="text-slate-200"><strong class="text-[#f59e0b]">What Changed / Observed:</strong> ${escHtml(n.whatChanged)}</div>` : ''}
+                  ${n.whatAiUnderstands ? `<div class="text-slate-300"><strong class="text-[#00d2ff]">What AI Understands:</strong> ${escHtml(n.whatAiUnderstands)}</div>` : ''}
+                  ${n.whatWasImplemented ? `<div class="font-mono text-[11px] text-[#10b981]"><strong>Implemented Action:</strong> ${escHtml(n.whatWasImplemented)}</div>` : ''}
+                </div>
+              `;
+            }).join('') : `
+              <div class="rounded-xl bg-[#090c12] border border-slate-800 p-4 text-xs text-slate-400 text-center">
+                No entries in this filter yet — run a scan or click <strong>Auto-Patch 6 Threat Feeds &amp; Evolve AI</strong> to record new learning and upgrade notes.
+              </div>
+            `}
+          </div>
+        </div>
+      </section>
+    `;
+
     // Binary PE Entropy & 30-Engine Cymru MHR Forensics Table (shown whenever candidate binaries exist)
     const binTableHtml = (ev.binaryForensics && ev.binaryForensics.length > 0) ? `
       <div class="lp-hide-in-essential rounded-3xl bg-[#111622] border border-slate-800/90 p-5 sm:p-7 shadow-2xl space-y-4">
@@ -24585,6 +24975,9 @@ window.LEGION_LOGO_DATA_URI = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAA
             <button onclick="LegionSecuritySentinel.evolveAndSyncNow()" ${sentinelState.synthesizingAi ? 'disabled' : ''} class="px-3.5 py-3 rounded-xl bg-[#090c12] hover:bg-slate-800 border border-[#00d2ff]/50 text-xs sm:text-sm font-bold text-[#00d2ff] transition">
               ${sentinelState.synthesizingAi ? 'Self-Patching & Evolving...' : 'Auto-Patch 6 Threat Feeds & Evolve AI'}
             </button>
+            <button onclick="LegionSecuritySentinel.scrollToLearnedReport()" class="px-3 py-3 rounded-xl bg-[#090c12] hover:bg-slate-800 border border-[#10b981]/50 text-xs font-extrabold text-[#10b981] transition">
+              &#128214; AI Learned Report (${allJournal.length})
+            </button>
           </div>
 
           <div class="lg:col-span-3">
@@ -24644,6 +25037,9 @@ window.LEGION_LOGO_DATA_URI = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAA
           ${rulesListHtml}
         </div>
       </div>
+
+      <!-- Dedicated AI Learned Report (Live Knowledge, Changes, Upgrades & Implementations) -->
+      ${learnedReportHtml}
 
       <!-- 14-Vector Deep Security & Anti-Monitoring Cards Grid -->
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
@@ -24710,6 +25106,81 @@ window.LEGION_LOGO_DATA_URI = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAA
     `;
   }
 
+  function buildPlainEnglishLearnedSummary() {
+    const br = sentinelState.brain;
+    const base = br.baseline || {};
+    const j = Array.isArray(br.learnedJournal) ? br.learnedJournal : [];
+    const lines = [
+      `LEGION PULSE v${window.LEGION_APP_VERSION || '15.01'} — AI LEARNED REPORT`,
+      `Generated: ${nowIsoStamp()} | Engine: ${br.aiEngineUsed}`,
+      `Read-Only Lock: Active (Identify, Inform & Assist Only — Zero Auto-Modifications)`,
+      '------------------------------------------------------------------------',
+      `WHAT SENTINEL UNDERSTANDS ABOUT THIS PC:`,
+      `- Baseline Status: ${br.baseline ? `Captured ${base.capturedAt} (Schema v${base.schemaVersion || 2})` : 'Awaiting First Native Scan'}`,
+      `- Trusted Signed Net Apps (${(base.signedProcesses || []).length}): ${(base.signedProcesses || []).join(', ') || 'None recorded yet'}`,
+      `- Expected Clean Startups (${(base.startupNames || []).length}): ${(base.startupNames || []).join(', ') || 'None'}`,
+      `- Audited Surface Baseline: ${base.scheduledTasksCount || 0} Tasks | ${base.servicesCount || 0} Svcs | ${base.browserExtensionsCount || 0} Extensions`,
+      `- Active Detection Logic: ${BUILTIN_SIGNATURE_COUNT} Built-In + ${br.evolvedRules.length} Self-Learned Rules | Patch Gen #${br.patchGeneration}`,
+      '',
+      `CHRONOLOGICAL LEARNING, CHANGE & UPGRADE NOTES (${j.length}):`
+    ];
+    j.slice(0, 40).forEach((n, idx) => {
+      lines.push(`${idx + 1}. [${n.timestamp}] [${String(n.category || '').toUpperCase()}] ${n.title}`);
+      if (n.whatChanged) lines.push(`   Changed: ${n.whatChanged}`);
+      if (n.whatAiUnderstands) lines.push(`   AI Understands: ${n.whatAiUnderstands}`);
+      if (n.whatWasImplemented) lines.push(`   Implemented: ${n.whatWasImplemented}`);
+    });
+    return lines.join('\r\n');
+  }
+
+  function buildStandAloneLearnedReportHtml() {
+    const br = sentinelState.brain;
+    const base = br.baseline || {};
+    const j = Array.isArray(br.learnedJournal) ? br.learnedJournal : [];
+    const rules = Array.isArray(br.evolvedRules) ? br.evolvedRules : [];
+    const rowsHtml = j.map(n => `
+      <tr>
+        <td style="white-space:nowrap;font-family:Consolas,monospace;font-size:11px;">${escHtml(n.timestamp)}<br/><span style="color:#64748b;">Patrol #${n.patrolNum || 0}</span></td>
+        <td><strong style="color:#0f172a;">${escHtml(n.title)}</strong><div style="font-size:11px;color:#0369a1;text-transform:uppercase;">${escHtml(n.category)}</div></td>
+        <td>${escHtml(n.whatChanged || '—')}<div style="margin-top:4px;font-size:11px;color:#334155;"><strong>Understands:</strong> ${escHtml(n.whatAiUnderstands || '—')}</div></td>
+        <td style="font-family:Consolas,monospace;font-size:11px;color:#047857;">${escHtml(n.whatWasImplemented || '—')}</td>
+      </tr>
+    `).join('');
+
+    const ruleRowsHtml = rules.map(r => `
+      <tr>
+        <td style="font-family:Consolas,monospace;font-size:11px;"><strong>${escHtml(r.id)}</strong></td>
+        <td>${escHtml(r.target)}<div style="font-size:11px;color:#475569;">${escHtml(r.source)} (${r.hits || 1}x)</div></td>
+        <td style="font-family:Consolas,monospace;font-size:11px;">${escHtml(r.condition)}</td>
+      </tr>
+    `).join('');
+
+    return `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Legion Pulse - AI Learned Report</title>
+      <style>
+        body{font-family:'Segoe UI',system-ui,sans-serif;background:#f8fafc;color:#0f172a;margin:0;padding:24px;}
+        .wrap{max-width:1050px;margin:0 auto;background:#fff;border:1px solid #cbd5e1;border-radius:14px;padding:26px;}
+        h1{margin:0 0 4px;font-size:22px;} .sub{color:#475569;font-size:13px;margin-bottom:16px;}
+        .box{background:#f1f5f9;border:1px solid #cbd5e1;border-radius:10px;padding:14px;margin-bottom:16px;font-size:13px;}
+        table{width:100%;border-collapse:collapse;margin-top:8px;font-size:12px;}
+        th,td{border:1px solid #cbd5e1;padding:8px 10px;text-align:left;vertical-align:top;}
+        th{background:#0f172a;color:#fff;font-size:11px;text-transform:uppercase;}
+      </style></head><body><div class="wrap">
+      <h1>Legion Pulse v${escHtml(window.LEGION_APP_VERSION || '15.01')} — Security AI Learned Report</h1>
+      <div class="sub">Generated ${escHtml(nowIsoStamp())} &bull; Designed by Silent Hunter &bull; Strictly 100% Read-Only Advisory Lock</div>
+      <div class="box">
+        <strong>What Sentinel Understands About This Machine:</strong><br/>
+        Baseline: ${br.baseline ? `Captured ${escHtml(base.capturedAt)} (v${base.schemaVersion || 2})` : 'Pending'} &bull;
+        Trusted Signed Apps (${(base.signedProcesses || []).length}): <code>${escHtml((base.signedProcesses || []).join(', ') || 'None')}</code><br/>
+        Baseline Surface: ${base.scheduledTasksCount || 0} Tasks &bull; ${base.servicesCount || 0} Services &bull; ${base.browserExtensionsCount || 0} Browser Extensions &bull;
+        Patch Gen #${br.patchGeneration || 1} &bull; ${BUILTIN_SIGNATURE_COUNT + rules.length} Active Rules (${rules.length} Self-Learned)
+      </div>
+      <h3>Chronological AI Learning, Change &amp; Upgrade Notes (${j.length})</h3>
+      <table><thead><tr><th>Time</th><th>Learning / Upgrade Event</th><th>What Changed &amp; What AI Understands</th><th>What Was Implemented</th></tr></thead><tbody>${rowsHtml || '<tr><td colspan="4">No notes logged yet.</td></tr>'}</tbody></table>
+      <h3 style="margin-top:20px;">Self-Evolved Behavioral &amp; Kill-Chain Rules (${rules.length})</h3>
+      <table><thead><tr><th>Rule ID</th><th>Target &amp; Source</th><th>Implemented Detection Condition</th></tr></thead><tbody>${ruleRowsHtml || '<tr><td colspan="3">No custom rules compiled yet.</td></tr>'}</tbody></table>
+      </div></body></html>`;
+  }
+
   // ==========================================================================
   // 8. PUBLIC MODULE API & AUTOMATIC INITIALIZATION
   // ==========================================================================
@@ -24718,6 +25189,16 @@ window.LEGION_LOGO_DATA_URI = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAA
     hydrateBrainFromHost: function (hostBrain) {
       loadBrainLocal();
       if (hostBrain) mergeBrainObject(hostBrain);
+      if (sentinelState.brain.learnedJournal.length === 0) {
+        recordLearnedNote({
+          category: 'ai_note',
+          severity: 'upgrade',
+          title: 'Sentinel v15.01 Initialized With AI Learned Report Ledger',
+          whatChanged: 'Enabled persistent AI Learned Report tracking baseline fingerprints, self-evolved rules, threat-feed upgrades, and patrol-to-patrol changes.',
+          whatAiUnderstands: 'Monitor 14 host defense vectors completely Read-Only while keeping Legion Pulse self-excluded.',
+          whatWasImplemented: `${BUILTIN_SIGNATURE_COUNT} Built-In Signatures + 6-Feed Auto-Patcher + SHA-256 Dual-Vault Ready`
+        }, false);
+      }
       scheduleNextAutonomousPatrol();
       renderSecuritySentinelTab();
     },
@@ -24728,6 +25209,11 @@ window.LEGION_LOGO_DATA_URI = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAA
         sentinelState.lastAuditPayload = p;
         sentinelState.brain.patrolCount++;
         sentinelState.brain.lastPatrolAt = p.timestamp || nowIsoStamp();
+        const prevIocSnapshot = {
+          ips: sentinelState.brain.c2FeedIpCount || 0,
+          domains: sentinelState.brain.threatDomainFeedCount || 0,
+          hashes: sentinelState.brain.malwareHashFeedCount || 0
+        };
         if (typeof p.c2FeedIpCount === 'number' && p.c2FeedIpCount > 0) {
           sentinelState.brain.c2FeedIpCount = p.c2FeedIpCount;
           sentinelState.brain.threatDomainFeedCount = p.threatDomainFeedCount || sentinelState.brain.threatDomainFeedCount;
@@ -24735,11 +25221,16 @@ window.LEGION_LOGO_DATA_URI = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAA
           sentinelState.brain.lastFeedSyncAt = p.c2FeedSyncedAt || nowIsoStamp();
           sentinelState.brain.lastFeedSyncEpochMs = Date.now();
           if (p.threatPatchSummary) {
-            recordSelfPatchEvent(p.threatPatchSummary, p.threatPatchGeneration);
+            recordSelfPatchEvent(p.threatPatchSummary, p.threatPatchGeneration, prevIocSnapshot, {
+              ips: p.c2FeedIpCount || 0,
+              domains: p.threatDomainFeedCount || 0,
+              hashes: p.malwareHashFeedCount || 0
+            });
           }
         }
         const addedRules = runAutonomousRuleEvolution(p);
         sentinelState.lastEvaluated = evaluateSecurityAudit(p);
+        detectAndLogSystemChanges(p, sentinelState.lastEvaluated);
         const ev = sentinelState.lastEvaluated;
         const iocTotal = (ev.c2FeedIpCount || 0) + (ev.threatDomainFeedCount || 0) + (ev.malwareHashFeedCount || 0);
         sentinelState.brain.aiBriefing = ev.critCount > 0
@@ -24797,12 +25288,49 @@ window.LEGION_LOGO_DATA_URI = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAA
       sentinelState.connFilter = flt === 'flagged' ? 'flagged' : 'all';
       renderSecuritySentinelTab();
     },
+    setLearnedFilter: function (cat) {
+      sentinelState.learnedFilter = cat || 'all';
+      renderSecuritySentinelTab();
+    },
+    scrollToLearnedReport: function () {
+      const el = document.getElementById('aiLearnedReportSection');
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    },
+    copyLearnedSummary: function () {
+      const txt = buildPlainEnglishLearnedSummary();
+      navigator.clipboard.writeText(txt).then(() => {
+        if (typeof showToast === 'function') showToast('Copied AI Learned Report notes to clipboard!', 'success');
+      }).catch(() => {});
+    },
+    exportLearnedReportHtml: function () {
+      const html = buildStandAloneLearnedReportHtml();
+      const fileName = `LegionPulse-v${window.LEGION_APP_VERSION || '15.01'}-AI-Learned-Report.html`;
+      if (window.LegionDesktop && window.LegionDesktop.isNative && typeof window.LegionDesktop.exportHtmlCertificate === 'function') {
+        window.LegionDesktop.exportHtmlCertificate(fileName, html);
+      } else {
+        const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = fileName;
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+        if (typeof showToast === 'function') showToast(`Downloaded ${fileName}!`, 'success');
+      }
+    },
     resetBaseline: function () {
       sentinelState.brain.baseline = null;
+      recordLearnedNote({
+        category: 'baseline',
+        severity: 'info',
+        title: 'User Triggered Baseline Re-Learn',
+        whatChanged: 'Cleared previous machine baseline snapshot to capture updated software & hardware state.',
+        whatAiUnderstands: 'Next scan will re-fingerprint trusted signed network apps, startups, tasks, services, and browser extensions.',
+        whatWasImplemented: 'Triggered fresh 14-vector baseline capture.'
+      }, false);
       persistBrain();
       triggerSecurityScan('manual', false);
       if (typeof showToast === 'function') {
-        showToast('Cleared baseline — re-learning 14-vector clean baseline from live scan!', 'info');
+        showToast('Cleared baseline — re-learning 14-vector clean baseline & logging to AI Learned Report!', 'info');
       }
     },
     getReportSnapshot: function () {
@@ -24812,6 +25340,7 @@ window.LEGION_LOGO_DATA_URI = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAA
       }
       const ev = sentinelState.lastEvaluated;
       const br = sentinelState.brain;
+      const j = Array.isArray(br.learnedJournal) ? br.learnedJournal : [];
       return {
         score: ev.score,
         verdictLabel: ev.verdictLabel,
@@ -24824,7 +25353,11 @@ window.LEGION_LOGO_DATA_URI = 'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAA
         patchedIocsCount: (ev.c2FeedIpCount || 0) + (ev.threatDomainFeedCount || 0) + (ev.malwareHashFeedCount || 0),
         patchGeneration: ev.patchGeneration || 1,
         vaultStatus: (ev.selfProtection && ev.selfProtection.brainVaultStatus) || 'SHA-256 Dual-Vault Sealed',
-        patrolLabel: br.patrolIntervalSec > 0 ? `Auto-Watch & Self-Patch Every ${Math.round(br.patrolIntervalSec / 60)}m (Read-Only)` : 'Manual Patrol (Read-Only)'
+        patrolLabel: br.patrolIntervalSec > 0 ? `Auto-Watch & Self-Patch Every ${Math.round(br.patrolIntervalSec / 60)}m (Read-Only)` : 'Manual Patrol (Read-Only)',
+        baseline: br.baseline || null,
+        learnedJournal: j.slice(0, 15),
+        learnedTotalCount: j.length,
+        evolvedRules: br.evolvedRules.slice(0, 12)
       };
     }
   };

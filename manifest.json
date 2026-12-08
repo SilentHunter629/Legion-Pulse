@@ -1,13 +1,13 @@
 {
-    "version":  "15.00",
-    "publishedAt":  "2026-12-07 12:35:00",
-    "fileName":  "Legion Pulse v15.00 - All-In-One Hardware Health, Driver, OS \u0026 DIY Diagnostic Suite.exe",
-    "downloadUrl":  "https://github.com/SilentHunter629/Legion-Pulse/releases/download/v15.00/LegionPulse-Latest.exe",
-    "zipDownloadUrl":  "https://github.com/SilentHunter629/Legion-Pulse/releases/download/v15.00/Legion-Pulse-v15.00-Read-Only-Windows.zip",
-    "instantHtmlUrl":  "https://github.com/SilentHunter629/Legion-Pulse/releases/download/v15.00/Legion-Pulse-v15.00-Instant-Open-Mac-and-PC.html",
+    "version":  "15.01",
+    "publishedAt":  "2026-12-08 07:50:00",
+    "fileName":  "Legion Pulse v15.01 - All-In-One Hardware Health, Driver, OS \u0026 DIY Diagnostic Suite.exe",
+    "downloadUrl":  "https://github.com/SilentHunter629/Legion-Pulse/releases/download/v15.01/LegionPulse-Latest.exe",
+    "zipDownloadUrl":  "https://github.com/SilentHunter629/Legion-Pulse/releases/download/v15.01/Legion-Pulse-v15.01-Read-Only-Windows.zip",
+    "instantHtmlUrl":  "https://github.com/SilentHunter629/Legion-Pulse/releases/download/v15.01/Legion-Pulse-v15.01-Instant-Open-Mac-and-PC.html",
     "webAppUrl":  "https://silenthunter629.github.io/Legion-Pulse/",
-    "sha256":  "C3D7A0FE5EABAF48AD6A83C8681F1986EE159F973D280D45380547D862413FCA",
+    "sha256":  "8A82DAC5088923BF8CC2840F418B9995EE04E67B3FB90A7068552EDC903960C8",
     "githubUrl":  "https://github.com/SilentHunter629/Legion-Pulse",
     "credits":  "Designed by Silent Hunter • Powered by Google Antigravity",
-    "notes":  "v15.00 Major Release: Upgraded Tab 9 Security Sentinel into a 14-Vector Autonomous Self-Learning, Self-Patching \u0026 Self-Protecting Defense Engine (100% Read-Only Host Lock) — MITRE ATT\u0026CK Multi-Stage Kill-Chain Correlator, 6-Feed Live Threat Auto-Patcher (~7,600+ C2 IPs + ~950+ URLhaus/OpenPhish Domains) + Team Cymru 30-Engine Malware Hash Registry (MHR) DNS Verifier, PE Shannon Byte Entropy Crypter Scanner, Process Command-Line \u0026 Parent-Child Tree Hunter, Scheduled Tasks XML \u0026 Windows Services Implant Auditors, Fileless WMI Subscription Guard, Browser Spyware Extension Auditor, Live DNS Cache Threat Hunter, and SHA-256 Dual-Vault + In-Process Anti-DLL-Injection Self-Protection."
+    "notes":  "v15.01 Release: Integrated the transparent AI Learned Report into Tab 9 Security AI, Unified Full-Health Report Section 9, and Silent Hunter AI Chat — showing exactly what Sentinel understands about your PC (trusted signed apps, clean startups, expected ports, baseline tasks/services/extensions, active rules & self-excluded helpers), plus a sealed chronological Learning, Change \u0026 Upgrade Journal with category filters, 1-click Plain-English clipboard copy, and standalone printable HTML/PDF export."
 }
