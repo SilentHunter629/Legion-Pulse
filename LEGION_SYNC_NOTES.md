@@ -1,11 +1,12 @@
-# Legion Pulse v16.01 — Home Legion PC Build Sync Notes
+# Legion Pulse v16.2 — Home Legion PC & Googlebook Android Sync Notes
 
-## Current Live Status (`v16.01` Published Directly from Work Laptop)
-- All web & native Windows builds (`docs/index.html`, `CHANGELOG.md`, `README.md`, `LICENSE`, `manifest.json`, `LegionPulse-Latest.exe`, and `Legion-Pulse-v16.01-Read-Only-Windows.zip`) are compiled and live on `https://github.com/SilentHunter629/Legion-Pulse` and `https://silenthunter629.github.io/Legion-Pulse/`.
-- Added in **v16.01**: **Tab 2 Operating System & Updates Accuracy Fix** — authoritative `Microsoft.Update.SystemInfo.RebootRequired` verification ignoring empty orphaned `CBS\RebootPending` registry containers, optional `BrowseOnly` & Defender definition micro-update filtering, `DisplayVersion` + `UBR` reporting, locale-safe hotfix parsing, and startup cache healing; building on **v16.00** **18-Vector Maximum-Ceiling Security AI**.
+## Current Live Status (`v16.2` Web & Native Googlebook Android APK Published)
+- `docs/index.html`, `android/` (pure Kotlin + Android WebView universal `x86_64` + `arm64-v8a` APK), `.github/workflows/build-android.yml`, `scripts/build-android.sh`, `CHANGELOG.md`, `README.md`, and `manifest.json` are live on `https://github.com/SilentHunter629/Legion-Pulse` and `https://silenthunter629.github.io/Legion-Pulse/`.
+- Added in **v16.2**: **Native Googlebook & Android OS Support** — universal zero-`.so` APK (`Legion-Pulse-v16.2-Android-Googlebook.apk`), live `window.__LEGION_PULSE_ANDROID__` bridge wired into `desktop-bridge.js`, Android/ChromeOS detection in `detectLiveBrowserHardwareSnapshot()`, real Android telemetry (`BatteryManager`, `ActivityManager`, `StatFs`, `AudioManager`, `ConnectivityManager`, `PackageManager`), 18-Vector Android Security Sentinel auditing, and native Android Settings Panels.
+- Windows `LegionPulse-Latest.exe` (`v16.01`) download link & SHA-256 remain intact in `manifest.json` so existing Windows auto-updaters stay verified until the next Windows C# rebuild.
 
 ## Syncing Your Home Legion Repo
 When back at your home Legion PC:
-1. Run `git pull origin main` in your source repository to pull the latest `docs/index.html`, `CHANGELOG.md`, `README.md`, `LICENSE`, and `manifest.json`.
-2. Update your local C# project's `AppVersion` constant to `16.01` (matching the Tab 2 WUA fix & 18-vector DPAPI backend).
+1. Run `git pull origin main` in your source repository to pull the latest `docs/index.html`, `android/`, `scripts/build-android.sh`, `.github/workflows/build-android.yml`, `CHANGELOG.md`, `README.md`, and `manifest.json`.
+2. When rebuilding the Windows C# `.exe`, update your local C# project's `AppVersion` constant to `16.2` and update `manifest.json` (`version`, `downloadUrl`, `sha256`) to match the newly compiled `.exe`.
 3. Keep macOS native binary bundles aligned if rebuilding on macOS.

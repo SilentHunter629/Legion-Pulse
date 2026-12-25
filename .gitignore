@@ -1,0 +1,12 @@
+# Android / Gradle build outputs & staged web assets
+android/.gradle/
+android/build/
+android/app/build/
+android/app/src/main/assets/
+android/local.properties
+*.apk
+
+# Logs & OS junk
+*.log
+.DS_Store
+Thumbs.db

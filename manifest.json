@@ -6,8 +6,12 @@
     "zipDownloadUrl": "https://github.com/SilentHunter629/Legion-Pulse/releases/download/v16.01/Legion-Pulse-v16.01-Read-Only-Windows.zip",
     "instantHtmlUrl": "https://github.com/SilentHunter629/Legion-Pulse/releases/download/v16.01/Legion-Pulse-v16.01-Instant-Open-Mac-and-PC.html",
     "webAppUrl": "https://silenthunter629.github.io/Legion-Pulse/",
+    "webVersion": "16.2",
+    "androidVersion": "16.2",
+    "androidAbi": "universal (x86_64 + arm64-v8a)",
+    "androidApkWorkflowUrl": "https://github.com/SilentHunter629/Legion-Pulse/actions/workflows/build-android.yml",
     "sha256": "E3E41DFDA975857CD675C408E1EB8E4F159E3CAC61DCC6F8262C7BDC2FFA1D69",
     "githubUrl": "https://github.com/SilentHunter629/Legion-Pulse",
     "credits": "Designed by Silent Hunter • Powered by Google Antigravity",
-    "notes": "v16.01 Accuracy Fix: Resolved Tab 2 (OPERATING SYSTEM & UPDATES) false-positive pending update / restart alerts on fully updated Windows PCs — queries authoritative Microsoft.Update.SystemInfo.RebootRequired COM state and ignores empty orphaned Component Based Servicing\\RebootPending registry containers, filters optional BrowseOnly preview items and Defender definition micro-updates in Windows Update Catalog searches, adds DisplayVersion + UBR and locale-safe QuickFixEngineering date parsing, and auto-heals stale cached pendingReboot history on launch."
+    "notes": "v16.2 Native Googlebook & Android OS Support: Adds a pure Kotlin + Android WebView universal APK (zero native .so libs -> native Intel x86_64 & Snapdragon arm64-v8a support), full desktop freeform windowing & immersive fullscreen toggle, live window.__LEGION_PULSE_ANDROID__ bridge wired directly into desktop-bridge.js for real Android hardware telemetry (BatteryManager, ActivityManager RAM, StatFs storage, Display Hz, AudioManager, ConnectivityManager, PackageManager app inventory), 18-Vector Android Security Sentinel auditing (RMM/scam apps, root/su, ADB, Verified Boot, Unknown Sources), and native Android Settings Panels. Windows EXE auto-update channel remains pinned to v16.01 until the next Windows C# compile."
 }

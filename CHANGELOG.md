@@ -1,6 +1,6 @@
 # Legion Pulse — Official Version & Improvement Repository
 
-**Current Version:** `v16.01` (2026-12-08)  
+**Current Version:** `v16.2` (2026-12-25)  
 **Versioning Policy:** Major architectural/feature milestones increment X.00; Minor enhancements and fixes increment .XX and roll up under their parent Major Release.  
 **License:** Free-to-Use Product (**Not Open-Source** • All Rights Reserved by **Silent Hunter**)  
 **Credits:** Designed by **Silent Hunter** • Powered by **Google Antigravity**
@@ -9,7 +9,12 @@
 
 ## Release & Improvement History
 
-### v16.00 — *Major Release* (2026-12-08)
+### v16.00 — *Major Release* (2026-12-08 – 2026-12-25)
+- **v16.2 (Native Googlebook & Android OS Support — Universal `x86_64` + `arm64-v8a` APK, Real Android Hardware Bridge & Android Security Sentinel — 2026-12-25):** Added first-class native Android / Googlebook Desktop support alongside Windows 11, macOS, and Linux:
+  - **Universal Pure Kotlin + Android WebView APK (`android/`):** Zero native `.so` libraries so a single `Legion-Pulse-v16.2-Android-Googlebook.apk` runs natively on both **Intel `x86_64`** and **Snapdragon `arm64-v8a`** devices. Bundles `docs/index.html` into APK assets served via `WebViewAssetLoader` with freeform resizable desktop windowing (`resizeableActivity="true"`), edge-to-edge / `Alt+F` immersive fullscreen toggle, `Alt+R` live hardware scan, full mouse/hover/scroll-wheel/keyboard support, and optional `HOME` launcher intent filter.
+  - **Live Native Android Bridge (`window.__LEGION_PULSE_ANDROID__`) & ChromeOS/Android Browser Detection:** Wired directly into `desktop-bridge.js` (`postHost` + `window.__LEGION_ON_ANDROID_MESSAGE__`) and `detectLiveBrowserHardwareSnapshot()` so Android/Googlebook devices never fall back to Windows mock specs. Reads real `Build.MANUFACTURER`/`MODEL`/`SUPPORTED_ABIS`, `ActivityManager.MemoryInfo` RAM, `StatFs` storage, `BatteryManager` %/charging/voltage/temp, real Display Hz, `AudioManager` volume, `ConnectivityManager` Wi-Fi/online state, and `PackageManager` installed app inventory (`QUERY_ALL_PACKAGES`), plus optional `NotificationListenerService` + `MediaSessionManager` support.
+  - **18-Vector Android Security Sentinel Auditing (100% Read-Only):** Native Kotlin audit checks for installed RMM / scammer remote-control apps (`AnyDesk`, `TeamViewer`, `RustDesk`, `ScreenConnect`, `Splashtop`, `VNC`), root/su binaries, active ADB / Developer Options, Verified Boot state, and Unknown Sources, opening native Android Settings Panels (`ACTION_INTERNET_CONNECTIVITY`, `ACTION_VOLUME`, `ACTION_SETTINGS`, `ACTION_WIFI_SETTINGS`) instead of Windows `ms-settings:`.
+  - **Automated CI & Local APK Builds:** Added `.github/workflows/build-android.yml` and `scripts/build-android.sh` to assemble and verify `Legion-Pulse-v16.2-Android-Googlebook.apk` with automated universal ABI validation.
 - **v16.00 (18-Vector Maximum-Ceiling Security AI — Executable AI Predicates + Teach/Trust Feedback, Real-Time Process Catcher, DPAPI Multi-Gen Triple-Vault & 1-Click Binary Self-Repair):** Upgraded Tab 9 Security Sentinel to 100% practical user-mode ceiling while preserving the strict **100% Read-Only Host Lock** side-by-side with Microsoft Defender:
   - **Executable YARA-Lite AI Predicate Engine + Interactive Teach/Trust Feedback:** Self-evolved and Gemini/Ollama rules now compile executable structured JSON/regex predicates (`socket`, `process`, `binary`, `pipe`, `matchText`) evaluated dynamically on every scan, paired with **Teach AI: Trust on My PC** vs. **Always Flag Critical** buttons on Finding cards and 1-click **Revoke** inside the **AI Learned Report**.
   - **Real-Time Non-Admin WMI Process-Spawn Catcher:** Monitors live `Win32_Process` creation events while Legion Pulse is open (zero background load when closed) to intercept transient 1-second obfuscated commands and unsigned drop-folder spawns between patrols.
